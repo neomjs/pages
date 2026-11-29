@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-11-29T00:48:02Z",
+  "cursor": "2026-11-29T02:54:44Z",
   "accounts": [
     {
       "id": 6301,
@@ -1207,7 +1207,7 @@
       "logins": [
         "TruTruMaster"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-11-28T14:22:40Z"
     },
     {
@@ -1307,5 +1307,5 @@
       "firstMerge": "2026-11-18T12:02:23Z"
     }
   ],
-  "digest": "5fce0eb96757ca070d0bdd779438a7c3c0658fe3a363007c8c407b440a19141e"
+  "digest": "d54bd9a0e900b539ffe51b4f7c56d972ff5cf559916e3bb5b5d68e5c7043e584"
 }
