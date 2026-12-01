@@ -89,7 +89,7 @@ if (!isSpokesOnly) {
         console.log('Step 2: Completed');
     }
 
-    // 3. Delete the 3 symlinks
+    // 3. Delete the symlinks (highlightjs-line-numbers.js: Engine 14.1 vendors it, older checkouts may still hold the link)
     console.log('Step 3: Deleting old symlinks...');
     try { await unlink('node_modules/@fortawesome'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
     try { await unlink('node_modules/highlightjs-line-numbers.js'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
@@ -325,9 +325,13 @@ if (!isSpokesOnly) {
     // 8. Create symlinks, only to tracked targets: a link to an untracked one dangles in the deployed artifact and fails its upload
     console.log('Step 8: Creating new symlinks...');
     const nmPath = resolve('node_modules');
-    await symlink('./neo.mjs/node_modules/@fortawesome', resolve(nmPath, '@fortawesome'), 'dir');
-    await symlink('./neo.mjs/node_modules/highlightjs-line-numbers.js', resolve(nmPath, 'highlightjs-line-numbers.js'), 'file');
-    await symlink('./neo.mjs/node_modules/mermaid', resolve(nmPath, 'mermaid'), 'dir');
+    for (const [name, type] of [['@fortawesome', 'dir'], ['mermaid', 'dir']]) {
+        const target = `./neo.mjs/node_modules/${name}`;
+        if (!existsSync(resolve(nmPath, target))) {
+            throw new Error(`Step 8: ${target} does not exist; drop its link if the engine no longer ships ${name}.`);
+        }
+        await symlink(target, resolve(nmPath, name), type);
+    }
     console.log('Step 8: Completed');
 }
 
