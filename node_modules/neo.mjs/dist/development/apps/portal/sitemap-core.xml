@@ -2,165 +2,165 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://neomjs.com/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://neomjs.com/about-us</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/blog</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/releases</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/discussions</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/medium</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/news/videos</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/docs</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/services</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/apps</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/tree</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/lists</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/charts</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/calendar</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/scheduler</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/gantt</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/board</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/tabs</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/layouts</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/dialogs</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/forms</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/buttons</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/components</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/multi-window</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/platform</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/state</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/functional</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/examples/drag-drop</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/UsingTheseTopics</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/Introduction</loc>
@@ -209,7 +209,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/ApplicationEngine</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/OffTheMainThread</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -244,12 +244,12 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/Speed</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/MultiWindow</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -264,57 +264,57 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/FormsEngine</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/body/Features</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/Setup</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/Workspaces</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/DescribingTheUI</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/Events</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/References</loc>
-    <lastmod>2025-07-15</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/Extending</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/Config</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/ComponentModels</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/gettingstarted/CreatingYourFirstApp</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -327,10 +327,6 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/NeuralLink</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://neomjs.com/learn/agentos/DockZoneModel</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
   <url>
@@ -619,20 +615,44 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0029-docking-design</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0031-target-architecture-composition</loc>
     <lastmod>2026-10-19</lastmod>
   </url>
   <url>
-    <loc>https://neomjs.com/learn/guides/fundamentals/CodebaseOverview</loc>
+    <loc>https://neomjs.com/learn/agentos/decisions/0043-vdom-diff-placement</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0045-touch-gesture-events</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/DockZoneModel</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/process/SeatEvidenceCapabilities</loc>
+    <lastmod>2026-08-23</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/measurements/fm-public-fleet-rate-budget-2026-07-18</loc>
+    <lastmod>2026-07-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/measurements/setupClass-cold-start</loc>
+    <lastmod>2026-06-06</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/guides/fundamentals/CodebaseOverview</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/fundamentals/ApplicationBootstrap</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -641,7 +661,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/fundamentals/WorkerArchitecture</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/fundamentals/AsyncDestruction</loc>
@@ -657,7 +677,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/fundamentals/AsymmetricUpdates</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/fundamentals/ConfigSystemDeepDive</loc>
@@ -701,18 +721,38 @@
     <lastmod>2026-03-18</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/learn/guides/vdomengine/Overview</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/guides/vdomengine/AppWorker</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/guides/vdomengine/VdomWorker</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/guides/vdomengine/MainThread</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/ComponentsAndContainers</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/Layouts</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/TabContainers</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -722,7 +762,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/DockLayoutsAdoption</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -732,7 +772,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/DockLayoutsPanes</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -742,12 +782,12 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/DockLayoutsStyling</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/DockLayoutsMechanics</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -757,20 +797,20 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/WebDesktops</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/Fragments</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/CustomComponents</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/WorkingWithVDom</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/HtmlTemplates</loc>
@@ -782,11 +822,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/uibuildingblocks/StylingAndTheming</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/DataPipelines</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/Collections</loc>
@@ -798,7 +838,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/Grids</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -824,11 +864,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/Gantt</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/Board</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/Tables</loc>
@@ -837,7 +877,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/UsingStores</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -846,24 +886,24 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/datahandling/StateProviders</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/userinteraction/Forms</loc>
-    <lastmod>2025-07-15</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/userinteraction/form_fields/ComboBox</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/userinteraction/events/CustomEvents</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/userinteraction/events/DomEvents</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/testing/Overview</loc>
@@ -883,16 +923,12 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/testing/WhiteboxE2E</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/testing/DockLayoutsTesting</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neomjs.com/learn/guides/specificfeatures/PortalApp</loc>
-    <lastmod>2025-07-15</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/advanced/CanvasArchitecture</loc>
@@ -904,7 +940,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/advanced/RoundTable</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/advanced/NeuralTimeline</loc>
@@ -913,6 +949,10 @@
   <url>
     <loc>https://neomjs.com/learn/guides/advanced/NeuralFabric</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/guides/specificfeatures/PortalApp</loc>
+    <lastmod>2025-07-15</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/guides/devindex/Introduction</loc>
@@ -1020,23 +1060,34 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/tutorials/Earthquakes</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/tutorials/EnterpriseGrid</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/tutorials/TodoList</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/tutorials/CreatingAFunctionalButton</loc>
-    <lastmod>2025-10-04</lastmod>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/tutorials/DataPipelineWorkers</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neomjs.com/learn/tutorials/Routing</loc>
-    <lastmod>2025-09-20</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/tutorials/DockLayoutsFirstLayout</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1045,7 +1096,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/javascript/Overrides</loc>
-    <lastmod>2025-07-15</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/javascript/ClassFeatures</loc>
@@ -1113,7 +1164,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/apps/email/index.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/apps/finance/index.html</loc>
@@ -1125,7 +1176,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/apps/legit/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/apps/realworld/index.html</loc>
@@ -1145,11 +1196,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/apps/webdesktop/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/apps/workstation/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/board/basic/index.html</loc>
@@ -1161,7 +1212,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/board/cardDesigns/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/board/cardEditor/index.html</loc>
@@ -1198,6 +1249,10 @@
   <url>
     <loc>https://neomjs.com/examples/button/effect/index.html</loc>
     <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/examples/button/floatingAction/index.html</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/button/split/index.html</loc>
@@ -1237,7 +1292,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/circle/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/clock/index.html</loc>
@@ -1257,7 +1312,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/gallery/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/graphScene/index.html</loc>
@@ -1265,7 +1320,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/helix/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/magicmovetext/index.html</loc>
@@ -1300,6 +1355,10 @@
     <lastmod>2024-11-18</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/component/photoStrip/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/component/process/index.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
@@ -1329,7 +1388,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/toast/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/component/video/index.html</loc>
@@ -1381,7 +1440,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard/crossWindow/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard/desk/index.html</loc>
@@ -1389,11 +1448,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard/dock/index.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard/planning/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/dashboard/sortable/index.html</loc>
@@ -1417,7 +1476,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/dialog/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/fields/index.html</loc>
@@ -1429,11 +1488,15 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/fileExplorer/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/examples/form/booking/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/checkout/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/field/checkbox/index.html</loc>
@@ -1441,7 +1504,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/field/chip/index.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/field/color/index.html</loc>
@@ -1449,7 +1512,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/field/combobox/index.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/form/field/country/index.html</loc>
@@ -1544,8 +1607,12 @@
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/form/settings/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/form/validation/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/functional/button/base/index.html</loc>
@@ -1573,7 +1640,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/gantt/basic/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/gantt/bigData/index.html</loc>
@@ -1585,7 +1652,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/gantt/dependencies/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/gantt/milestones/index.html</loc>
@@ -1621,7 +1688,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/cellEditing/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/cellTypes/index.html</loc>
@@ -1629,7 +1696,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/container/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/contentSizedRows/index.html</loc>
@@ -1657,7 +1724,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/nestedRecordFields/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/examples/grid/orderReviewDesk/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/pinnedColumns/index.html</loc>
@@ -1677,11 +1748,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/treeBigData/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/grid/valueBanding/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/layout/card/index.html</loc>
@@ -1697,7 +1768,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/layout/sideBySide/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/list/animate/index.html</loc>
@@ -1724,12 +1795,24 @@
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/list/mobileSearch/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/list/onAir/index.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/list/pullToRefresh/index.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/list/reorder/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/examples/list/swipeActions/index.html</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/menu/context/index.html</loc>
@@ -1757,7 +1840,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/popover/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/preloadingAssets/index.html</loc>
@@ -1816,12 +1899,16 @@
     <lastmod>2026-11-05</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/sheet/base/index.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/sitemap/index.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/stateProvider/advanced/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/stateProvider/dialog/index.html</loc>
@@ -1865,7 +1952,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/tab/container/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/table/container/index.html</loc>
@@ -1873,15 +1960,23 @@
   </url>
   <url>
     <loc>https://neomjs.com/examples/tableFiltering/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/tabs/index.html</loc>
     <lastmod>2025-06-16</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/theme/kitchenSink/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/examples/theme/specimen/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/timeline/basic/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/todoList/version1/index.html</loc>
@@ -1900,16 +1995,20 @@
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
+    <loc>https://neomjs.com/examples/toolbar/navigation/index.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
     <loc>https://neomjs.com/examples/tooltip/index.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/tree/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/treeAccordion/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/examples/videoMove/index.html</loc>
@@ -1926,6 +2025,11 @@
   <url>
     <loc>https://neomjs.com/examples/worker/task/index.html</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/news/releases/14.1.0</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/releases/14.0.0</loc>
@@ -2048,11 +2152,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://neomjs.com/news/releases/11.12.0</loc>
-    <lastmod>2025-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://neomjs.com/news/blog/web-desktop-built-by-ai-peers-who-own-their-work</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.9</priority>
@@ -2104,17 +2203,17 @@
   </url>
   <url>
     <loc>https://neomjs.com/news/blog/building-a-multi-window-dashboard-with-dock-layouts</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/blog/multi-window-dashboards-with-dock-layouts</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://neomjs.com/news/blog/a-workspace-that-can-leave-its-window</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -2164,7 +2263,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/news/blog/v10-deep-dive-state-provider</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
