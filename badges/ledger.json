@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-01T11:57:09Z",
+  "cursor": "2026-12-02T00:39:13Z",
   "accounts": [
     {
       "id": 6301,
@@ -1131,6 +1131,14 @@
       "firstMerge": "2026-10-25T14:25:13Z"
     },
     {
+      "id": 219110351,
+      "logins": [
+        "ZYZ666-RGB"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-01T15:25:34Z"
+    },
+    {
       "id": 224312127,
       "logins": [
         "sandeep780049"
@@ -1203,11 +1211,19 @@
       "firstMerge": "2026-11-19T20:36:37Z"
     },
     {
+      "id": 234582933,
+      "logins": [
+        "cangen185-sudo"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-01T18:17:27Z"
+    },
+    {
       "id": 238554143,
       "logins": [
         "TruTruMaster"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-11-28T14:22:40Z"
     },
     {
@@ -1233,6 +1249,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-12T12:49:29Z"
+    },
+    {
+      "id": 252762175,
+      "logins": [
+        "GabrielVarao"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-01T20:54:01Z"
     },
     {
       "id": 260356847,
@@ -1315,5 +1339,5 @@
       "firstMerge": "2026-11-18T12:02:23Z"
     }
   ],
-  "digest": "1b3f48662017a2cfe1a6d723285e57b5e30791b88583b32de76c4ccf0772ede0"
+  "digest": "0738d5c6d0068a3cc7c16c5227a1d902fece71abacb1cd29191ea26488c1f5b5"
 }
