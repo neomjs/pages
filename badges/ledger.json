@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-02T11:10:21Z",
+  "cursor": "2026-12-03T01:50:32Z",
   "accounts": [
     {
       "id": 6301,
@@ -416,6 +416,14 @@
       ],
       "count": 2,
       "firstMerge": "2026-11-12T02:58:34Z"
+    },
+    {
+      "id": 78624319,
+      "logins": [
+        "radouane-tamouss"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
       "id": 79481594,
@@ -1039,7 +1047,7 @@
       "logins": [
         "AryanSingh2029"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-11-16T20:57:50Z"
     },
     {
@@ -1231,7 +1239,7 @@
       "logins": [
         "TruTruMaster"
       ],
-      "count": 4,
+      "count": 6,
       "firstMerge": "2026-11-28T14:22:40Z"
     },
     {
@@ -1355,5 +1363,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "f610ad1320805e24badf2f09c808d6cffe9a39172e7d174f9c87e593e9633bc5"
+  "digest": "e61a0a02e195273a45634378626d5a0adc89eaf969f1cb452b389af4916061c6"
 }
