@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-03T13:22:40Z",
+  "cursor": "2026-12-04T00:56:09Z",
   "accounts": [
     {
       "id": 6301,
@@ -152,6 +152,14 @@
       ],
       "count": 2,
       "firstMerge": "2023-06-01T13:31:34Z"
+    },
+    {
+      "id": 11065011,
+      "logins": [
+        "akysil"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-03T17:46:20Z"
     },
     {
       "id": 15004741,
@@ -422,7 +430,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
@@ -656,6 +664,14 @@
       ],
       "count": 3,
       "firstMerge": "2024-10-02T19:30:52Z"
+    },
+    {
+      "id": 125769113,
+      "logins": [
+        "rodrigoDearo"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-03T17:44:56Z"
     },
     {
       "id": 126165171,
@@ -1363,5 +1379,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "663ab071e8d3408aec19ade28c8bd673d75e9ecb5d1d6f919a02de394b3862c8"
+  "digest": "390a8c5617dd7b403c1438d5003a45e9ddd9e623fdfcb0db077697b26446dcc4"
 }
