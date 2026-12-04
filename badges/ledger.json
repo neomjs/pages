@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-04T00:56:09Z",
+  "cursor": "2026-12-04T08:25:58Z",
   "accounts": [
     {
       "id": 6301,
@@ -1331,6 +1331,14 @@
       "firstMerge": "2026-09-25T10:09:52Z"
     },
     {
+      "id": 278590956,
+      "logins": [
+        "fareedvali0708-cmyk"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-04T08:25:58Z"
+    },
+    {
       "id": 284591907,
       "logins": [
         "TanNghiB2303833"
@@ -1379,5 +1387,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "390a8c5617dd7b403c1438d5003a45e9ddd9e623fdfcb0db077697b26446dcc4"
+  "digest": "e7aaa086e1c1ec3f4db0d7dd89418b6c459a99fa9ecbd277cb909b9ee0ac0018"
 }
