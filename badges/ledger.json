@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-05T17:05:31Z",
+  "cursor": "2026-12-05T21:00:56Z",
   "accounts": [
     {
       "id": 6301,
@@ -867,6 +867,14 @@
       "firstMerge": "2026-11-10T14:08:44Z"
     },
     {
+      "id": 167665311,
+      "logins": [
+        "SHANNWD"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-05T19:39:09Z"
+    },
+    {
       "id": 168086620,
       "logins": [
         "GautamSahu028"
@@ -1071,7 +1079,7 @@
       "logins": [
         "AryanSingh2029"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-11-16T20:57:50Z"
     },
     {
@@ -1081,6 +1089,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-16T08:09:45Z"
+    },
+    {
+      "id": 197369441,
+      "logins": [
+        "Prachi-Sharnagat"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-05T21:00:56Z"
     },
     {
       "id": 197963089,
@@ -1403,5 +1419,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "ebd10532dbf3ef95a6301eff864a5e2eede39ae4580a98b0b208fc3e4d79f7c4"
+  "digest": "2e6a4bc2a162af9b0c67aeac410f2f9257d043f364d5115c99a3983dece759c1"
 }
