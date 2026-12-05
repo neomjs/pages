@@ -1,11 +1,15 @@
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
+import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-const [mode, dataRoot, workspace = 'invoice-review'] = process.argv.slice(2);
+const [mode, dataRoot, workspace = 'invoice-review', handoffPath] = process.argv.slice(2);
 if (!['write', 'read'].includes(mode) || !dataRoot) {
-    throw Error('Usage: node handoff.mjs write|read DATA_DIR [WORKSPACE]');
+    throw Error('Usage: node handoff.mjs write|read DATA_DIR [WORKSPACE] [HANDOFF.txt]');
 }
+
+// The browser exports just the records available at the time the reader selected.
+const handoffText = mode === 'write' && handoffPath ? await readFile(handoffPath, 'utf8') : null;
 
 const client = new Client({name: 'decision-lab-' + mode, version: '1.0'});
 const transport = new StdioClientTransport({
@@ -21,9 +25,9 @@ try {
         name: 'add_memory',
         arguments: {
             agent: 'desk-writer',
-            prompt: 'Choose the invoice set for an attachment in this exercise.',
-            decisionContext: 'Local exercise. Compare the last invoice, not just the first.',
-            response: 'D1: the exercise owner chose the inspected preview. Attach through INV-1258. The full export still ends at INV-1298.'
+            prompt: handoffText !== null ? 'Pass this review record to the next reader.' : 'Choose the invoice set for an attachment in this exercise.',
+            decisionContext: 'Local reader exercise. Only the shareable record belongs in the response.',
+            response: handoffText ?? 'D1: the exercise owner chose the inspected preview. Attach through INV-1258. The full export still ends at INV-1298.'
         }
     } : {
         name: 'query_recent_turns',
