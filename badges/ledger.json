@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-04T21:36:31Z",
+  "cursor": "2026-12-05T00:39:00Z",
   "accounts": [
     {
       "id": 6301,
@@ -438,7 +438,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
@@ -1403,5 +1403,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "3b011b88f60ef44b5331df87da1bc78c0e2d4cd84abc289aec1c600a3b0c7dd4"
+  "digest": "16a44ac2d9b6853912db197d4a2193e1c895796f3b8059ef9915d66a62d7886a"
 }
