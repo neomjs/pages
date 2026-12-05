@@ -2,7 +2,7 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 import {resolve} from 'node:path';
 
-const [mode, dataRoot, workspace = 'invoice-review'] = process.argv.slice(2);
+const [mode, dataRoot, workspace = 'review-desk'] = process.argv.slice(2);
 if (!['write', 'read'].includes(mode) || !dataRoot) {
     throw Error('Usage: node handoff.mjs write|read DATA_DIR [WORKSPACE]');
 }
@@ -21,9 +21,9 @@ try {
         name: 'add_memory',
         arguments: {
             agent: 'desk-writer',
-            prompt: 'Choose the invoice set for an attachment in this exercise.',
-            decisionContext: 'Local exercise. Compare the last invoice, not just the first.',
-            response: 'D1: the exercise owner chose the inspected preview. Attach through INV-1258. The full export still ends at INV-1298.'
+            prompt: 'Hand over the evidence rule for a change to keyboard navigation.',
+            decisionContext: 'Local exercise. Keep the public decision and its source together.',
+            response: 'Existing non-CI coverage follows the changed feature. Grace credits Tobi with choosing that trigger. Even a silent PR description still owes the browser journey. Source: https://github.com/neomjs/neo/pull/15123#pullrequestreview-4681493188'
         }
     } : {
         name: 'query_recent_turns',
