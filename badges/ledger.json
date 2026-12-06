@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-06T06:02:03Z",
+  "cursor": "2026-12-06T17:54:39Z",
   "accounts": [
     {
       "id": 6301,
@@ -144,6 +144,14 @@
       ],
       "count": 1,
       "firstMerge": "2020-05-23T13:47:27Z"
+    },
+    {
+      "id": 8777777,
+      "logins": [
+        "NginxL"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-06T17:54:39Z"
     },
     {
       "id": 9343751,
@@ -336,6 +344,14 @@
       ],
       "count": 5,
       "firstMerge": "2023-08-11T11:37:44Z"
+    },
+    {
+      "id": 55878891,
+      "logins": [
+        "kalongol"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-06T15:23:38Z"
     },
     {
       "id": 58832428,
@@ -632,6 +648,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-21T13:23:46Z"
+    },
+    {
+      "id": 116796824,
+      "logins": [
+        "hedigrrr1"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-06T17:26:47Z"
     },
     {
       "id": 117378960,
@@ -1119,7 +1143,7 @@
       "logins": [
         "Prachi-Sharnagat"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-05T21:00:56Z"
     },
     {
@@ -1451,5 +1475,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "f3a8c6456d59316cb3a70d1921c1df9158037b90b73ae285138e30582dbfe156"
+  "digest": "930e234bb040ea301e1e3f62151df7690dddb02ac27aaadef3fee15a5c0f3f1a"
 }
