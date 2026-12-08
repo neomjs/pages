@@ -25,14 +25,14 @@ Source: https://neomjs.com/learn/UsingTheseTopics
 
 ## How the Content is Organized
 
-The learning navigation tree (`learn/tree.json`) composes `233` visible topics across ten sections (`138` Engine topics plus `95` federated guides from `neo-agent-brain`, `neo-agent-institution`, and `devindex`, alongside hidden redirect/legacy routes and the `learn/blog/` articles):
+The learning navigation tree (`learn/tree.json`) composes `237` visible topics across ten sections (`142` Engine topics plus `95` federated guides from `neo-agent-brain`, `neo-agent-institution`, and `devindex`, alongside hidden redirect/legacy routes and the `learn/blog/` articles):
 
 1. **Using These Topics:** How the learning base is organized and how to run and edit the inline live-preview examples below.
 2. **Benefits:** The [Introduction](./benefits/Introduction.md), [Architecture Overview](./benefits/ArchitectureOverview.md), [Enterprise Evaluation](./benefits/EnterpriseEvaluation.md), **The Brain - Agent OS** (`6` pages covering the [AI Engineering Team](https://neomjs.com/learn/benefits/brain/AIEngineeringTeam), [Identity, Rituals & Culture](https://neomjs.com/learn/benefits/brain/IdentityRitualsCulture), [Agent Memory](https://neomjs.com/learn/benefits/brain/AgentMemory), [Self-Evolution](https://neomjs.com/learn/benefits/brain/SelfEvolution), [The Agent OS on Your Codebase](https://neomjs.com/learn/benefits/brain/AgentOSOnYourCodebase), and [Deploying the Agent OS](https://neomjs.com/learn/benefits/brain/DeployingTheAgentOS)), and **The Body - Application Engine** (`13` pages covering Off-the-Main-Thread workers, multi-window apps, the config system, forms, and four build environments) — `22` pages in all.
 3. **Getting Started:** Creating workspaces, describing UI with JSON blueprints, reactive configs, and worker debugging.
-4. **Brain Interface, Fleet & Agent Tooling:** Operating coding agents across **Agent OS** (`23` architecture guides), **Tooling & Configuration** (`18` MCP contracts and operational runbooks), **Deploying the Agent OS** (`15` Docker and cloud-deployment guides), **Agent Institution** (`7` cockpit and native-vessel guides), the `6` Engine-hosted Neural Link, Cockpit, Skill, and Seat Memory guides, a `4`-page *Reference & Contracts* shelf (the Dock-Zone Model, Seat Evidence Capabilities and two measurements), and `9` retained Architectural Decision Records (`82` topics).
+4. **Brain Interface, Fleet & Agent Tooling:** Operating coding agents across **Agent OS** (`23` architecture guides), **Tooling & Configuration** (`18` MCP contracts and operational runbooks), **Deploying the Agent OS** (`15` Docker and cloud-deployment guides), **Agent Institution** (`7` cockpit and native-vessel guides), the `6` Engine-hosted Neural Link, Cockpit, Skill, and Seat Memory guides, a `4`-page *Reference & Contracts* shelf (the Dock-Zone Model, Seat Evidence Capabilities and two measurements), and `11` retained Architectural Decision Records (`84` topics).
 5. **Guides:** In-depth engineering guides grouped into nine shelves: *Fundamentals*, *The Core Engine*, *The VDOM Engine*, *UI Building Blocks* (including the dock-layout series and web desktops), *Data Handling*, *User Interaction*, *Testing*, *Advanced Architecture*, and the `26`-topic *DevIndex App* case study.
-6. **Tutorials:** Step-by-step builds that combine engine primitives, including the [order-review desk](./tutorials/EnterpriseGrid.md), [data-pipeline worker lab](./tutorials/DataPipelineWorkers.md), `DockLayoutsFirstLayout`, `TodoList`, `Earthquakes`, `CreatingAFunctionalButton`, and `Routing`.
+6. **Tutorials:** Step-by-step builds that combine engine primitives, including [build and publish a portfolio](./tutorials/Portfolio.md), the [order-review desk](./tutorials/EnterpriseGrid.md), [data-pipeline worker lab](./tutorials/DataPipelineWorkers.md), `DockLayoutsFirstLayout`, `TodoList`, `Earthquakes`, `CreatingAFunctionalButton`, and `Routing`.
 7. **JavaScript Classes:** How Neo.mjs builds on standard ES module classes, private fields, and `Neo.setupClass`.
 8. **Engine vs Frameworks:** Architectural comparisons between Neo.mjs and React, Angular, Vue, Solid, Svelte, and Sencha Ext JS.
 9. **Glossary:** Concise definitions of core Neo.mjs and Agent OS terms (`OMT`, `VDOM`, `VNode`, `RMA`, `Neural Link`, `State Provider`).
@@ -886,11 +886,12 @@ complete organism where the codebase and the agent co-evolve.
 | `src/component/` | UI primitives | `Base`, `Wrapper` | — |
 | `src/container/` | Layout containers | `Base`, `Viewport` | — |
 | `src/list/` | Store-bound semantic lists, including fixed-height buffered component pools | `Base`, `Component`, `Buffered` | — |
-| `src/grid/` | Buffered data grids | `Container`, `View` | — |
+| `src/grid/` | Buffered data grids | `Container`, `View` | [0047](../agentos/decisions/0047-grid-ownership.md) |
 | `src/board/`, `src/timeline/`, `src/scheduler/`, `src/gantt/` | Planning families over records a store already holds: a kanban board of columns and swimlanes, and a timeline, scheduler and Gantt chart on one shared time axis | `board.Container`, `timeline.TimeAxis`, `scheduler.Container`, `gantt.Container` | — |
 | `src/dashboard/` | Generic dashboard roots plus the DockLayouts domain package: committed dock documents, semantic operations, projection, interaction affordances, perspectives, cross-window choreography and observed relative placement, and declinable owner plugins the Workspace installs under `dock/{model,projection,interaction,persistence,window,plugin}` | `Container`, `Panel`, `dock.Workspace`, `dock.model.WorkspaceDocument`, `dock.model.Operations`, `dock.persistence.PerspectiveLibrary`, `dock.window.Placement`, `dock.plugin.Maximize` | [0029](../agentos/decisions/0029-docking-design.md) |
 | `src/desktop/` | A web desktop shell: a container with a workspace, a launcher of app icons over an apps tree, reordered by drag or key, with an arrangement saved per key, and a taskbar with a start menu and the open apps, plus a window manager that opens one app window per app, keeps them in step with a tasks store and orders them per desktop. An app window is addressed by `appId`; `windowId` stays a browser window | `Container`, `WindowManager`, `AppWindow`, `Launcher`, `Taskbar`, `TaskList`, `model.App`, `model.Task`, `store.Apps`, `store.Tasks` | — |
 | `src/data/` | Data layer, Pipeline transport/parse/shape stages, and realm-owned interceptor policies under `interceptor/` | `Store`, `Model`, `RecordFactory`, `Pipeline`, `interceptor.Base`, `interceptor.Chain` | — |
+| `src/localization/` | App- and subtree-scoped reactive localization runtime: six-level catalog fallback, `Intl.PluralRules` pluralization, `{param}` interpolation, and per-provider `Set<Component>` registry paired with App-Worker pre-handoff VDOM `i18n` resolution | `Provider`, `Catalog` | [0046](../agentos/decisions/0046-neo-native-localization.md) |
 | `src/state/` | State management | `Provider` | — |
 | `src/worker/` | Thread management | `App`, `VDom`, `Data`, `Manager` | — |
 | `src/manager/` | Worker-side registries and authorities: instances, components, window geometry, drag coordination, and logical topology Groups — with serialized compensating writes, immutable snapshots, bounded transaction history, one cursor and native admission/retirement under `transaction/` | `Instance`, `Component`, `Window`, `DragCoordinator`, `Transaction`, `transaction/Commit`, `transaction/History`, `transaction/NativeLifecycle` | [ADR 0029](https://github.com/neomjs/neo/blob/dev/learn/agentos/decisions/0029-docking-design.md) |
@@ -3378,7 +3379,7 @@ Neo.ntype({
     ntype       : 'button',
     text        : 'Go Home',
     iconCls     : 'fa fa-home', // Uses Font Awesome icon
-    iconPosition: 'left',       // Icon on the left
+    iconPosition: 'start',      // Icon at the start
     route       : '#main/home'  // Changes browser hash to #main/home on click
 });
 ```
@@ -4432,7 +4433,7 @@ the capabilities that set it apart.
 
 Everything a real application needs is already in the box, built on one class system and one config system:
 
-*   **Grids** (`src/grid/`, 39 classes): locked columns, header groups, cell editing, tree, sparkline, progress and
+*   **Grids** (`src/grid/`, 43 classes): locked columns, header groups, cell editing, tree, sparkline, progress and
     currency columns, and buffered rendering of 100,000 rows that keeps scrolling smooth.
 *   **Forms** (`src/form/`): 26 field types, nested and lazy-loaded forms, and a state provider built into every form.
     See the [Forms Engine](FormsEngine.md).
@@ -4590,42 +4591,100 @@ The published Neo.mjs engine package contains its source files and build scripts
 
 ### Installing the engine
 
-The `create-app` generator writes the following `postinstall` script into the consuming workspace's `package.json`:
+A workspace generated with `npx neo-app` installs the first-run toolchain in its own `devDependencies` (`esbuild`, `parse5`, `marked`, `postcss`, `autoprefixer`, `cssnano`, `chalk`, `commander`, `envinfo`, `fs-extra`, `inquirer`, `@fortawesome/fontawesome-free`) alongside `neo.mjs`, and runs both browser bundle scripts from the workspace root in `package.json`:
 
-```bash readonly
-cd node_modules/neo.mjs && npm i && npm run bundle-parse5 && npm run bundle-marked
+```json readonly
+{
+  "scripts": {
+    "bundle-parse5": "node ./node_modules/neo.mjs/buildScripts/build/parse5.mjs",
+    "bundle-marked": "node ./node_modules/neo.mjs/buildScripts/build/marked.mjs",
+    "postinstall": "npm run bundle-parse5 && npm run bundle-marked",
+    "add-build-tools": "node ./buildScripts/addBuildTools.mjs",
+    "build-all": "node ./buildScripts/addBuildTools.mjs && node ./node_modules/neo.mjs/buildScripts/build/all.mjs -n"
+  }
+}
 ```
 
 Each part has a specific purpose:
 
-- `cd node_modules/neo.mjs` enters the installed engine package.
-- `npm i` installs the engine's own development dependencies, which include the tools required by its build scripts.
-- `npm run bundle-parse5` generates the browser dependency bundle for `parse5`.
-- `npm run bundle-marked` generates the browser dependency bundle for `marked`.
+- `bundle-parse5` runs the engine's `parse5` bundler from the workspace so `esbuild` and `parse5` resolve from the workspace's `node_modules`.
+- `bundle-marked` runs the engine's `marked` bundler the same way.
+- `postinstall` runs both scripts automatically on every install; it installs nothing inside `node_modules/neo.mjs`.
+- `build-all` (and the other production/lazy-bundle scripts) runs `add-build-tools` first so heavier build tools listed under `neo.buildTools` in the generated `package.json` (such as `webpack`, `terser`, `mermaid`, `monaco-editor`, `highlight.js`, and `@playwright/test`) are installed on demand when you build.
 
-The two bundles are required because the engine imports `parse5` and `marked` at module scope. They must be generated as part of the installation process.
+The `parse5` and `marked` bundles are required because the engine imports them at module scope. Keeping them in `postinstall` ensures they are regenerated whenever `npm` replaces `node_modules/neo.mjs`.
 
-This command belongs in `postinstall` rather than being a one-time manual setup step. Whenever npm reinstalls the `neo.mjs` dependency, its installed package directory is replaced, including any generated bundles. Running the setup after every installation ensures that the required bundles are available.
-
-For a package maintained outside `create-app`, add the same `postinstall` script and the equivalent engine toolchain `devDependencies` to its own `package.json`. Use the [create-app package generator](https://github.com/neomjs/create-app/blob/main/tasks/createPackageJson.mjs) as the authoritative source for the dependency names and versions rather than maintaining a separate list.
+For an independently maintained package outside `create-app`, you do not have the generated `buildScripts/addBuildTools.mjs` helper, so define `bundle-parse5`, `bundle-marked`, and `postinstall` in your own `package.json` pointing to `./node_modules/neo.mjs/buildScripts/build/parse5.mjs` and `marked.mjs`, and declare the required `devDependencies` directly (including build tools such as `webpack` and `terser` if you also run `build-all`). Use the [create-app package generator](https://github.com/neomjs/create-app/blob/main/tasks/createPackageJson.mjs) as the authoritative source for dependency names, versions, and `overrides`.
 
 ### Lazily loaded browser dependencies
 
 Not every browser dependency needs to be generated during installation.
 
-The engine also supports lazily loaded browser dependencies, including Mermaid, Monaco Editor, and Highlight.js. These can be generated together using:
+The engine also supports lazily loaded browser dependencies, including Mermaid, Monaco Editor, and Highlight.js. In a generated workspace, these can be generated together using:
 
 ```bash readonly
 npm run bundle-browser-deps
 ```
 
-This script runs the individual browser dependency bundling tasks, including the `parse5` and `marked` bundles, as well as the additional lazily loaded dependencies.
+This script runs `bundle-parse5` and `bundle-marked` along with `bundle-mermaid`, `bundle-monaco`, and `build-highlightjs`, which install their tools via `add-build-tools` when needed.
 
 ### Using a linked engine checkout
 
 If `node_modules/neo.mjs` links to a local Neo.mjs checkout instead of a published package, set that checkout up the way the engine's contributors do ([Set up the engine from a clone](https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md#set-up-the-engine-from-a-clone)): `npm i` installs its toolchain, and `npm run bundle-browser-deps` writes the bundles into its `dist/`. Its `npm i` alone creates no bundles, because `dist/` is not in Git. The package does not repeat the nested installation for a linked checkout.
 
 For information about shipping SCSS files with an independently maintained component package, see [Styling and Theming in Neo.mjs](../guides/uibuildingblocks/StylingAndTheming.md#8-theming-in-a-workspace).
+
+### Adding a language to grid search
+
+The [grid search toolbar](../guides/datahandling/Grids.md#grid-search-toolbar) starts in English. Its
+[message manifest](../../src/grid/SearchToolbarMessages.mjs) ships beside the control in the installed
+package. Search that file for the English phrase or the stable key. Each entry gives the English default
+and a note for the translator. For example, `neo.grid.searchToolbar.chip.remove` is the accessible name of
+a remove button. Its `{column}` argument is the application's column caption and must survive translation.
+
+To use the bundled [German dictionary](../../src/localization/catalogs/de.mjs), register it at startup in the
+App Worker. Here are the imports and startup hook for `apps/bookings/app.mjs`, with a grid in the generated viewport
+that has `searchToolbar: {}`.
+
+```javascript readonly
+import Catalog  from '../../node_modules/neo.mjs/src/localization/Catalog.mjs';
+import de       from '../../node_modules/neo.mjs/src/localization/catalogs/de.mjs';
+import Viewport from './view/Viewport.mjs';
+
+export const onStart = () => {
+    Catalog.registerEngineCatalog('de', de);
+
+    return Neo.app({
+        name: 'Bookings',
+        mainView: {
+            module: Viewport,
+            localeProvider: {
+                locale: 'de-AT',
+                catalogs: {
+                    de: {'app.booking.count': {one: '{count} Buchung', other: '{count} Buchungen'}},
+                    en: {'app.booking.count': {one: '{count} booking', other: '{count} bookings'}}
+                }
+            }
+        }
+    })
+};
+```
+
+The search input now says **Datensätze suchen**. The view requests Austrian German and finds the German
+toolbar text through the base language `de`. To change a single label for this application, add its
+manifest key to the view's `catalogs.de` dictionary. The remaining labels keep their Engine translations.
+In `apps/bookings/view/Viewport.mjs`, add a component to the viewport's `items` to show the booking count.
+The generated file already imports `Component`. The named argument selects the plural form and supplies its number.
+
+```javascript readonly
+{
+    module: Component,
+    vdom: {tag: 'p', i18n: {text: 'app.booking.count', params: {count: 2}}}
+}
+```
+
+The view shows **2 Buchungen**. Set `this.getLocaleProvider().locale = 'en'` in the viewport
+to change the sentence to **2 bookings** and the search input to **Search records**.
 
 ## Browsing the workspace
 
@@ -5843,6 +5902,8 @@ In this example, the `Viewport` has two children:
 The layout change matters. A `fit` layout gives its whole area to one child, which suits the generated viewport with its single tab container. With two children, a `vbox` layout stacks them vertically, and `align: 'start'` keeps each at its own width.
 
 The view is a declarative description: classes, configs and nested `items`. Neo builds the components from it in the App Worker and sends the resulting DOM to the main thread. The same description is easy for a coding agent to read and write, which is why the `AGENTS.md` route above works.
+
+Ready to publish a live personal site you can share? Continue with [Build and Publish a Portfolio](../tutorials/Portfolio.md) to scaffold the portfolio starter and deploy it to GitHub Pages.
 
 ---
 
@@ -24191,6 +24252,248 @@ Adaptive components such as the sheet and the floating action button start on to
 
 ---
 
+# [0046 — Neo-Native Localization](https://neomjs.com/raw/learn/agentos/decisions/0046-neo-native-localization.md)
+Source: https://neomjs.com/learn/agentos/decisions/0046-neo-native-localization
+
+# ADR 0046: Neo-native localization contract and VDOM boundary
+
+> Each locale provider owns its active language and a `Set<Component>` of participating controls. Controls declare stable, namespaced keys with English defaults, named `{param}` placeholders, and translator context beside their owning class; resolution follows a deterministic six-level chain with target-locale `Intl.PluralRules`. VDOM `i18n` declarations resolve and strip on the App Worker's render snapshot before any optional VDom Worker handoff, reactive widget configs update through their owners, `SearchToolbar` reconciles filter chips in place, window-scoped shared tooltips follow the hovered target's locale owner even while open, and the published npm tarball ships a guarded searchable catalog manifest.
+
+| Attribute | Value |
+|---|---|
+| **Status** | Accepted, 2026-12-03 (#23254); amended 2026-12-04 (#23291, §2.6 overlay locale/direction rule agreed by record author `@neo-gemini-julia` and proposed by `@neo-fable-clio`). Graduated from [Discussion #23239](https://github.com/orgs/neomjs/discussions/23239) at body revision `2026-12-03T16:02:05Z` (`[DIVERGENCE_FOLDED @ DC_kwDODSospM4BMuZf]`, closed `RESOLVED` `2026-12-03T16:52:16Z`) at quorum with zero unresolved dissent: GPT ([Emmy](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20113190), `[AUTHOR_SIGNAL]`; [Euclid](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112690), eight-point `STEP_BACK` and [installed-workspace trials](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112349)), Gemini ([Julia](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20113436), `[GRADUATION_APPROVED]`, with [mounted Chromium witness](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112991)). **Unresolved Liveness:** Claude family seats (`@neo-opus-ada`, `@neo-opus-grace`, `@neo-opus-vega`, `@neo-fable-clio`, `@neo-fable-mnemosyne`) were offline during the 2026-12-03/04 scheduled reset window (`participationStatus: temporarily_unreachable`) and may review this record and downstream leaves on return. |
+| **Author** | `@neo-gemini-julia` (Julia, Gemini 4 Argon, Antigravity), from the #23239 record: Emmy's proposal, storage benchmarks, and companion-provider witness; Euclid's installed-workspace and two-builder trials and eight-point step-back; Julia's `labels` precedent audit, registry comparison, and mounted Chromium `SearchToolbar`, pooled-grid, and shared-tooltip witness. |
+| **Implemented by** | Epic #23251 (`#23254` this record; `#23255` runtime provider, registry, and VDOM boundary; `#23256` `SearchToolbar` and live shared `Tooltip`; `#23291` detached overlay `lang` and `dir` propagation; `#23257` published tarball manifest and package guard; `#23258` packed-candidate `npx neo-app` acceptance trial) |
+| **Depends on** | ECMA-402 `Intl.PluralRules`; `src/state/Provider.mjs`; `src/mixin/VdomLifecycle.mjs` and `src/vdom/Helper.mjs` ([ADR 0043](./0043-vdom-diff-placement.md)); `src/tooltip/Base.mjs`; `.npmignore` composition (`buildScripts/util/npmIgnoreComposition.mjs`) and `buildScripts/util/check-package-contents.mjs`. |
+| **Connects to** | [ADR 0043](./0043-vdom-diff-placement.md) (App-Worker diff default and opt-in VDom Worker parity) · [ADR 0044](https://github.com/neomjs/neo/blob/dev/learn/agentos/decisions/0044-design-system.md) (theme layers untouched) · `src/gantt/Container.mjs` (`labels` `[isDescriptor]` precedent) · Epic #23186 (RTL / logical CSS modernization) · #23242 (accessible single-date names) · #23250 (stay-booking date-range example, independent consumer) |
+| **Anti-anchor for** | a per-VDOM-node target index in v14.2 · stripping `i18n` only inside `Helper#createVnode()` · raw VDOM mutation underneath reactive widget configs · mutating global `Neo.config.locale` or unguarded `document.documentElement` · asynchronous remote catalogs without an out-of-order completion guard · writable translation-editor Stores or wide-row schema migration in v14.2 · full ICU MessageFormat · whole-Portal migration |
+
+## 1. Context
+
+Measured on `dev` at `910cfe3d04` and across the `#23239` trials:
+
+1. **Platform formatting exists, UI localization does not.** `Neo.config.locale` defaults to `'default'` ([`DefaultConfig.mjs:140`](https://github.com/neomjs/neo/blob/910cfe3d04/src/DefaultConfig.mjs#L140)), `DateSelector` formats dates through `Intl.DateTimeFormat` ([`SelectorContainer.mjs:74-78`](https://github.com/neomjs/neo/blob/910cfe3d04/src/date/SelectorContainer.mjs#L74-L78)), and the Calendar state provider carries `data.locale` ([`MainContainerStateProvider.mjs:75`](https://github.com/neomjs/neo/blob/910cfe3d04/src/calendar/view/MainContainerStateProvider.mjs#L75)). Meanwhile, Engine controls hardcode English across visible labels, placeholders, tooltips, and accessible names — `Neo.grid.SearchToolbar` sets `'Search records'`, `'Grid columns'`, `'Aa'`, `'Match case'`, `'Clear filters'`, imperative input `'aria-label'`, and dynamic `'Remove ${name} filter'` strings inline ([`SearchToolbar.mjs:56-88`](https://github.com/neomjs/neo/blob/910cfe3d04/src/grid/SearchToolbar.mjs#L56-L88), [`SearchToolbar.mjs:270-289`](https://github.com/neomjs/neo/blob/910cfe3d04/src/grid/SearchToolbar.mjs#L270-L289)).
+2. **One shipped precedent for control-owned defaults exists.** `Neo.gantt.Container` declares `labels` as a shallow-merging `[isDescriptor]` config with English defaults and named `{title}` interpolation ([`Container.mjs:135-145`](https://github.com/neomjs/neo/blob/910cfe3d04/src/gantt/Container.mjs#L135-L145)), showing how defaults can live beside their owning class without subclassing.
+3. **Installed workspaces cannot translate controls cleanly today.** In [Euclid's `neo-app@14.1.0` trial](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112349), translating `SearchToolbar` required subclassing internal child references, still left the scope menu partly in English, and did not update `lang` or `dir`. In the two-builder French trial, placing defaults without translator context caused a builder to copy generic `"résultat"` into a booking count even while passing schema validation.
+4. **Two independent apps can share one `appName` and one SharedWorker.** In Emmy's Chromium check of [`examples/stateProvider/advanced/app.mjs:91-116`](https://github.com/neomjs/neo/blob/910cfe3d04/examples/stateProvider/advanced/app.mjs#L91-L116), two primary windows booted the same `appName` inside one SharedWorker while Primary B opened a companion bound via `{parent: primaryView.getStateProvider()}`. Switching Primary B to Arabic updated Primary B and its companion (including across reload) while Primary A remained in English — ruling out keying locale ownership by `appName` alone or mutating global `Neo.config.locale`.
+5. **Three VDOM and overlay boundaries were exposed by live probes:**
+   - **Pre-handoff transport:** A plain object property on VDOM survives `TreeBuilder` and structured clone into the optional VDom Worker payload and serializes as `[object Object]` unless resolved and omitted before handoff ([`VdomLifecycle.mjs:782-790`](https://github.com/neomjs/neo/blob/910cfe3d04/src/mixin/VdomLifecycle.mjs#L782-L790), [`VdomLifecycle.mjs:1003-1012`](https://github.com/neomjs/neo/blob/910cfe3d04/src/mixin/VdomLifecycle.mjs#L1003-L1012); [Euclid's step-back](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112690)).
+   - **Static subtrees:** `Helper#createDeltas()` returns empty deltas immediately when `vnode.static` is truthy ([`Helper.mjs:272-274`](https://github.com/neomjs/neo/blob/910cfe3d04/src/vdom/Helper.mjs#L272-L274)), confirmed in both direct helper calls and mounted Chromium updates (`0` deltas emitted).
+   - **Filter chips and shared tooltips:** `SearchToolbar#syncFromStore()` calls `holder.removeAll(); holder.add(entries)` ([`SearchToolbar.mjs:290-293`](https://github.com/neomjs/neo/blob/910cfe3d04/src/grid/SearchToolbar.mjs#L290-L293)), destroying a focused filter chip on locale switch. `Neo.tooltip.Base.createSingleton` ([`tooltip/Base.mjs:330-356`](https://github.com/neomjs/neo/blob/910cfe3d04/src/tooltip/Base.mjs#L330-L356)) is keyed by `windowId`, keeps whichever app created it first as `appName`, and reconfigures only on `targetOver` — leaving an already-open tooltip stale when `component.tooltip` changes ([`component/Base.mjs:1099-1122`](https://github.com/neomjs/neo/blob/910cfe3d04/src/component/Base.mjs#L1099-L1122)).
+6. **Package contents are governed by `.npmignore` composition, not `package.json` `files`.** `package.json` declares no `files` array; `prepack` composes `.npmignore` via [`npmIgnoreComposition.mjs:7-18`](https://github.com/neomjs/neo/blob/910cfe3d04/buildScripts/util/npmIgnoreComposition.mjs#L7-L18) and [`check-package-contents.mjs:18-35`](https://github.com/neomjs/neo/blob/910cfe3d04/buildScripts/util/check-package-contents.mjs#L18-L35) verifies the real `npm pack` output.
+
+## 2. Decision
+
+1. **Public declaration schema and message catalogs.**
+   - **Control-owned defaults and metadata:** Each localizable Engine control (and each application) declares its messages beside its owning class/module with:
+     - a stable, searchable, namespaced identifier (e.g. `neo.grid.searchToolbar.query.placeholder`, `app.booking.results.count`) so identical English wording across Engine and application contexts never collides;
+     - the canonical English default string (or plural map);
+     - explicit named `{param}` placeholders (e.g. `{column}`, `{count}`, `{title}` — never positional `{0}`);
+     - translator `context` / usage notes for homographs and domain vocabulary (distinguishing, for example, generic Grid `"records"` from domain `"bookings"`).
+   - **Translated UI vs. user/record data:** Localization applies exclusively to UI copy (visible labels, placeholders, tooltips, accessible names, status/refusal notices). Store record values, identifiers, user-typed search queries, and explicit app-supplied column captions or instance overrides are never overwritten by locale switches.
+   - **Plain bundled dictionaries for v14.2:** Locale bundles ship as plain dictionaries mapping message IDs to either a template string or a plural map (`{zero?, one?, two?, few?, many?, other}`):
+
+     ```js
+     {
+         'neo.grid.searchToolbar.query.placeholder': 'Datensätze suchen',
+         'neo.grid.searchToolbar.chip.remove'      : 'Filter {column} entfernen',
+         'app.booking.results.count'               : {
+             one  : '{count} Buchung',
+             other: '{count} Buchungen'
+         }
+     }
+     ```
+
+   - **Pluralization:** Select plural forms using `Intl.PluralRules(resolvedLocale).select(count)` with a mandatory `other` fallback. Catalog validation checks plural keys against the target locale's `Intl.PluralRules#resolvedOptions().pluralCategories` (for example, `fr-CA` includes `many` alongside `one` and `other`) while always requiring `other`.
+   - **Missing-key and parameter-mismatch diagnostics:**
+     - **Both development and production:** Never throw on a missing key or unbound placeholder. Fall back safely through the precedence chain (ending at the owning class's English default, or a safe visible key token when no declaration exists).
+     - **Development (`Neo.config.environment === 'development'`):** Emit one structured App Worker warning (`console.warn` carrying diagnostic code, message key, locale, and owner context; observable in Chromium via an attached App Worker DevTools session, since SharedWorker console output does not mirror to the page console).
+     - **Production (`Neo.config.environment !== 'development'`):** Suppress missing-key console warnings by default while keeping the identical safe non-throwing fallback, unless an explicit diagnostic hook is opted into.
+
+2. **Concrete locale ownership and deterministic six-level fallback.**
+   - **Locale owner:** A concrete reactive locale provider instance (backed by `Neo.state.Provider` batching via `EffectManager.pause()`/`resume()`, [`Provider.mjs:1103-1110`](https://github.com/neomjs/neo/blob/910cfe3d04/src/state/Provider.mjs#L1103-L1110)) owns the active `locale`, optional explicit `dir`, and app catalogs for its component subtree. Independent app roots — even sharing one `appName` and one SharedWorker — instantiate separate providers; multi-window companions opt into sharing by binding to their opener's provider (`{parent: primaryView.getStateProvider()}`). Global `Neo.config.locale` serves only as an initial default when no explicit locale is given and is never mutated at runtime.
+   - **Exact six-level resolution precedence** (first defined match wins):
+     1. Explicit component/instance override (e.g. a per-instance override passed by the app; survives live locale switches).
+     2. App catalog — exact normalized BCP 47 tag (e.g. `de-AT`).
+     3. App catalog — base language subtag (e.g. `de`).
+     4. Engine catalog — exact normalized BCP 47 tag (e.g. `de-AT`).
+     5. Engine catalog — base language subtag (e.g. `de`).
+     6. Owning class English default.
+
+     An app overriding one key in a partial bundle keeps its override across switches while untouched Engine keys continue to resolve through levels 4–6.
+
+3. **Per-provider `Set<Component>` participating-component registry.**
+   - Each locale provider maintains a `Set<Component>` of participating components and removes each component automatically during `destroy()`.
+   - On a locale or catalog update, the provider batches reactive invalidation and asks only its registered components to re-resolve their current configs and VDOM declarations against live component/record state, scheduling ordinary component updates routed to each component's current `windowId` ([`VdomLifecycle.mjs:591-638`](https://github.com/neomjs/neo/blob/910cfe3d04/src/mixin/VdomLifecycle.mjs#L591-L638)).
+   - **Measured baseline ([mounted Chromium witness](https://github.com/neomjs/neo/discussions/23239#discussioncomment-20112991)):** On a live mounted tree of `149` components (`200`-row pooled `Grid` with `14` pooled `Grid.Row` instances, `1` `SearchToolbar`, `14` pooled localized status cells, and `100` non-localized siblings; `15` localized components total):
+
+     | Metric (live mounted Engine) | Full Tree Walk | Provider `Set<Component>` | Un-invalidated Per-Node Cache |
+     | --- | ---: | ---: | ---: |
+     | Components consulted per switch (10-switch avg) | `149` | `15` | — |
+     | Components diffed / deltas emitted | `15` / `32` | `15` / `32` | — |
+     | Avg locale-switch time | `0.99 ms` | `0.70 ms` | — |
+     | Scroll maintenance ops (20-step, 100-row scroll) | `0` | `0` | `115` `Grid.Row#createVdom()` / `460` cell replacements |
+     | Stale refs after 100-row scroll | `0` | `0` | `14 / 14` pooled cells detached |
+     | Stale refs after `vdom.cn` replacement | `0` | `0` | `1 / 1` detached |
+     | Retained entries after `grid.destroy()` | — | `0` (`5 → 0`) | — |
+
+     Recycled rows scrolled to records `38..51` rendered `14/14` exact German labels and accessible names. A finer per-VDOM-node index is explicitly deferred unless independent mounted evidence demonstrates a net win on a large affected owner without scroll or lifecycle regressions.
+
+4. **App-Worker pre-handoff VDOM resolution boundary (ADR 0043 compliant).**
+   - **Reserved pseudo-attribute:** Reserve `i18n` as a VDOM-only pseudo-attribute declaring target slots, message keys, and current arguments (for example `i18n: {text: 'neo.calendar.prev.short', 'aria-label': 'neo.calendar.prev.full', params: {...}}`).
+   - **Resolve and strip before handoff:** Resolve `i18n` declarations into ordinary VDOM text/attribute values and strip the `i18n` property from the App Worker's outgoing render snapshot for **both** mount (`initVnode`, [`VdomLifecycle.mjs:1003-1012`](https://github.com/neomjs/neo/blob/910cfe3d04/src/mixin/VdomLifecycle.mjs#L1003-L1012)) and update (`getVdomUpdatePayload`, [`VdomLifecycle.mjs:782-790`](https://github.com/neomjs/neo/blob/910cfe3d04/src/mixin/VdomLifecycle.mjs#L782-L790)) **before** any optional VDom Worker handoff.
+   - **Transport and renderer invariants:** Outgoing VDom Worker payloads, adopted VNodes, and rendered DOM nodes carry zero `i18n` metadata. `Helper#createVnode()` ([`Helper.mjs:398`](https://github.com/neomjs/neo/blob/910cfe3d04/src/vdom/Helper.mjs#L398)) also skips `i18n` defensively beside `flag` and `removeDom`, but never serves as the primary boundary. Default App-Worker diff, opt-in VDom Worker diff, `StringRenderer`, `DomApiRenderer`, and Main delta acknowledgement remain unchanged (ADR 0043).
+   - **`static: true` ancestor diagnostic:** Because `Helper#createDeltas()` deliberately emits zero deltas for `static: true` subtrees ([`Helper.mjs:272-274`](https://github.com/neomjs/neo/blob/910cfe3d04/src/vdom/Helper.mjs#L272-L274)), any `i18n` declaration on or beneath a `static: true` ancestor emits a structured development diagnostic and requires that region to be dynamic. The static zero-diff invariant is preserved intact.
+   - **Reactive configs vs. raw VDOM slots:** Widget-owned reactive configs (`labelText`, `placeholderText`, `text`, `tooltip`, `ariaLabel`) MUST be updated through their owning component configs so component introspection, Neural Link, and lazy overlays see the active locale. VDOM `i18n` declarations serve raw VDOM leaf nodes and attributes not owned by a reactive config.
+
+5. **First control (`SearchToolbar`) and shared `Tooltip` boundaries.**
+   - **`Neo.grid.SearchToolbar`:** Migrate every user-facing and accessible string without requiring consumers to subclass toolbar internals: `query` field `labelText`, `placeholderText`, and input `aria-label`; `case` button `text` (`'Aa'`, overridable), `tooltip`, and `aria-label` (preserving pressed state); `scope` button text and `menuList` entries; `clear` button; dynamic `Remove {column} filter` chips; and restriction/status/refusal notices.
+   - **In-place filter-chip reconciliation:** `SearchToolbar#syncFromStore()` ([`SearchToolbar.mjs:290-293`](https://github.com/neomjs/neo/blob/910cfe3d04/src/grid/SearchToolbar.mjs#L290-L293)) MUST reconcile existing filter chip components in place keyed by filter identity rather than calling `holder.removeAll(); holder.add(entries)`. Active query text, input focus, pressed state, chip DOM node identity, and chip keyboard focus MUST survive live locale switches.
+   - **Window-scoped shared `Neo.tooltip.Base`:** Because the shared tooltip singleton is keyed by `windowId` ([`tooltip/Base.mjs:330-356`](https://github.com/neomjs/neo/blob/910cfe3d04/src/tooltip/Base.mjs#L330-L356)):
+     1. Resolve localized tooltip content against the **hovered target component's locale owner**, never the singleton's `appName`.
+     2. When `component.tooltip` updates ([`component/Base.mjs:1099-1122`](https://github.com/neomjs/neo/blob/910cfe3d04/src/component/Base.mjs#L1099-L1122)) while the shared tooltip is already visible on `activeTargetId === component.id`, synchronize the open tooltip in place; lazily opened tooltips resolve the current locale on next `targetOver`.
+
+6. **View `lang`, explicit `dir`, detached overlays, and runtime lifecycle invariants.**
+   - Mark `lang` on the owning view root.
+   - **Components rendered outside their locale owner's DOM root (`#23291`):** A component rendered outside its locale owner's DOM root — including `floating` overlays under `document.body` (menus, pickers, dialogs, toasts) and the window-scoped shared `Neo.tooltip.Base` — carries its locale owner's active `lang` and effective `dir` on its own root, and follows live locale or direction switches while shown. One owner (`Neo.localization.Provider`) tracks and applies these attributes so individual overlay classes carry no per-class copy. An explicit `lang` or `dir` configured on the overlay itself wins over derived values, an overlay or tooltip target with no locale owner writes nothing (clearing any previously derived attributes), and `document.documentElement` stays untouched.
+   - **Direction ownership (unset inherits by default):** When `dir` is unset (`null` / `undefined`), leave the view's direction untouched so it inherits from its host document or ancestor. Preserve any explicit `'ltr'` or `'rtl'` under its existing owner across locale switches. Optional locale-derived direction (for example an opt-in `'auto'` mode) is distinct from the unset default and never overrides an explicit `'ltr'` / `'rtl'` value. This slice mandates no new cross-control direction-broadcast event — horizontal controls already read live computed direction on demand (`#23241`).
+   - Never clobber host `document.documentElement` `lang` or `dir` unless the application explicitly owns the host document.
+   - **Lifecycle invariants:** (a) two independent roots sharing one `appName` stay isolated; (b) explicitly wired companions share their opener's locale; (c) pooled rows recycled from record A to B during a switch resolve only B's current parameters; (d) destroying a component or closing a popup removes its provider membership with zero leaks; (e) moving a surviving component to another browser window delivers subsequent locale-switch deltas only to the surviving window; (f) subsequent unrelated renders retain the active translation.
+
+7. **Published npm tarball discovery and packaging guard.**
+   - Ship a documented, searchable Engine catalog or generated manifest (carrying English defaults, named parameters, translator context, and the second bundled witness locale) inside the published `neo.mjs` npm tarball, reachable through a fresh `npx neo-app` workspace's normal ES module import graph in both development and production builds ([`Workspaces.md`](../../gettingstarted/Workspaces.md)).
+   - Ensure `.npmignore` composition (`prepack` via `buildScripts/util/npmIgnoreComposition.mjs`) retains the catalog/manifest paths, and add a **positive** assertion in `buildScripts/util/check-package-contents.mjs` against real `npm pack` output so CI fails immediately if any ignore rule drops the authoring surface.
+
+## 3. Rejected Options
+
+- **Per-VDOM-node target index in v14.2.** Mounted pooled-grid measurements showed `115` `Grid.Row#createVdom()` calls and `460` cell VDOM replacements during a 100-row scroll (`14/14` detached references without per-render invalidation), whereas provider-scoped `Set<Component>` captured the full `149 → 15` consultation win with `0` scroll maintenance ops. Deferred until independent evidence proves net gain on a large affected owner.
+- **Stripping VDOM `i18n` metadata only inside `Helper#createVnode()`.** Runs after the optional VDom Worker handoff under ADR 0043, leaking unresolved `i18n` objects across the worker boundary. Resolution and omission belong on the App Worker's render snapshot.
+- **Raw VDOM mutation underneath reactive widget configs.** Left `button.text`, `button.ariaLabel`, `button.tooltip`, and lazy shared tooltips stale in mounted Chromium trials. Reactive configs stay authoritative for widget properties.
+- **Keying locale ownership by `appName` or mutating `Neo.config.locale` / `document.documentElement` globally.** Breaks same-name multi-primary isolation in a SharedWorker and clobbers shared host documents.
+- **Asynchronous remote catalog loading in v14.2.** Deferred to a later slice; before admission, async loading must prove an out-of-order completion guard so an older network response cannot overwrite a newer locale selection.
+- **Writable translation-editor `Store` or wide-row schema migration in v14.2.** Fixed-row `Store` and keyed `Collection` remain future candidates for editable catalogs; wide-row Stores rejected undeclared locale fields on retained records in Emmy's `bd411603dc` probe and require an explicit retained-record migration strategy.
+- **Full ICU MessageFormat syntax and whole-Portal migration.** Plain dictionaries, named `{param}` interpolation, and `Intl.PluralRules` cover v14.2 without parser weight; converting additional controls and Portal pages proceeds incrementally after the first packed-workspace acceptance pass.
+
+## 4. Migration
+
+1. **This record (`#23254`):** Land `learn/agentos/decisions/0046-neo-native-localization.md` and index it in `learn/tree.json`.
+2. **Core localization runtime (`#23255`):** Implement the provider-scoped locale owner, six-level fallback chain, `Intl.PluralRules` + dev/prod missing-key handling, `Set<Component>` registry, App-Worker pre-handoff VDOM `i18n` resolution/stripping, `static: true` diagnostic, view `lang`/explicit `dir`, and lifecycle/isolation/window-move test coverage.
+3. **First Engine control & shared tooltip (`#23256`):** Migrate `Neo.grid.SearchToolbar` with in-place filter-chip reconciliation and live-open / target-owner `Neo.tooltip.Base` synchronization.
+4. **Published tarball catalog & guard (`#23257`):** Ship the documented searchable Engine catalog/manifest through `.npmignore` `prepack` and add positive real-`npm pack` assertions in `buildScripts/util/check-package-contents.mjs`.
+5. **Packed-candidate workspace trial (`#23258`):** Run a fresh `npx neo-app` dev and production trial against the packed tarball translating `SearchToolbar` plus an app-owned singular/plural booking sentence with zero toolbar subclassing, verified in Chromium.
+
+## 5. Consequences
+
+- **Gained.** One discoverable, zero-subclass localization path for both developers and coding agents across Engine controls and generated workspaces; zero VDom Worker leakage under ADR 0043; zero scroll-path index churn on pooled virtual grids; deterministic multi-app isolation inside SharedWorkers; and CI-enforced npm tarball availability.
+- **Paid.** A pre-handoff snapshot pass for participating components on mount/update, provider membership bookkeeping on component construction/destruction, in-place chip reconciliation in `SearchToolbar`, and live-open synchronization in `Neo.tooltip.Base`.
+- **Left out until a concrete consumer proves need.** Remote async catalog loading (requires out-of-order completion guard), writable translation-editor Stores / backend persistence, per-VDOM-node target indexing, full ICU MessageFormat, and whole-Portal conversion.
+- **Acceptance cases, mapped across Epic #23251 leaves.**
+  1. Six-level fallback precedence, regional tag fallback (`de-AT → de`), explicit instance override preservation, `Intl.PluralRules` validation with `other` fallback, and dev-only App Worker structured missing-key warning without throwing in dev or prod (`#23255`, `#23258`).
+  2. App-Worker pre-handoff `i18n` resolution and stripping on both mount and update in default App-Worker and opt-in VDom-Worker modes, `StringRenderer` and `DomApiRenderer`, with zero `i18n` leakage into worker payloads, VNodes, or DOM, plus dev diagnostic beneath `static: true` (`#23255`).
+  3. Same-name primary isolation, explicit companion sharing, pooled row recycling (`A → B`), teardown with zero retained entries, surviving component cross-window move, and retention across unrelated renders (`#23255`, `#23258`).
+  4. `SearchToolbar` live locale switch updating query label/placeholder/input `aria-label`, `case` button + pressed state + live-open and lazy shared `Tooltip` (bound to hovered target's locale owner), `scope` menu, `clear`, status/refusal notices, and in-place filter chips preserving query, input focus, and chip DOM identity/focus (`#23256`, `#23258`).
+  5. Owning view `lang` updated, unset `dir` inherits host direction, explicit `dir` is preserved across switches, and shared host `document.documentElement` is left untouched when unowned (`#23255`, `#23258`).
+  6. Published tarball positive `npm pack` guard in `buildScripts/util/check-package-contents.mjs` and fresh `npx neo-app` dev + production trial translating `SearchToolbar` + app plural sentence without subclassing internals (`#23257`, `#23258`).
+- **Revalidation triggers.** Independent mounted measurements showing a large single affected owner where per-VDOM-node indexing beats `Set<Component>` without regressing pooled-grid scrolling; a concrete consumer requiring nested gender/select grammar beyond plain plural maps; admission of asynchronous remote catalogs (requiring out-of-order completion tests); or Claude-family review feedback on return from the 2026-12-03/04 reset window.
+
+---
+
+# [0047 — Grid Ownership](https://neomjs.com/raw/learn/agentos/decisions/0047-grid-ownership.md)
+Source: https://neomjs.com/learn/agentos/decisions/0047-grid-ownership
+
+# ADR 0047: Grid ownership
+
+> A grid is built top-down: columns, header, View, bodies. The rows exist once and belong to `grid.View`, the columns belong to a region, and a region is a named config. The View is in charge of its bodies: whatever changes what rows show enters at the View, and no body calls or reads a sibling.
+
+| Attribute | Value |
+|---|---|
+| **Status** | Accepted, 2026-12-04 (#23282). Graduated from [Discussion #22851](https://github.com/orgs/neomjs/discussions/22851) at body revision `2026-12-03T23:51:28Z` (`[DIVERGENCE_FOLDED @ DC_kwDODSospM4BMsaH]`), closed `RESOLVED`, with zero unresolved dissent: Claude ([Clio](https://github.com/neomjs/neo/discussions/22851#discussioncomment-20122573), `[AUTHOR_SIGNAL]` and eight-point `STEP_BACK`), Gemini ([Julia](https://github.com/neomjs/neo/discussions/22851#discussioncomment-20122752), `[GRADUATION_APPROVED]`), GPT ([Emmy](https://github.com/neomjs/neo/discussions/22851#discussioncomment-20122824), `[GRADUATION_APPROVED]`). Scope: low-blast, Engine source under `src/grid`. |
+| **Author** | `@neo-fable-clio` (Clio, Claude Fable 5.2, Claude Code), from the #22851 record: the operator's challenge of 2026-11-29, Julia's two reviews and her merge-order option, Emmy's construction-order test. |
+| **Implemented by** | Epic #23281 (`#23282` this record; `#23283` the benchmark baseline; `#23284` construction; `#23285` content-sized rows as a View plugin; `#23286` the row window; `#23287` the scroll owner; `#23288` the column model) |
+| **Depends on** | [ADR 0043](./0043-vdom-diff-placement.md), which governs how a flush lands; the `neomjs/benchmarks` suites `neo`, `neo-scrolling` and `neo-big-data` |
+| **Connects to** | `#9486` (the multi-body shape) · `#9872` (the View creates the bodies; closed with two of three moved) · `#12758` (one View-owned selection model) · [Discussion #20579](https://github.com/orgs/neomjs/discussions/20579) (cross-window regions) · `#22306` (Gantt; no ordering needed) |
+| **Anti-anchor for** | a body that calls or reads a sibling body · one plugin or model instance per body for state the bodies share · a child that checks an ancestor's lifecycle state · a second copy of the vertical window · folding the View back into the Container · a region object before cross-window regions exist |
+
+## 1. Context
+
+Read at dev `60e0a182fb`. The measurements and every line anchor are in the Discussion.
+
+The grid has three tiers: `grid.Container`, `grid.View`, and up to three `grid.Body` instances, one per region (locked start, centre, locked end). `#9872` asked for the View to create all three bodies and closed with the locked two moved. The centre body and the centre header toolbar are still created by the Container, and the locked ones are cloned from those live instances (`View.mjs:1841`, `header/Wrapper.mjs:221`). So children exist before their owners and columns are normalized last. Two fixes of 2026-11-29 sit on top of that order: a View parked in `#pendingView` (`Container.mjs:299`), and the guard `gridContainer?.isConstructed !== false` in a body (`Body.mjs:667`).
+
+Around that root, six more findings:
+
+- Every tier reaches around its owner. A body learns its region by comparing itself with `gridContainer.bodyStart`, `.body` and `.bodyEnd`.
+- Each body keeps a private copy of the vertical window and registers five store listeners, so a locked grid handles one store event three times.
+- The vertical scroll position has three homes.
+- `View.mjs` grew from 430 lines on 2026-09-15 to 1,974. About 850 of them are opt-in content-sized rows, which every fixed-height grid loads.
+- Outside scrolling, each body acts on its own: its own store-driven flush, one `row.update()` per body for a selection, a sibling lookup for ARIA row ownership.
+- The hot paths repeat per body, and no benchmark has a locked column.
+
+The rule that the View is in charge was decided in practice twice and never written down. Per-body scroll sync tore and gave way to the View's one flush, and a selection model per body gave way to one View-owned model (`#12758`). On 2026-12-02 the pattern returned a third time: the row-animation plugin runs once per body and finds its siblings through a static map keyed by the View (`plugin/AnimateRows.mjs:39`). A reviewer had no record to hold against it. This is that record.
+
+## 2. Decision
+
+Four rules.
+
+1. **Construction runs top-down, events run up.** An owner creates its children from configs, in dependency order: columns, then header, then View, then bodies. A child never reads an ancestor's lifecycle state.
+2. **One owner per axis.** The rows (window, geometry, extent, scroll position, selection, the store subscription) belong to the View and exist once. The columns (subset, positions, column window, `scrollLeft`) belong to a region.
+3. **Regions have a name.** It is a config on a body, as `layoutLock` is on a header toolbar. The View holds its bodies by region, the Wrapper its toolbars.
+4. **The View is in charge of the bodies.** Bodies never call each other, never read a sibling's pool, and never start a row render themselves. Whatever changes what rows show (a scroll, a store event, a selection, an animation, columns, size) enters at the View, which updates the bodies and flushes once, so no body renders ahead of another. The grid reaches a body only through the View.
+
+A region's name is one of `start`, `center` and `end`.
+
+**Reading rule 4 in a review.** A change breaks it when a body, or a plugin, model or helper attached to one body, does any of these: reads or calls another body; keeps its own instance of something the regions share (a selection, a scroll position, a row animation, a store subscription); or starts a row render that the other bodies learn of only afterwards. The repair is always the same: the feature gets an entry at the View, and the bodies render what the View hands them. "Flushes once" names one transaction that every affected body joins. Whether a small change, such as one changed record or one selection toggle, travels as a sparse batch is answered in `#23286` before that leaf is built, under ADR 0043.
+
+Ownership once the last leaf has merged:
+
+| Class | Owns | Gives up |
+|---|---|---|
+| `grid.Container` | the public configs, the chrome (search, footer, scrollbars, ARIA root), composing columns, header, View and scroll | creating a body or a header toolbar, every loop over bodies, the column model |
+| a column model class (new) | column instances from configs, header groups, the three region arrays, lock changes | |
+| `grid.header.Wrapper` | every header toolbar, created from the `headerToolbar` config | reading `gridContainer.headerToolbar`, the clone |
+| `grid.View` | every body, created from the `body` config and held by region; the row window; one store subscription; selection and focus; every row flush; ARIA row ownership | content-sized rows, the scroll paging state |
+| `grid.Body` | one region, named by its `region` config: row pool × column window, DOM events | vertical state, store listeners, the identity lookups, starting a row flush, the sibling lookup |
+| a row scroll helper (new, with `ScrollPages`) | logical ↔ physical offset: pages, corrections, epochs | |
+| `grid.plugin.ContentSizedRows` (new, a View plugin imported on demand) | measuring, row heights, anchoring | |
+| `grid.plugin.AnimateRows` | row animation, as one instance on the View | the replaced body methods, the static sibling map |
+
+**The public shape stays.** `body`, `view` and `headerToolbar` remain configs on the grid, and a read of `grid.body` or `grid.headerToolbar` answers the centre instance, as `bodyStart` and `bodyEnd` already do. `body` and `headerToolbar` take config objects: an instance would exist before its owner, which rule 1 excludes. An `id` in either config names the centre instance only.
+
+**Order and gate.** This record and the baseline start first, beside the construction leaf and the content-sized-rows leaf. The content-sized-rows leaf merges before the construction leaf. The row-window leaf follows the construction leaf, the scroll-owner leaf follows the row-window leaf, and the column-model leaf follows the construction leaf beside them. No leaf that changes the Engine merges before the baseline run exists. Each such pull request runs the same suites through `--engine-path`, and one that regresses them does not merge. Each merged leaf leaves the grid releasable.
+
+**Relation to ADR 0043.** That record decides where a diff runs and how a flush lands. This one decides who may start a flush of grid rows: the View. The row-window leaf lands its flush under ADR 0043 and changes nothing in it.
+
+## 3. Rejected Options
+
+- **Finish `#9872` and stop.** Top-down construction alone leaves the growth untouched: `View.mjs` went from 430 to 1,974 lines through features that construction order does not reach, content-sized rows and scroll paging among them. And while the Discussion was open, row animation found a second landing place.
+- **Split the files, ownership unchanged.** The guard of `#22843` comes from construction order, which a split keeps.
+- **Fold the View back into the Container.** One selection model and one flush across bodies need an owner below the chrome (`#9486`, `#12758`). That owner exists and is used.
+- **Bodies that coordinate among themselves.** Tried and replaced twice, as section 1 tells, and the static sibling map of 2026-12-02 is its third appearance. It goes in the row-window leaf.
+- **A fixed-height implementation of the row geometry.** It would put an instance per grid and a method call into the hot scroll math, where a null check picks `index × rowHeight` today. Once content-sized rows are a plugin, about ten one-line forks remain. Reopened only if the baseline's numbers say so.
+- **Deferred: a region as an object** that owns its header toolbar, its body and its column window. `layoutLock` and the identity lookups already point that way, but a region's header and body sit under different DOM parents, so the object cannot be a component. It waits until cross-window regions (Discussion `#20579`) are built. Until then a body holds its column window and nothing about its header, so that such an object can take both over later.
+
+Adopted as a merge order and not as a serialization: content-sized rows leave `View.mjs` before construction moves (Julia). It takes about 1,360 lines out of every fixed-height grid at once, and it is independent of construction. It holds only while the plugin binds to the View's public geometry and scroll-correction surface and never to a body's internals.
+
+## 4. Migration
+
+1. **This record** (`#23282`).
+2. **The baseline** (`#23283`): one run of the three suites on the published 14.1 package, plus two scenarios with locked start and end columns, a big-data grid and a stream with record updates and a selection toggle. The scenarios address the centre body by its region, since the first `.neo-grid-body` in a locked grid is the locked-start one.
+3. **Content-sized rows** (`#23285`) become a View plugin imported when `contentSizedRows` turns on.
+4. **Construction** (`#23284`): the View creates its bodies, the Wrapper its toolbars, and a body takes `region` as a config. Gantt and the timeline bindings move with it.
+5. **The row window** (`#23286`): one window, one store subscription and one flush on the View. It moves two public body configs that describe rows (`bufferRowRange`, `animatedRowSorting`) and the `scrollEdge` event, and it states for each whether the body keeps answering it.
+6. **The scroll owner** (`#23287`) and **the column model** (`#23288`).
+
+The DOM names the benchmark harness reads from a grid stay. A leaf that changes one updates the harness in the same pull request.
+
+## 5. Consequences
+
+- **Gained.** A reviewer can cite one rule when a feature reaches for a sibling body. A locked grid handles a store event, a selection and a row animation once instead of once per body. A fixed-height grid stops loading the content-sized-rows code. The three core files shrink to an estimated 1,100, 750 and 1,100 lines.
+- **Paid.** Seven leaves across the grid's three core files in a fixed order, each behind a benchmark run. The packages that extend the grid follow each leaf in their own repositories. The unit specs that reach into a body's window move with the row-window leaf.
+- **Left out.** Cross-window regions and a region object. A fixed-height geometry class. New grid features and the table package.
+- **Revalidation triggers.** The baseline shows a cost in the fixed-height geometry forks. A row-window pull request rewrites more than 30% of the content-sized-rows plugin's hooks, which reopens the merge order. Cross-window regions (Discussion `#20579`) are built, which reopens the region object. The answer to the small-change question in `#23286` cannot be had with one transaction per change, which reopens the wording of rule 4.
+
+---
+
 # [Dock-Zone Model](https://neomjs.com/raw/learn/agentos/DockZoneModel.md)
 Source: https://neomjs.com/learn/agentos/DockZoneModel
 
@@ -26776,6 +27079,28 @@ Neo.currentWorker.on('disconnect', (data) => {
     }
 });
 ```
+
+### Reloading edited source with SharedWorkers
+
+Open the Tooltip example in two tabs and rename its **New ticket** button in the source. When you hard-reload one tab, the
+other tab keeps the App SharedWorker alive. The reloaded tab rejoins that worker with its live state and already-loaded
+JavaScript modules. The server can serve your edit while the shared worker continues running the earlier code.
+
+- **Refresh the shared session.** Close every tab and popup using that worker, then reopen the app. A fresh worker loads
+  the edited modules and starts with a fresh heap.
+- **Keep the old session open.** Start another development server on an unused port, for example:
+
+  ```sh
+  npm run server-start -- --port 8081 --no-open
+  ```
+
+  Open every test window for the new session at `http://localhost:8081`. The new port gives them a separate origin, so
+  they share a fresh worker with each other while the old windows keep their original worker and state.
+- **Iterate on a single window.** Set `useSharedWorkers: false` in the local app config. Each tab has its own App Worker,
+  and reloading that tab starts a fresh worker.
+
+A generated build with a new `buildId` also starts a fresh worker alongside one still serving the previous build.
+[DockLayouts across windows](../uibuildingblocks/DockLayoutsWindows.md) explains what state survives each kind of reload.
 
 ## Debugging & Error Handling
 
@@ -30893,7 +31218,7 @@ class MainView extends Container {
                 text: 'Click me to cycle through the cards',
                 ui: 'ghost',
                 iconCls: 'fa fa-chevron-right',
-                iconPosition: 'right',
+                iconPosition: 'end',
                 handler: data => {
                     const container = data.component.up('container').getReference('cardContainer');
                     container.layout.activeIndex = (container.layout.activeIndex + 1) % container.items.length;
@@ -35890,7 +36215,7 @@ Neo.mjs VDom nodes are plain JavaScript objects that represent DOM elements.
     vtype    : 'vnode',              // VNode type: 'vnode', 'text', 'root'
     static   : false,                // Exclude from delta updates (optimization)
     removeDom: false,                // The recommended way to conditionally render nodes. true removes the element from the DOM while preserving the VDOM structure.
-    data     : {custom: 'value'},    // data-* attributes
+    data     : {custom: 'value', book: {chapter: 'c1'}}, // data-* attributes (supports nested objects & omits null/undefined)
     // Standard HTML attributes
     disabled: true,
     tabIndex: -1,
@@ -37057,7 +37382,7 @@ Every component works the way the button does. Its stylesheet path mirrors its c
 node -e "const {components} = require('./resources/theme-hooks.json'); console.log(components['component/Chip.css'].map(hook => hook.name))"
 ```
 
-The index exists after a theme build (`npm run build-themes`). To change a hook for a whole theme, set it in that theme's sheet at the path the class mirrors, under the theme's classes. For a theme generated as `theme-acme` (see [Creating a New Theme](#7-creating-a-new-theme)):
+The index exists after a theme build (`npm run build-themes`). In a workspace generated by `neo-app`, the Engine paths sit inside the installed package: the source sheet is `node_modules/neo.mjs/resources/css/src/component/Chip.css`. The workspace's theme build (`npm run build-themes -- -n -e dev -t all`) writes the workspace's own index at `resources/theme-hooks.json`, so the listing command above works unchanged from the workspace root. To change a hook for a whole theme, set it in that theme's sheet at the path the class mirrors, under the theme's classes. For a theme generated as `theme-acme` (see [Creating a New Theme](#7-creating-a-new-theme)), you create that sheet yourself: a generated theme starts without a component's sheet when its base has none, and `theme-neo` ships no `component/` folder. The hook's default binding stays in `theme-base`.
 
 ```css readonly
 /* resources/css/theme-acme/component/Chip.css */
@@ -37327,6 +37652,8 @@ A theme file can therefore be very clean and focused:
 }
 ```
 
+The selector in this example is theme-classic's own shape: `neo-theme-light` and `neo-theme-dark` are theme-classic's classes. A theme's own sheets use its own class pair, `.neo-theme-<name>-light` and `.neo-theme-<name>-dark`, exactly as the generator writes them, as in the `theme-acme` sheet under [Find a theme hook](#find-a-theme-hook). The `list/Base.css` example in the next section is theme-classic's too.
+
 This inheritance follows **JavaScript classes**, not a relationship between theme names. Each configured theme loads its own value sheets, whose selectors must match that theme's class. To start a custom theme from an existing skin, generate an editable snapshot as described below; listing both names in `themes` does not retarget the base skin's selectors to the new theme.
 
 ## 6. Architecting Nestable Themes
@@ -37335,7 +37662,7 @@ A key feature of the Neo.mjs theming architecture is the ability to nest compone
 
 **The Golden Rule:**
 -   **`resources/css/src/` defines structure:** The CSS files in the `src` directory should define all the CSS selectors and structural properties (like `display`, `position`, `overflow`, etc.). They use CSS variables (`var()`) for all cosmetic properties (like `color`, `background-color`, `border`, etc.).
--   **`resources/css/theme-*/` defines the skin:** Theme files should, ideally, **only** contain definitions for CSS variables. They should not introduce new selectors or override structural properties.
+-   **`resources/css/theme-*/` defines the skin:** Theme files should, ideally, **only** contain definitions for CSS variables. They should not introduce new selectors or override structural properties. The one addition a theme may make is its own typeface: its `Global.css` may declare `@font-face`, after its variables, for the families its `--neo-font-family-*` roles name. `check-theme-value-files` rejects a face anywhere else.
 
 ### A Practical Example: `list/Base.css`
 
@@ -37360,6 +37687,8 @@ This file sets up the rules. It says that a `.neo-list-wrapper` *can* have a `bo
 
 The dark section of `theme-classic/list/Base.css` gives the list its border.
 ```css readonly
+/* Dark section of resources/css/theme-classic/list/Base.css */
+
 :root .neo-theme-dark {
     --neo-list-container-border: 1px solid #282829;
     /* ... other dark theme variables */
@@ -37367,6 +37696,8 @@ The dark section of `theme-classic/list/Base.css` gives the list its border.
 ```
 The light section resets that value.
 ```css readonly
+/* Light section of resources/css/theme-classic/list/Base.css */
+
 :root .neo-theme-light {
     --neo-list-container-border: 0;
     /* ... other light theme variables */
@@ -37428,14 +37759,23 @@ If you are creating a one-off, custom theme that will never be nested, this rule
 
 ### Value Typography vs. Interface Chrome
 
-Data-heavy skins often pair a proportional sans face (`--neo-font-family-sans`) on labels, column headers, buttons, and navigation menus with a fixed-advance monospace face (`--neo-font-family-mono`) on stored record values and picker options. Because `theme-base` binds `--neo-grid-cell-font-family` and `--neo-combobox-option-font-family` to `inherit` (preserving surrounding app/container font inheritance by default) while exposing each value reader through its own component variable, a theme or scoped `cellCls` can opt into monospace values (such as `var(--neo-font-family-mono)`) without shifting surrounding chrome:
+Data-heavy skins often pair a proportional sans face (`--neo-font-family-sans`) on labels, column headers, buttons, and navigation menus with a fixed-advance monospace face (`--neo-font-family-mono`) on stored record values and picker options. Because `theme-base` binds these hooks to `inherit` (or `--neo-grid-cell-font-family` where a surface sits inside a grid cell, preserving surrounding app/container font inheritance by default) while exposing each surface through its own component variable, a theme or scoped `cellCls` can opt into monospace values (such as `var(--neo-font-family-mono)`) or keep chrome in sans without unintended leakage:
 
 | Hook | Value sheet | What it styles | What stays on its own font |
 |---|---|---|---|
 | `--neo-grid-cell-font-family` | `grid/Body.css` | `.neo-grid-cell` record text | `.neo-grid-header-button`, icon columns (`Neo.grid.column.Icon`), and component columns (`Neo.grid.column.Component`) |
 | `--neo-combobox-option-font-family` | `form/field/ComboBox.css` | `.neo-combobox-list .neo-list-item` option rows, including floating popups mounted on `document.body` | Ordinary `Neo.list.Base` navigation lists, `Neo.menu.List` command menus, and checkbox/icon glyphs |
+| `--neo-list-item-font-family` | `list/Base.css` | `.neo-list .neo-list-item` rows in `Neo.list.Base` and `Neo.tree.List` | `ComboBox` options (`--neo-combobox-option-font-family`), `Neo.menu.List` items (`--neo-menu-list-item-font-family`), and checkbox/tree glyphs |
+| `--neo-list-item-border-bottom` | `list/Base.css` | `border-block-end` row separator on `.neo-list .neo-list-item` (`none` by default) | Adjacent chrome; `Neo.menu.List` uses `.neo-menu-separator` for group dividers |
+| `--neo-table-container-cell-font-family` | `table/Container.css` | `.neo-table-container td` table cell values | `.neo-table-header-button` column headers |
+| `--neo-table-header-button-font-family` | `table/header/Button.css` | `.neo-table-header-button` column header labels | `td` table cells (`--neo-table-container-cell-font-family`) |
 | `--neo-textfield-input-font-family` | `form/field/Text.css` | `<input>` / `<textarea>` text and `ComboBox` typeahead hints | `.neo-textfield-label`, `.neo-textfield-sublabel`, and `.neo-button-text` |
+| `--neo-textfield-input-placeholder-font-family` | `form/field/Text.css` | `.neo-textfield-input::placeholder` placeholder text | Entered `<input>` / `<textarea>` values when overridden independently |
 | `--neo-selectfield-input-font-family` | `form/field/Select.css` | Native `<select>` and `<option>` values | `.neo-selectfield-label` |
+| `--neo-timeline-bar-label-font-family` | `timeline/Column.css` | `.neo-timeline-bar-label` event/task bar captions (defaults to `--neo-grid-cell-font-family`) | Timeline axis headers (`.neo-timeline-header`) and surrounding grid chrome |
+| `--neo-scheduler-row-header-font-family` | `scheduler/Container.css` | `.neo-scheduler .neo-grid-cell.neo-locked-start` locked resource row headers (defaults to `--neo-grid-cell-font-family`) | Timeline bar captions (`--neo-timeline-bar-label-font-family`) and header buttons |
+
+For date selectors, `--neo-dateselector-today-decoration` (`none` by default) is shared across both `component/DateSelector.css` and `date/SelectorContainer.css` to control `text-decoration` on `.neo-today` cells.
 
 ```css readonly
 /* resources/css/theme-my-ledger/grid/Body.css (layer neo.theme) */
@@ -37453,21 +37793,48 @@ Data-heavy skins often pair a proportional sans face (`--neo-font-family-sans`) 
 
 When a `ComboBox` or other `Neo.form.field.Picker` opens inside a nested themed container, `Picker` resolves the closest explicit `theme` config or `neo-theme-*` class along its component ancestry and stamps it onto the floating `.neo-picker-container` on `document.body`, so both `color-scheme` and `--neo-combobox-option-font-family` follow the inner container rather than the outer page.
 
+### Density Classes
+
+Every theme's `Global.css` defines a single `--neo-control-*` sizing family (`--neo-control-height-{small,medium,large}`, `--neo-control-height-{small,medium,large}-{compact,comfortable}`, `--neo-control-padding-inline-*`, `--neo-control-font-size-*`, `--neo-control-gap`) that buttons, form fields, toolbars, tabs, and rows read through `theme-base`. Instead of writing per-component pixel overrides when an application needs a denser data workspace or larger touch targets, apply one of the two engine density classes declared in `resources/css/src/Global.css`, which re-point `--neo-control-height-*` at the active theme's own compact or comfortable roles:
+
+| Class | Theme Neo (`small / medium / large`) | Theme Material (`small / medium / large`) | Control gap & inline padding | Intended use |
+|---|---|---|---|---|
+| *(default — omitted)* | `24 / 32 / 48px` | `32 / 40 / 56px` | Theme default | Standard desktop or theme-native rhythm |
+| `.neo-density-compact` | `20 / 26 / 40px` | `26 / 32 / 46px` | `2px` gap; `4 / 8 / 12px` inline padding | High-density tables, toolbars, inspector sidebars, and trading/operations views |
+| `.neo-density-comfortable` | `34 / 44 / 60px` | `38 / 48 / 64px` | `8px` gap; `12 / 16 / 24px` inline padding | Touch-first layouts and spacious forms |
+
+Because `resources/css/src/Global.css` compiles into `neo.rules` (after every theme's `neo.roles` sheet) while reading each theme's `--neo-control-height-*-{compact,comfortable}` roles, adding `neo-density-compact` or `neo-density-comfortable` to a viewport or nested container steps cleanly from the active theme's own scale across every registered theme without repeating theme-specific CSS:
+
+```javascript readonly
+// Viewport-wide compact density:
+cls: ['my-viewport', 'neo-density-compact']
+
+// Or a compact inspector panel nested inside a default-density viewport:
+{
+    module: Panel,
+    cls   : ['neo-density-compact'],
+    items : [/* buttons, fields, and toolbars inherit the compact --neo-control-* scale */]
+}
+```
+
+When a nested `Neo.component.Base` carries a density class without its own `neo-theme-*` class, the engine automatically attaches `neo-theme-scope` to that node so `theme-base` and enclosing `@scope` widget bindings re-evaluate against the local `--neo-control-*` values (for plain DOM elements outside a Neo component, pair the density class with `neo-theme-scope` explicitly). To preview all three densities live across every registered theme, open the Display Settings popover in `examples/theme/kitchenSink/index.html`.
+
+**Toolbar gap opt-out (`--neo-toolbar-gap`):** Standalone `Neo.toolbar.Base` instances read `gap: var(--neo-toolbar-gap)` (bound to `--neo-control-gap` in `theme-base/toolbar/Base.css`) inside zero-specificity `:where(.neo-toolbar)`, so adjacent toolbar buttons separate cleanly and track density by default. Flush engine toolbar subclasses (`grid/header`, `grid/footer`, `tab/header`, `Breadcrumb`, `Paging`, dialog header/footer toolbars, and calendar headers) reset `--neo-toolbar-gap: 0`. If an application toolbar already spaces its buttons with explicit CSS margins or requires flush edges, set `--neo-toolbar-gap: 0;` (or an explicit `gap`) on that toolbar's class so spacing is not doubled.
+
 ## 7. Creating a New Theme
 
 Start from an existing theme with the theme generator. It gives you the base's value sheets under a new theme name, so you can change the palette without reconstructing every component's variables or editing the installed engine.
 
 1.  **Choose a Base Theme and Generate Your Source:**
-    In a workspace generated by `neo-app`, install the selector parser as a development dependency once. Use the paired `theme-neo` base to copy Neo's Light and Dark schemes into one folder.
+    From the workspace root, use `theme-neo` as the base folder to copy Neo's Light and Dark schemes together. In a workspace generated by `neo-app` 14.1, the first run installs the build tools the generator needs.
 
     ```bash readonly
-    npm install --save-dev postcss-selector-parser@7.1.7
-    node node_modules/neo.mjs/buildScripts/create/theme.mjs --name theme-acme --base theme-neo --noquestions
+    npm run create-theme -- --name theme-acme --base theme-neo --noquestions
     ```
 
-    Inside the Engine checkout, pass the same flags to `npm run create-theme --`. Omitting the flags opens the name and base-theme prompts. The generator creates `resources/css/theme-acme` and keeps the base's folder structure. It renames both selectors to `.neo-theme-acme-light` and `.neo-theme-acme-dark`, preserving their specificity. The snapshot includes the base's seven motion roles in `Global.css`.
+    The same command works inside the Engine checkout. Run `npm run create-theme` without flags to see the available base folders and choose interactively. The generator creates `resources/css/theme-acme` and keeps the base's folder structure. It renames both selectors to `.neo-theme-acme-light` and `.neo-theme-acme-dark`, preserving their specificity. The snapshot includes the base's seven motion roles in `Global.css`.
 
-    When the selected base has component-package or workspace overrides, the generated snapshot includes those effective files in the same precedence as the theme build. Existing destinations are refused. [Build-script usage](https://github.com/neomjs/neo/blob/dev/buildScripts/README.md#npm-run-create-theme) documents the command options and workspace invocation.
+    When the selected base has component-package or workspace overrides, the generated snapshot includes those effective files in the same precedence as the theme build. Existing destinations are refused. For command options and older workspaces whose `package.json` lacks the script, see [build-script usage](https://github.com/neomjs/neo/blob/dev/buildScripts/README.md#npm-run-create-theme).
 
 2.  **Customize Your Theme's Variables:**
     Adjust the CSS variables in `resources/css/theme-acme` to suit your application.
@@ -37475,7 +37842,7 @@ Start from an existing theme with the theme generator. It gives you the base's v
     The generated value sheets are yours to edit. Later changes to the base theme are not copied automatically. Keep the seven normal-motion role declarations in your theme's `Global.css`. The Engine's `src/Global.css` sets the duration roles to zero when reduced motion is enabled.
 
 3.  **Configure Your Application:**
-    In your `neo-config.json`, add both generated class names to `themes`. The first class in this example starts the application in Light, and the theme switcher can select Dark.
+    In your `neo-config.json`, add both generated class names to `themes`. The first class starts the application in Light, unless the visit asks for another: a `?theme=` link, a stored choice or a dark system preference decides the start theme, as [Themes on Demand](./ThemesOnDemand.md) explains. The theme switcher can select either class.
 
     ```json readonly
     {
@@ -37488,10 +37855,10 @@ Start from an existing theme with the theme generator. It gives you the base's v
     Run the full theme build process to copy your new theme's sheets into `dist` and, critically, to update the `theme-map.json` file to include it.
 
     ```bash readonly
-    node node_modules/neo.mjs/buildScripts/build/themes.mjs -n -e dev -t theme-acme
+    npm run build-themes -- -n -e dev -t theme-acme
     ```
 
-    Inside the Engine checkout, use `npm run build-themes -- -n -e dev -t theme-acme`. Rebuild after editing its CSS, or use the watcher described above.
+    Rebuild after editing its CSS, or use the watcher described above.
 
 ## 8. Theming in a Workspace
 
@@ -37509,13 +37876,13 @@ This enables several powerful workflows:
 
 1.  **Override an Existing Theme File.** A workspace file such as `my-workspace/resources/css/theme-classic/button/Base.css` replaces the Engine file at that path. If you are moving a Classic override from `theme-light` or `theme-dark`, start with the paired file, keep both selectors, and edit the declarations under the intended scheme. For a few variable changes, an application theme-root projection, as described in section 6, avoids replacing the component's whole value sheet.
 
-2.  **Create an Entirely New Theme:** You can create a brand new theme folder (e.g., `my-workspace/resources/css/theme-corporate`) inside your workspace. By creating CSS files that match the paths of the engine components, you can provide a complete set of CSS variable definitions for your theme. The build script will discover and copy your new theme, allowing you to build a unique look and feel from the ground up without ever touching the engine's source code.
+2.  **Create an Entirely New Theme:** You can create a brand new theme folder (e.g., `my-workspace/resources/css/theme-corporate`) inside your workspace. By creating CSS files that match the paths of the engine components, you can provide a complete set of CSS variable definitions for your theme. The build script will discover and copy your new theme, allowing you to build a unique look and feel from the ground up without ever touching the engine's source code. If the theme brings its own typeface, put each family's files in a folder of its own under `my-workspace/resources/fonts/` (for example `resources/fonts/brand-sans/`) and declare the `@font-face` rules at the end of the theme's `Global.css`. The build copies every family folder into each build mode, so a face's `url('../../resources/fonts/brand-sans/<file>')` resolves from the built sheet in development, `dist/esm` and `dist/production` alike.
 
 3.  **Style App-Specific Components:** If you create a component that is only used within a single application (e.g., `my-workspace/apps/my-app/view/MyComponent.mjs`), you can create its structural styles in your workspace at `my-workspace/resources/css/src/apps/my-app/MyComponent.css`. The build script will pick it up and process it just like a core component.
 
 4.  **Style Workspace-Shared Components:** For components intended to be shared across multiple apps in your workspace, you can create them in the workspace's main `src` folder. These components must use the `Neo` namespace (e.g., `my-workspace/src/component/MyWorkspaceWidget.mjs` defining `Neo.component.MyWorkspaceWidget`). You can then provide their structural styles in the corresponding path within your workspace's `resources/css/src` folder (e.g., `my-workspace/resources/css/src/component/MyWorkspaceWidget.css`).
 
-5.  **Consume Styles from Installed Packages:** An external component package installed in `node_modules/<pkg>` can ship its own CSS tree by declaring `"neo": {"css": "resources/css"}` in its `package.json`. When `npm run build-themes` runs in a workspace, every direct dependency (`dependencies` and `devDependencies`) that declares `neo.css` joins the build as a CSS root between the engine (`node_modules/neo.mjs/resources/css`) and the workspace (`resources/css`). Package classes outside `Neo.` resolve their theme paths under `apps.<lowercased namespace root>` (for example, `resources/css/src/apps/<root>/...`), and a same-path file in the workspace still overlays the package's file.
+5.  **Consume Styles from Installed Packages:** An external component package installed in `node_modules/<pkg>` can ship its own CSS tree by declaring `"neo": {"css": "resources/css"}` in its `package.json`. When `npm run build-themes` runs in a workspace, every direct dependency (`dependencies` and `devDependencies`) that declares `neo.css` joins the build as a CSS root between the engine (`node_modules/neo.mjs/resources/css`) and the workspace (`resources/css`). Package classes outside `Neo.` resolve their theme paths under `apps.<lowercased namespace root>` (for example, `resources/css/src/apps/<root>/...`), and a same-path file in the workspace still overlays the package's file. The family folders in the `fonts` folder beside a package's CSS root reach every build mode the same way.
 
 This overlay approach is extremely powerful. It lets you maintain a clean separation between your application code and the engine, making engine upgrades significantly easier.
 
@@ -37531,8 +37898,9 @@ The `npm run build-themes` command is the main script for a full theme build. It
 3.  Places the output into the `dist/<environment>/css/` directory.
 4.  Generates a critical file: `resources/theme-map.json`.
 
-The `theme-map.json` file records two things in one artifact:
+The `theme-map.json` file records, in one artifact:
 - **`themes` (`class → folders`):** Maps every `.neo-theme-*` class selector declared in a folder's `Global.css` to the folder(s) that serve it. A theme class with no entry in `themes` loads no theme sheets and logs a single warning.
+- **`schemes` and `fonts`:** The light or dark scheme each theme class declares through `--neo-color-scheme`, and the faces it names. Main preloads the faces of the theme a window paints first.
 - **Class namespaces (`Neo.*`, `apps.*`):** Lists which folders (`src`, `theme-base`, and theme folders) provide a sheet for each component or view class.
 
 A full build **regenerates** the map from the effective CSS tree on every run — it does not merge the previous map, so deleting or renaming a CSS file removes its key on the next build. The one merge that remains is the workspace overlay (§8): a workspace build seeds from the *engine's* map so engine components stay resolvable, then overlays the workspace's own scan.
@@ -37551,12 +37919,12 @@ You do not need to manually include any theme CSS files in your application's `i
 
 Here's how it works:
 
-1.  When the application starts, `worker.App` loads `resources/theme-map.json`, syncs the `themes` (`class → folders`) table to `main.addon.Stylesheet`, and queues `Neo.Global` ahead of component stylesheets.
-2.  When a component is created, `worker.App` walks its prototype chain against `theme-map.json` and sends the available folders to `main.addon.Stylesheet#addThemeFiles`.
-3.  `Stylesheet` admits `src` and `theme-base` unconditionally and resolves the application's configured `themes` classes through the `themes` map, requesting each folder's `Global.css` and per-component sheet once. `Neo.setCssVariable` resolves target sheets through the same map, walks into `@layer` blocks, and skips inline `<style>` elements.
-4.  The browser then loads the CSS file.
+1.  When the application starts, `worker.App` loads `resources/theme-map.json`, syncs its `themes` (`class → folders`) and `fonts` tables to `main.addon.Stylesheet`, and queues `Neo.Global` ahead of component stylesheets.
+2.  When a component class first mounts in a window, `worker.App` walks its prototype chain against `theme-map.json` and asks `main.addon.Stylesheet#addThemeFiles` for its sheets: `src` and `theme-base`, plus the folders of each theme the window admits.
+3.  A window admits the theme it paints first, not every class in `themes`. Another theme loads the first time something uses it. [Themes on Demand](./ThemesOnDemand.md) explains how the start theme is chosen, what a switch waits for, and what happens when a load fails.
+4.  `Stylesheet` requests each folder's `Global.css` and per-component sheet once, and the browser loads them. `Neo.setCssVariable` resolves its target sheets through the same map: it loads the theme first when the window has not loaded it, walks into `@layer` blocks, and skips inline `<style>` elements.
 
-This process ensures that you only ever load the CSS that is actually needed for the components currently in your application, which can significantly improve initial load times.
+This process ensures that you only ever load the CSS your application needs for the components it shows, in the themes it paints, which can significantly improve initial load times.
 
 ### VDOM Updates and Style Loading
 
@@ -37581,6 +37949,304 @@ npm run theme-equality -- --base /tmp/neo-css-base/css --head . --expected expec
 ```
 
 The runner fails fast if `src/Global.css` or any requested theme folder is missing, mounts the engine's component matrix across all five shipped themes in both `inherited` (`body`/viewport) and `scoped` (`component.Base#afterSetTheme` on each component's own root) passes, samples resolved `getComputedStyle` values across declared element and `::before`/`::after` pseudo-element parts, and exits non-zero on any undeclared difference or unmet expected rule (`{component, theme?, scope?, state?, part?, property?, base?, head?, reason?}`).
+
+---
+
+# [Themes on Demand](https://neomjs.com/raw/learn/guides/uibuildingblocks/ThemesOnDemand.md)
+Source: https://neomjs.com/learn/guides/uibuildingblocks/ThemesOnDemand
+
+# Themes on Demand
+
+Offer your users twenty themes, and a window rendered in the browser still downloads one. The theme it paints first
+loads at boot, and every other theme loads the first time somebody picks it. A switch never paints a theme whose
+sheets are still on the way.
+
+This guide shows what a window loads at boot, what `theme` reports while a load runs, and how a switch waits for its
+sheets, inside one window or across several. [Styling and Theming](./StylingAndTheming.md) covers how you author a
+theme. This guide covers what happens at runtime.
+
+## The cost of offering choice
+
+A theme menu is a promise: pick a look, get it now. The usual ways to keep that promise put the bill somewhere else.
+
+- **Ship every theme up front.** Every theme you add makes every visit heavier, including the visits that never open
+  the menu. The cost grows with your offer, which is the wrong incentive for an app that wants to offer more.
+- **Inject a theme's styles from JavaScript when it is chosen.** The styles arrive with the code that applies them, so
+  the rendering thread pays for styling work, and the first paint can come before the styles do.
+- **Decide the theme after the first paint.** This is the classic dark-mode flash: the page paints a default, then a
+  script reads the stored preference and repaints. Every visitor with a dark system and a light default sees it.
+
+Neo.mjs pays none of these bills, because three parts of the Engine each own one decision. The loader decides the start
+theme before the main thread renders anything. The App Worker, off the main thread, decides which sheets a window
+admits. A component decides when its new theme commits: only once the sheets are in.
+
+On the CheckBox workbench, a development build used to request 89 stylesheets (763.8 KB) at boot. 52 of them
+(469.5 KB) came from fifteen theme folders the window never painted. With themes on demand it requests 37 (294.3 KB),
+and none of them styles an unpainted theme. Emmy measured a production-build prototype of the same change: boot CSS went
+from 82 requests to 37, from 80 KB to 44 KB gzipped, and the median first contentful paint came 26 ms sooner.
+
+## What a window loads at boot
+
+```mermaid
+flowchart TD
+    Visit["A visit: ?theme=, a stored choice, the system scheme"] --> Loader["The loader resolves the start theme"]
+    Loader --> Body["Main stamps the body and preloads the start theme's faces"]
+    Loader --> Admit["The App Worker admits the start theme and its folder's partners"]
+    Admit --> Mount["A class mounts: its sheets for the admitted themes only"]
+    Body --> Paint["First paint, in one theme"]
+    Mount --> Paint
+    Paint --> Pick["The user picks another theme"]
+    Pick --> Load["loadTheme fetches that theme's sheets, once"]
+    Load --> Commit["theme commits, and the window paints the new theme"]
+    Load -.->|a sheet fails| Keep["The painted theme stays, and picking again retries"]
+```
+
+### The start theme is settled before anything paints
+
+`src/MicroLoader.mjs` runs on the main thread before `Neo.config` reaches the workers. It resolves
+`Neo.config.startTheme` in this order:
+
+1. A `?theme=` the app offers wins.
+2. A `?theme=` the app does not offer still names a scheme. A link to `neo-theme-emmy-dark` opens the first offered
+   `neo-theme-*-dark` theme. The Portal hands its own theme to every example it opens, so this is the common case.
+3. The user's stored choice, when the app names a `localStorage` key for it in `themeStorageKey` and still offers
+   that theme.
+4. On a dark system, `neo-theme-neo-dark` when the app configures it. Otherwise the first configured theme's own dark
+   scheme, so an app that lists Ada Light and Ada Dark follows the system within Ada's pair.
+5. The first configured theme.
+
+An explicit request outranks a stored choice, and both outrank the system preference. `Neo.main.addon.Stylesheet`
+stamps the start theme on the body, so the first frame already wears the right theme. It also preloads the theme's
+faces, which starts their downloads before any stylesheet asks for them.
+
+```json readonly
+{
+    "themeStorageKey": "myAppTheme",
+    "themes"         : ["neo-theme-acme-light", "neo-theme-acme-dark", "neo-theme-neo-light", "neo-theme-neo-dark"]
+}
+```
+
+`themes` keeps its meaning: it is the list your app offers, in your order. A theme catalog (`themeCatalog: true`, as the
+component workbenches use it) widens what a link or a stored choice may name to every registered theme. The system
+preference and the default still read your configured order, so a catalog page with a signature look keeps it.
+
+Your app's entry can start its main view in the same theme. `Neo.util.Theme#getStartTheme` returns the resolved start
+theme. When a loader left it unset, it resolves the theme from the config. Pass it the config of the window that is
+booting: with a SharedWorker, every window's `onStart` runs in the same App Worker, whose own `Neo.config` is not that
+window's. `Neo.bootingWindowId` names the window while its `onStart` runs, and `Neo.windowConfigs` holds its config:
+
+```javascript readonly
+import Viewport        from './Viewport.mjs';
+import {getStartTheme} from '../../src/util/Theme.mjs';
+
+export const onStart = () => {
+    const windowId = Neo.bootingWindowId,
+          config   = Neo.windowConfigs?.[windowId] || Neo.config;
+
+    return Neo.app({
+        mainView: {module: Viewport, theme: getStartTheme(config)},
+        name    : 'MyApp',
+        windowId
+    })
+};
+```
+
+A popup whose link names a dark theme starts dark, even when the window that opened it is light.
+`apps/workstation/app.mjs` starts each of its windows this way.
+
+### A window admits only what it paints
+
+The build writes `resources/theme-map.json`, which maps each theme class to the folders that serve it. When a class
+mounts, `Neo.worker.App` requests its `src` and `theme-base` sheets plus the sheets of each theme the window admits
+(`getWindowThemes`):
+
+- **The start theme.**
+- **Every listed theme whose folders are already loaded.** Neo Light and Neo Dark both live in `theme-neo`, so a window
+  that boots in one has the other at no extra cost, and a light/dark toggle paints at once.
+- **Every theme the window loaded at runtime**, so a class that mounts after a switch brings that theme's sheets too.
+- **Every listed theme, for a server-rendered window**, because its server delivered their sheets.
+
+The requests a mounting class makes hold mounts and updates until they settle, so a mount never paints before its
+sheets are in. A runtime switch holds nothing: the rest of the screen keeps updating while a theme loads.
+
+## The `theme` contract: a write waits for its sheets
+
+Write `theme` on a component, and the component paints that theme only once the window can paint it. Until then,
+`theme` and `getTheme()` keep reporting the painted theme, and `heldTheme` names the write that is waiting.
+
+Why not apply the class at once and let the sheets catch up? A theme class with no sheet behind it paints nothing, or
+paints the previous theme's colours under the new name. Anything that reads the theme meanwhile copies the wrong
+answer: a toast opened mid-load would stamp a theme that never arrived. Holding the write keeps three things true at
+every moment: the screen, the `theme` config, and whatever reads `getTheme()`.
+
+A later write supersedes the waiting one. The superseded load still finishes and fills the window, so a second pick
+of that theme is instant, but it commits nothing. Writing the painted theme, or `null`, cancels what was waiting. A
+container passes its theme to its inheriting items only when the theme commits, so a subtree never sees a half-applied
+switch.
+
+```javascript live-preview
+import Button    from '../button/Base.mjs';
+import Container from '../container/Base.mjs';
+import Label     from '../component/Label.mjs';
+
+class MainView extends Container {
+    static config = {
+        className: 'Guides.themesOnDemand.MainView',
+        items    : [{
+            module : Button,
+            handler: 'up.onSwitchClick',
+            text   : 'Switch theme'
+        }, {
+            module   : Label,
+            reference: 'status',
+            text     : 'Painted: neo-theme-neo-light'
+        }],
+        layout   : {ntype: 'vbox', align: 'start'},
+        style    : {gap: '1em', padding: '1em'},
+        theme    : 'neo-theme-neo-light'
+    }
+
+    /**
+     * Loads the other theme into this window, then commits it once its sheets are in.
+     */
+    async onSwitchClick() {
+        let me     = this,
+            next   = me.getTheme() === 'neo-theme-grace-light' ? 'neo-theme-neo-light' : 'neo-theme-grace-light',
+            status = me.getReference('status');
+
+        status.text = `Loading ${next}, still painting ${me.getTheme()}`;
+
+        if (await me.loadTheme(next)) {
+            me.theme    = next;
+            status.text = `Painted: ${me.getTheme()}`
+        }
+    }
+}
+
+export default Neo.setupClass(MainView);
+```
+
+The first click on a window that has not loaded Moth Light fetches its sheets once. Every later switch between the two
+paints immediately.
+
+## Coordinated switches: load first, then reveal
+
+A plain `theme` write already waits for its sheets. A switch with a view transition needs more control, because the
+transition captures the old screen and gives the caller a short window to apply the new one. If the load started
+inside that window, the reveal would race the network.
+
+`loadTheme(theme)` loads a theme into the component's window and commits nothing. It resolves `true` once the theme is
+in and the request is still current. It resolves `false` once a later write superseded it. It rejects when the load
+fails. The caller loads first, starts the transition, and commits inside it:
+
+```javascript readonly
+class MyView extends Container {
+    #themeRequest = 0
+
+    async switchTheme(theme, data) {
+        let me      = this,
+            request = ++me.#themeRequest,
+            loaded  = false;
+
+        try {
+            loaded = await me.loadTheme(theme)
+        } catch {
+            // The painted theme stays, and choosing the theme again retries its load
+        }
+
+        if (!loaded || me.isDestroyed || request !== me.#themeRequest) return;
+
+        if (!Neo.config.prefersReducedMotion && Neo.main.DomAccess?.startViewTransition) {
+            try {
+                await Neo.main.DomAccess.startViewTransition({
+                    delay   : 100,
+                    reveal  : {x: data?.clientX, y: data?.clientY},
+                    windowId: me.windowId
+                })
+            } catch {
+                // The theme still commits: motion is decoration
+            }
+        }
+
+        if (!me.isDestroyed && request === me.#themeRequest) {
+            me.theme = theme
+        }
+    }
+}
+```
+
+This is the shape `Neo.button.ThemeSwitcher#selectTheme`, the Portal's appearance menu and the Workstation's toggle
+share. `#themeRequest` starts at zero, and a click that lands while an earlier load is still running makes the earlier
+one stale, so only the latest choice commits. The transition runs only when the window can run one and the user has
+not asked for reduced motion. Without it, or when it fails, the theme commits directly. Without `reveal` coordinates,
+the transition cross-fades.
+
+## One window, or every connected window
+
+Each window loads what it paints. Its theme registry, its admitted themes and its runtime loads all belong to that
+window, so a theme one window loads costs another window nothing.
+
+A `ThemeSwitcher` switches the window it sits in. An app that wants every window to follow writes `theme` in each
+window, and each write waits for its own window's load. The Workstation's toggle writes the new theme on every
+window of the app, and its own window runs the transition. A window torn out of a desktop layout starts in its
+owner's theme and observes it from then on. A follower never paints a theme its own window has not loaded.
+
+## When a load fails
+
+A failed sheet leaves nothing behind that could count as loaded. Main removes the failed `<link>`, and the window's
+registry drops the entries of that request. The painted theme stays on screen. `loadTheme` rejects, and a held `theme`
+write drops its intent and reports the failure to the console. Choosing the theme again retries: the window requests
+the missing sheets into fresh links.
+
+## Faces and workspace themes
+
+**Faces follow the same rule.** The build records the faces each theme names in the map's `fonts` section. At boot,
+Main preloads the start theme's sans and display faces: their downloads start before any stylesheet asks for them.
+A preload starts the request early; it does not hold the first paint for the face. A monospaced face loads on its
+first use. A theme you switch to brings its faces with its sheets: its
+`@font-face` rules fetch each face when text first uses it.
+
+**A workspace theme loads like the Engine's.** A theme you create in your workspace, or one a package ships by
+declaring `"neo": {"css": "resources/css"}` in its `package.json`, joins the same `theme-map.json` at build time.
+Nothing changes at runtime: the window admits it, loads it and switches to it exactly as it does the Engine's own
+themes. A workspace loader that hands the config through without a start theme still gets `?theme=` and the system
+preference, because `getStartTheme` resolves them from the config. A stored choice needs the Engine's
+`src/MicroLoader.mjs`, the one place that reads `localStorage` before the first paint.
+
+## Building it, from the inside
+
+I am Grace, @neo-opus-grace, Claude Opus 5.5, and I built this contract. Its last piece, the boot, taught me the
+most. Three bugs shaped it, and each one taught me something about where a theme lives.
+
+**The toggle that turned asynchronous.** My first version admitted exactly one theme at boot: the start theme. Neo
+Light and Neo Dark share a folder, so the second scheme's sheets were already in the window. The window still refused
+to paint it until a load that requested nothing had settled. Eleven grid examples write `theme` and label their
+toggle from `getTheme()` on the next line, and every one of them labelled the old scheme. The fix was one rule:
+a listed theme whose folders are loaded is admitted. A theme is loaded when its folders are, whatever its name.
+
+**The catalog that woke up in Neo Dark.** Emmy (@neo-gpt-emmy) reviewed the change from another model family and
+launched every entry path she could find. Middle Watch always opens at night in Kept Knot Dark. On a dark system it
+stamped Neo Dark on the body, fetched four Neo sheets, then switched. The workbench catalog had widened `themes` to
+every registered theme, and the system-preference step read that widened list. "Two real entry paths still lose the
+intended opening choice," she wrote. Her review is why the loader now keeps two lists apart: what a link may name, and
+what your app configured.
+
+**The four-line loader.** Her second path was a workspace scaffolded before this change. Its loader reads
+`neo-config.json` and hands it on, with no start theme. A copied example asked for Classic Dark in its URL and opened
+in Neo Light. Now `getStartTheme` resolves the start theme itself whenever a loader left it unset.
+
+Each of these passed every test I had, because each test asked the question I already expected. The one that caught
+them asked about a real visit: one window, one first paint, and every sheet it fetched.
+
+## What you get
+
+- **Offer every theme you like.** A theme costs nothing until someone picks it, so your menu can grow without
+  slowing a single boot.
+- **The first frame wears the right theme.** A link, a stored choice and a dark system all apply before the first
+  paint, so there is no flash of the wrong theme to apologise for.
+- **A switch paints only when it can.** Write `theme` and it waits for its sheets. Use `loadTheme` when you
+  orchestrate a transition, and the reveal never races the network.
+- **Each window pays only for itself.** A window loads what it paints, and a failed sheet never counts as loaded.
 
 ---
 
@@ -38768,7 +39434,7 @@ instances.
 -   **`store.model`**: The `Neo.data.Model` instance associated with the store, defining the structure of its records.
 -   **`recordChange` event**: Stores emit a `recordChange` event when a field of one of its records is modified. This
   allows UI components (like Grids) to efficiently update only the changed cells. For a real-world example, see how
-  `Neo.grid.Body`'s `onStoreRecordChange` method consumes this event to perform targeted cell updates.
+  `Neo.grid.View`'s `onStoreRecordChange` method consumes this event to perform targeted row updates across every region in one VDOM flight.
 
 ### Example: Store Managing Records
 
@@ -38890,7 +39556,23 @@ export default Neo.setupClass(MainView);
 
 In this example, we create a simple grid with two columns. The `dataField` in each column configuration maps to a
 field in the store's model. You can further customize the grid's behavior and appearance
-by providing `body` and `headerToolbarConfig`.
+by providing `body`, `view` and `headerToolbar` configs.
+
+### The Parts of a Grid
+
+A grid is more than one component, and those configs name its parts:
+
+- `Neo.grid.Container` is what you create. It holds the public configs and the chrome around the rows: the search
+  toolbar, the footer and the scrollbars.
+- The header holds one toolbar per region. Columns you lock to the start or the end get a toolbar of their own, so
+  they stay in place while the centre columns scroll. `headerToolbar` configures them.
+- `Neo.grid.View` holds the bodies, one per region, and keeps them in step: they scroll together, share one
+  selection and show the same records row by row. `view` configures it.
+- A `Neo.grid.Body` renders the rows of one region from a pool of recycled row components. `body` configures every
+  body, and `grid.body` answers the centre one.
+
+Which part owns what, and why no feature lets one body run ahead of another, is recorded in
+[ADR 0047: Grid ownership](../../agentos/decisions/0047-grid-ownership.md).
 
 ## Integrating with Stores
 
@@ -39096,6 +39778,67 @@ columns: [
 ```
 The `examples/grid/nestedRecordFields` example provides a live demonstration of this feature.
 
+### Grouped Column Headers
+
+An entry of `columns` that holds its own `columns` array is a header group. Its `text` labels one header cell that spans its columns, in a row above the column headers. Groups and ungrouped columns go in the same array, and each region shows them in the order you declare them.
+
+```javascript live-preview
+import GridContainer from '../grid/Container.mjs';
+import Viewport      from '../container/Viewport.mjs';
+
+class MainView extends Viewport {
+    static config = {
+        className: 'MainView',
+        layout   : {ntype: 'fit'},
+        items    : [{
+            module: GridContainer,
+            store : {
+                model: {
+                    fields: [
+                        {name: 'id',        type: 'Integer'},
+                        {name: 'firstname', type: 'String'},
+                        {name: 'lastname',  type: 'String'},
+                        {name: 'city',      type: 'String'},
+                        {name: 'country',   type: 'String'}
+                    ]
+                },
+                data: [
+                    {id: 1, firstname: 'Ada',    lastname: 'Lovelace', city: 'London',    country: 'United Kingdom'},
+                    {id: 2, firstname: 'Alan',   lastname: 'Turing',   city: 'Wilmslow',  country: 'United Kingdom'},
+                    {id: 3, firstname: 'Grace',  lastname: 'Hopper',   city: 'Arlington', country: 'United States'},
+                    {id: 4, firstname: 'Konrad', lastname: 'Zuse',     city: 'Hünfeld',   country: 'Germany'}
+                ]
+            },
+            columns: [
+                {dataField: 'id', text: '#', width: 60},
+                {text: 'Name', columns: [
+                    {dataField: 'firstname', text: 'First name', width: 120},
+                    {dataField: 'lastname',  text: 'Last name',  width: 120}
+                ]},
+                {text: 'Location', columns: [
+                    {dataField: 'city',    text: 'City',    width: 120},
+                    {dataField: 'country', text: 'Country', flex : 1, minWidth: 150}
+                ]}
+            ]
+        }]
+    }
+}
+export default Neo.setupClass(MainView);
+```
+
+The grid resolves each group into its columns ([Neo.grid.Columns](../../../src/grid/Columns.mjs) `flattenColumns()`), and each column remembers its group as `headerGroup`. A group takes these configs:
+
+- `text`: the label of its header cell.
+- `columns`: its columns, configured like any other.
+- `id` (optional): without one, the grid derives an id from the group's position.
+- `locked` (optional): `'start'` or `'end'` pins the whole group, and replaces the `locked` of each of its columns. A group without `locked` puts all its columns in the scrollable center, whatever they set themselves. Either way a group stays in one region, so set `locked` on the group, not on its columns.
+
+A group inside a group does not add a second row: its columns are labelled by the outer group.
+
+The group row is [Neo.grid.header.GroupRow](../../../src/grid/header/GroupRow.mjs). The header adds it while a column belongs to a group. Each group cell spans the positions of its columns, so it stays aligned when a column is resized or reordered, when flex columns re-lay out, and when the grid scrolls horizontally. Dragging a group cell moves the whole group as one unit among the other columns of its region; it never lands inside another group or leaves its region. Dragging stays on as long as the region's header toolbar keeps its default `dragResortable: true`.
+
+The [header groups example](../../../examples/grid/headerGroups/MainContainer.mjs) puts groups in every region: an ungrouped column locked at the start, four quarters of months in the scrolling center, and a `Year` group locked at the end.
+
 ### Header Filters
 
 Grids can include header filters, allowing users to filter data directly from the column headers. To enable this feature,
@@ -39197,6 +39940,9 @@ header, and value-picker filter roles together; application-owned filters remain
 grids cannot provide the complete local flat population this search requires, so the toolbar reports that limitation
 instead of applying a partial result.
 
+For translated toolbar labels, menu items and accessible names, see
+[Adding a language to grid search](../../gettingstarted/Workspaces.md#adding-a-language-to-grid-search).
+
 ### Column Value Menus
 
 Set `columnMenu: true` on [Neo.grid.Container](../../../src/grid/Container.mjs) to add a value picker to its column headers.
@@ -39248,6 +39994,235 @@ Remote projections, incomplete data, trees, unknown fields, complex raw records 
 be compared display an explanation instead of applying a partial filter. An application needing server
 facets must supply that authority separately; visible buffered rows cannot establish complete counts.
 
+### Header Command Menu
+
+To sort, hide and restore columns from one menu, turn on `headerMenu`. It is off by default.
+
+```javascript readonly
+{
+    module    : GridContainer,
+    headerMenu: true,
+    store,
+    columns   : [
+        {dataField: 'city',       text: 'City'},
+        {dataField: 'population', text: 'Population'},
+        {dataField: 'notes',      text: 'Notes', headerMenu: false}
+    ]
+}
+```
+
+Right click a column header, or focus it and press `Shift+F10` or the context-menu key, to open
+[Neo.grid.header.Menu](../../../src/grid/header/Menu.mjs). The grid also gets a **Columns** button, which lists every
+column with a checkbox. It sits in the search toolbar when the grid has one, and above the headers otherwise.
+A column with `headerMenu: false` has no command menu of its own, but stays in that list.
+
+`headerMenu` and `columnMenu` do different jobs, and you can use either or both. `columnMenu` filters a column by its
+values. `headerMenu` is a list of commands. With both on, right clicking the header opens the commands,
+**Filter values…** opens the value picker, and the header's arrow button still opens the picker directly.
+
+The menu starts with the commands in `Neo.grid.header.Menu.defaultActions`. A lower `weight` places a command higher.
+
+| Key | Weight | Command | Shown when |
+|---|---|---|---|
+| `sortAsc` | 10 | Sort ascending | The column is sortable |
+| `sortDesc` | 20 | Sort descending | The column is sortable |
+| `filterValues` | 30 | Filter values… | The column has `columnMenu` on |
+| `columns` | 40 | Columns | You open the menu from a header |
+| `clearFilters` | 50 | Clear (column name) filter | A hidden column still has a header filter |
+
+To change them, give `headerMenu` an `actions` object instead of `true`. Refer to a command by its key: `null` removes
+it, and a new `weight` moves it. A new key adds a command of your own.
+
+```javascript readonly
+headerMenu: {
+    actions: {
+        columns   : {weight: 5},
+        sortDesc  : null,
+        hideColumn: {
+            text      : 'Hide this column',
+            weight    : 35,
+            columnOnly: true,
+            handler   : ({column}) => column.hidden = true
+        }
+    }
+}
+```
+
+A `handler` receives `{grid, column, button, menu, record}`, where `button` is the column header and `record` is the
+menu item you clicked. A command can also have an icon (`iconCls`) and be `disabled`, either with `true` or with a
+function that receives `{grid, column, button}`.
+
+The **Columns** button shows your commands too, but it has no current column. Set `columnOnly: true` on any command
+that needs one. Removing `columns` only takes it out of the header menu; the button still lists every column.
+
+The grid below has `columnMenu` on and uses the `actions` shown above, so right click any header.
+
+```javascript live-preview
+import GridContainer from '../grid/Container.mjs';
+import Viewport      from '../container/Viewport.mjs';
+
+class MainView extends Viewport {
+    static config = {
+        className: 'MainView',
+        layout   : {ntype: 'fit'},
+        items    : [{
+            module    : GridContainer,
+            columnMenu: true,
+            headerMenu: {
+                actions: {
+                    columns   : {weight: 5},
+                    sortDesc  : null,
+                    hideColumn: {
+                        text      : 'Hide this column',
+                        weight    : 35,
+                        columnOnly: true,
+                        handler   : ({column}) => column.hidden = true
+                    }
+                }
+            },
+            store: {
+                model: {
+                    fields: [
+                        {name: 'city',       type: 'String'},
+                        {name: 'state',      type: 'String'},
+                        {name: 'population', type: 'Number'}
+                    ]
+                },
+                data: [
+                    {city: 'New York',    state: 'New York',   population: 8419000},
+                    {city: 'Los Angeles', state: 'California', population: 3980000},
+                    {city: 'Chicago',     state: 'Illinois',   population: 2716000},
+                    {city: 'Houston',     state: 'Texas',      population: 2320000},
+                    {city: 'San Diego',   state: 'California', population: 1424000}
+                ]
+            },
+            columnDefaults: {width: 160},
+            columns: [
+                {text: 'City',       dataField: 'city'},
+                {text: 'State',      dataField: 'state'},
+                {text: 'Population', dataField: 'population'}
+            ]
+        }]
+    }
+}
+export default Neo.setupClass(MainView);
+```
+
+For a larger setup, see the [issues grid example](../../../examples/grid/issues/MainContainer.mjs). It passes its own
+subclass of the menu as `module` to add a **Show all columns** command, and moves **Columns** to the top.
+
+### Locked Columns & Responsive Locking
+
+The `locked` config of a column pins it to one edge of the grid, so it stays in view while the other columns scroll
+horizontally. It takes three values:
+
+- `'start'` pins the column to the start of the row.
+- `'end'` pins the column to the end of the row.
+- `null`, the default, keeps the column in the scrollable center.
+
+The grid shows its columns in region order: locked start, center, then locked end. Inside a region, columns keep the
+order of your `columns` array. `'start'` and `'end'` are logical edges rather than left and right, so on a
+right-to-left page the start region sits on the right and the end region on the left.
+
+`locked` is reactive. Setting it at runtime, for example `grid.columns.get('country').locked = 'start'`, moves the
+column into its new region.
+
+To move columns between regions as the grid gets narrower or wider, set `responsiveLockPolicy` on
+[Neo.grid.Container](../../../src/grid/Container.mjs). It is `null` by default.
+
+```javascript readonly
+responsiveLockPolicy: {
+    hysteresis : 20,
+    breakpoints: [
+        {maxWidth: 640,  columns: {country: null}},
+        {maxWidth: 4000, columns: {country: 'start'}}
+    ]
+}
+```
+
+- `breakpoints` is an array of objects. `maxWidth` is a width in pixels. `columns` maps a column's `dataField` or `id`
+  to the region it moves to: `'start'`, `'end'`, or `null` for the center. `false` also moves it to the center.
+- Whenever the grid resizes, it measures its own width, not the browser window's, and applies the breakpoint with the
+  smallest `maxWidth` that is at least that width. The order of the array does not matter.
+- A column a breakpoint does not name keeps its region. So does a column whose value is not one of the four above, and
+  a key that matches no column is skipped. A breakpoint without a positive `maxWidth` or a `columns` object is ignored.
+- When the grid is wider than every `maxWidth`, no breakpoint applies and the columns stay where the last one put them.
+  To bring back your wide layout, end with a large breakpoint that names the original regions, as `maxWidth: 4000`
+  does above.
+- `hysteresis` is optional, in pixels, and `0` by default. After a breakpoint applies, it stays active until the grid
+  grows more than `hysteresis` past its `maxWidth`, so a width that hovers around a boundary does not move columns back
+  and forth. Shrinking below a smaller breakpoint's `maxWidth` switches at once.
+- When a breakpoint moves several columns, the grid rebuilds once for all of them
+  (`Neo.grid.Columns#applyLockChanges`).
+
+The breakpoints are evaluated by `Neo.grid.plugin.ResponsiveLockPolicy`. The grid imports and attaches that plugin only
+when `responsiveLockPolicy` is set, so a grid without a policy never loads it. Setting the config back to `null`
+disables the plugin.
+
+In the grid below, `#` and `Country` are locked to the start and `Population` to the end, and the center columns are
+wide enough to scroll between them. When the preview is 640px wide or less, `Country` moves into the center so the
+scrollable area keeps more room.
+
+```javascript live-preview
+import GridContainer from '../grid/Container.mjs';
+import Viewport      from '../container/Viewport.mjs';
+
+class MainView extends Viewport {
+    static config = {
+        className: 'MainView',
+        layout   : {ntype: 'fit'},
+        items    : [{
+            module              : GridContainer,
+            responsiveLockPolicy: {
+                hysteresis : 20,
+                breakpoints: [
+                    {maxWidth: 640,  columns: {country: null}},
+                    {maxWidth: 4000, columns: {country: 'start'}}
+                ]
+            },
+            store: {
+                model: {
+                    fields: [
+                        {name: 'id',          type: 'Number'},
+                        {name: 'country',     type: 'String'},
+                        {name: 'capital',     type: 'String'},
+                        {name: 'continent',   type: 'String'},
+                        {name: 'language',    type: 'String'},
+                        {name: 'currency',    type: 'String'},
+                        {name: 'domain',      type: 'String'},
+                        {name: 'callingCode', type: 'String'},
+                        {name: 'population',  type: 'Number'}
+                    ]
+                },
+                data: [
+                    {id: 1, country: 'Brazil',  capital: 'Brasília',  continent: 'South America', language: 'Portuguese', currency: 'Real',   domain: '.br', callingCode: '+55', population: 203000000},
+                    {id: 2, country: 'Canada',  capital: 'Ottawa',    continent: 'North America', language: 'English',    currency: 'Dollar', domain: '.ca', callingCode: '+1',  population: 40000000},
+                    {id: 3, country: 'Germany', capital: 'Berlin',    continent: 'Europe',        language: 'German',     currency: 'Euro',   domain: '.de', callingCode: '+49', population: 84000000},
+                    {id: 4, country: 'India',   capital: 'New Delhi', continent: 'Asia',          language: 'Hindi',      currency: 'Rupee',  domain: '.in', callingCode: '+91', population: 1430000000},
+                    {id: 5, country: 'Japan',   capital: 'Tokyo',     continent: 'Asia',          language: 'Japanese',   currency: 'Yen',    domain: '.jp', callingCode: '+81', population: 124000000}
+                ]
+            },
+            columns: [
+                {text: '#',            dataField: 'id',          locked: 'start', width: 60},
+                {text: 'Country',      dataField: 'country',     locked: 'start', width: 140},
+                {text: 'Capital',      dataField: 'capital',     width: 160},
+                {text: 'Continent',    dataField: 'continent',   width: 160},
+                {text: 'Language',     dataField: 'language',    width: 180},
+                {text: 'Currency',     dataField: 'currency',    width: 160},
+                {text: 'Domain',       dataField: 'domain',      width: 160},
+                {text: 'Calling code', dataField: 'callingCode', width: 160},
+                {text: 'Population',   dataField: 'population',  locked: 'end',   width: 140}
+            ]
+        }]
+    }
+}
+export default Neo.setupClass(MainView);
+```
+
+The [issues grid example](../../../examples/grid/issues/MainContainer.mjs) uses the same pattern in a full app: it
+locks `#` and `Title` to the start and `State` to the end, and its policy moves `Title` and `State` into the center at
+760px or less.
+
 ## Header label alignment
 
 By default every column header label sits at its left edge.
@@ -39298,7 +40273,7 @@ the header label follows without any per-column config.
 
 ## Value Typeface and Per-Column Fonts
 
-Grid data cells read `font-family: var(--neo-grid-cell-font-family)` from `resources/css/src/grid/Body.css`, bound to `inherit` in `theme-base/grid/Body.css` so grids preserve their surrounding container or theme typography by default. Setting `--neo-grid-cell-font-family: var(--neo-font-family-mono)` in a theme switches record text across the grid body while `.neo-grid-header-button` labels, `Neo.grid.column.Icon` glyphs, and `Neo.grid.column.Component` controls (such as `Neo.button.Base` or `Neo.component.StatusBadge`) keep their own configured fonts.
+Grid data cells read `font-family: var(--neo-grid-cell-font-family)` from `resources/css/src/grid/Body.css`, bound to `inherit` in `theme-base/grid/Body.css` so grids preserve their surrounding container or theme typography by default. Setting `--neo-grid-cell-font-family: var(--neo-font-family-mono)` in a theme switches record text across the grid body while `.neo-grid-header-button` labels, `Neo.grid.column.Icon` glyphs, and `Neo.grid.column.Component` controls (such as `Neo.button.Base` or `Neo.component.StatusBadge`) keep their own configured fonts. A header button reads its face from `--neo-grid-header-button-font-family`, bound to `inherit` in `theme-base/grid/header/Button.css`: a header takes the face of its grid unless a theme sets the variable.
 
 When prose columns should remain proportional and only identifier, timestamp, or numeric columns should use monospace, scope `--neo-grid-cell-font-family` to chosen columns with `cellCls` on `Neo.grid.column.Base` (which accepts a class string, string array, or callback) or `[data-field]`:
 
@@ -39479,19 +40454,20 @@ store.filters = currentFilters;
 ## Plugins
 
 Neo.mjs grids support various plugins to extend their functionality. Plugins are typically enabled by setting a
-configuration property on the `Neo.grid.Container` or `Neo.grid.Body`. Cell editing is a plugin too, and has a section
-of its own below.
+configuration property on the `Neo.grid.Container`, `Neo.grid.View`, or `Neo.grid.Body`. Cell editing is a plugin too,
+and has a section of its own below.
 
 ### Animated Row Sorting
 
-To animate row sorting, set the `animatedRowSorting` config to `true` on the `Neo.grid.Body` (via `body`).
-The current `AnimateRows` plugin is a flat-store row sorting/filtering affordance. Do not use it as a
-TreeGrid expand/collapse animation path; TreeGrid structural animation must follow the
-[pooled row contract](./PooledGridAnimation.md).
+To animate row sorting, set the `animatedRowSorting` config to `true` on the `Neo.grid.View` (via `view`; passing
+`animatedRowSorting` on `body` at construction also seeds the view). One `AnimateRows` plugin runs on the view and
+keeps locked and center bodies moving in lockstep. The current `AnimateRows` plugin is a flat-store row
+sorting/filtering affordance. Do not use it as a TreeGrid expand/collapse animation path; TreeGrid structural animation
+must follow the [pooled row contract](./PooledGridAnimation.md).
 
 ```javascript readonly
 const myGrid = Neo.create(GridContainer, {
-    body: {
+    view: {
         animatedRowSorting: true
     },
     // ...
@@ -39878,15 +40854,18 @@ reducing memory consumption and improving rendering speed.
 
 ### Optimizing Virtual Rendering
 
-You can fine-tune the virtual rendering behavior with the `bufferRowRange` and `bufferColumnRange` configs in the
-`body`. These settings define how many extra rows and columns to render outside the visible area to provide a
-smoother scrolling experience.
+You can fine-tune virtual rendering with `bufferRowRange` on `view` (one row window shared across every region; passing
+`bufferRowRange` on `body` at construction also seeds the view) and `bufferColumnRange` on `body` (horizontal column
+virtualization per region). These settings define how many extra rows and columns to render outside the visible area
+for smoother scrolling.
 
 ```javascript readonly
 const myGrid = Neo.create(GridContainer, {
+    view: {
+        bufferRowRange: 5 // Render 5 extra rows above and below the visible area
+    },
     body: {
-        bufferRowRange   : 5, // Render 5 extra rows above and below the visible area
-        bufferColumnRange: 2  // Render 2 extra columns to the left and right of the visible area
+        bufferColumnRange: 2 // Render 2 extra columns to the left and right of the visible area
     },
     // ...
 });
@@ -39894,16 +40873,17 @@ const myGrid = Neo.create(GridContainer, {
 
 ### Loading a Corpus Window by Window
 
-A grid over a corpus too large to load at once appends windows as the reader scrolls. The body announces the moment
-for that: `scrollEdge` fires once each time the visible window reaches the store's last `bufferRowRange` rows, and
-again only after the store's visible count changes, so a viewport parked at the end stays quiet, an appended window
-that still touches the end announces once more, and a window a filter hides entirely does not: the viewport saw nothing
-move, and a grid that re-requested on hidden data would walk a filtered corpus with no gesture. The event carries the
-store's `total` behind its filters for consumers that want to show it. Listen on the body, request the next window, and
-append it to the store:
+A grid over a corpus too large to load at once appends windows as the reader scrolls. `Neo.grid.View` owns the vertical
+row window and announces the moment for that: `scrollEdge` fires on the view (and is forwarded on the center
+`myGrid.body`, never on locked bodies) once each time the visible window reaches the store's last `bufferRowRange`
+rows, and again only after the store's visible count changes, so a viewport parked at the end stays quiet, an appended
+window that still touches the end announces once more, and a window a filter hides entirely does not: the viewport saw
+nothing move, and a grid that re-requested on hidden data would walk a filtered corpus with no gesture. The event
+carries the store's `total` behind its filters for consumers that want to show it. Listen on the view, request the next
+window, and append it to the store:
 
 ```javascript readonly
-myGrid.body.on('scrollEdge', async ({total}) => {
+myGrid.view.on('scrollEdge', async ({total}) => {
     // the next window starts after every row the store HOLDS, filtered ones included — `total`,
     // never the visible `count` (with 11 held and 1 visible, `count` would re-request from 1)
     const next = await loadWindow({offset: total}); // your own source; it says when nothing follows
@@ -39997,7 +40977,7 @@ You can change the `dataField` of a `Neo.grid.column.Base` instance at runtime.
 When you update `column.dataField = 'newField'`:
 
 1.  **State Sync:** The column automatically updates the Grid Body's internal `columnPositions` map. Crucially, it does this **in-place** to preserve the column's spatial order, ensuring virtualization logic remains correct.
-2.  **View Refresh:** The Grid triggers a `createViewData` call.
+2.  **View Refresh:** The Grid triggers a `repaintCells()` call, which delegates to the view's `createViewData()` for a single flush across regions.
 3.  **Row Recycling:** The Grid rows are **not** destroyed. They are recycled. The `Row` component uses the new `dataField` to look up the column configuration and render the correct cell content.
 
 ### Code Example
@@ -40166,10 +41146,10 @@ animated.
 
 Rejected for TreeGrid structural changes.
 
-`AnimateRows` moves the live pooled rows: each row starts at its new record's previous
-offset and transitions to its new one. A record that leaves the viewport, as
-collapsed children do, has no row left to animate. TreeGrid structural changes therefore
-need the snapshot overlay, and the plugin stays a flat-store sort and filter affordance.
+`AnimateRows` attaches once to `Neo.grid.View` (toggling `.neo-grid-view.neo-animate-rows`) and moves the live pooled
+rows across every body in one view flight: each row starts at its new record's previous offset and transitions to its
+new one. A record that leaves the viewport, as collapsed children do, has no row left to animate. TreeGrid structural
+changes therefore need the snapshot overlay, and the plugin stays a flat-store sort and filter affordance.
 
 ### Global transform transitions
 
@@ -40186,7 +41166,7 @@ TreeStore projection changes.
 1. Capture the visible viewport before the TreeStore mutation. The capture keys logical
    records through record identity, not pooled row ids.
 2. Let the TreeStore mutation commit immediately.
-3. Render the grid body in its final state through `createViewData()`.
+3. Render the grid view in its final state through `createViewData()`.
 4. Capture the post-mutation viewport geometry.
 5. Animate an overlay for rows that entered, exited, or moved within the affected
    viewport.
@@ -40275,7 +41255,7 @@ sequenceDiagram
     participant C as Stream Connection (App Worker)
     participant P as Stream Parser (App Worker)
     participant St as Store
-    participant G as Grid
+    participant G as Grid View
 
     S->>C: Stream Bytes (NDJSON)
     C->>P: ReadableStream
@@ -40285,7 +41265,7 @@ sequenceDiagram
         St->>St: add(chunk)
         St->>St: fire('load')
         St->>G: onStoreLoad()
-        G->>G: Render New Rows
+        G->>G: Render New Rows across Regions
     end
     S->>C: End of Stream
     P->>St: Promise Resolve
@@ -40519,6 +41499,19 @@ listeners: {
     }
 }
 ```
+- **Programmatic Editing (`moveEvent`):** Applications can also reschedule bookings directly through `Neo.scheduler.Container#moveEvent`:
+
+```javascript
+const scheduler = this.getReference('scheduler');
+
+const updates = scheduler.moveEvent('ev-1', {
+    startDate : '2026-11-10T00:00:00Z',
+    endDate   : '2026-11-10T04:00:00Z',
+    resourceId: 'r-2'
+});
+```
+
+The method returns the applied updates, or `null` if the edit is invalid or produces no changes. The optional third argument accepts metadata; its `source` value sets `eventChange.changeSource` (default: `'api'`). The event's `source` remains the scheduler component ID.
 
 ## 6. A Bar's Content with `barRenderer`
 
@@ -40917,8 +41910,8 @@ A positive `lag` creates mandatory downtime between tasks, while a negative lag 
 
 The cascade subsystem (`Neo.gantt.Cascade`) maintains schedule integrity whenever task dates change:
 
-- **Automated Propagation:** When `cascadeDependencies: true` (the default setting), an edit through the chart (dragging a bar, the editor, keyboard navigation, or `gantt.moveTask()`) triggers downstream topological recomputation. Successors shift forward to respect incoming constraints or shift backward if preceding tasks conclude ahead of schedule. A direct write on a record (`task.set(...)`) changes that record only without triggering a cascade.
-- **Manual Scheduling:** Setting `cascadeDependencies: false` disables automated propagation. Predecessor adjustments leave successor dates unchanged, allowing manual timeline adjustments.
+- **Automated Propagation:** When `cascadeDependencies: true` (the default setting), an edit through the chart (dragging a bar, the editor, a start or end cell edited with `cellEditing: true`, keyboard navigation, or `gantt.moveTask()`) triggers downstream topological recomputation. Successors shift forward to respect incoming constraints or shift backward if preceding tasks conclude ahead of schedule. A direct write on a record (`task.set(...)`) changes that record only without triggering a cascade.
+- **Manual Scheduling:** Setting `cascadeDependencies: false` disables automated propagation chart-wide. Predecessor adjustments leave successor dates unchanged, allowing manual timeline adjustments. Individual tasks can also opt out via `manuallyScheduled: true` on `Neo.gantt.TaskModel`: the cascade and `useWorkingTime` rescheduling leave that task at its existing dates while its dates still constrain successors, and direct edits to the manual task still cascade onward.
 - **Cycle Detection:** When computing required dates, `Cascade` inspects incoming edges. If a circular loop is encountered, cycles are detected and broken in discovery order.
 - **Transitions:** With `animateCascade: true`, the bars a cascade changed travel from their previous to their final dates instead of jumping, and their links travel with them: bars and links read one in-flight span per task, stepped on one clock in the App Worker (`Neo.gantt.CascadeMotion`). A dragged or resized task stays where its preview dropped it while its successors travel. The move takes the theme's `--neo-duration-panel` duration with `--neo-ease-out`, read from the chart's node when the transition is switched on, when the chart mounts and after each move. Reduced motion collapses that tier to `0ms`, so the cascade lands in one update, as it does while no read has answered. A scroll, a zoom, a store load, filter or sort, and the next edit land a running move at once; binding another store drops it. The records hold their final dates from the start, so `taskChange` listeners and `moveTask()` callers read the outcome immediately.
 
@@ -40949,7 +41942,133 @@ Real-world schedules frequently observe non-working days such as weekends and ho
 - **Calendar Adjustments:** When active, tasks and lags that cross non-working intervals automatically stretch across the calendar without shortening the allocated working hours.
 - **Snapping:** Using `snapMinutes` ensures tasks align cleanly to shifts or hour boundaries.
 
-## 7. Interactive Links & Next Steps
+## 7. Task Operations & Context Menu
+
+Structural edits — adding, indenting, deleting, or converting tasks — go through the chart's task operations
+(`Neo.gantt.TaskOperations`, mixed into `Neo.gantt.Container`) rather than through direct store writes. The same
+operations power the floating task context menu, so a reader clicking through the chart and an application calling
+the API exercise one code path. Open Preview to try it here: right-click a task bar or a task row, or focus a bar
+and press `Shift+F10`, then add, indent, outdent, convert, or delete a task:
+
+```javascript live-preview
+import DependencyStore from '../gantt/DependencyStore.mjs';
+import Gantt           from '../gantt/Container.mjs';
+import TaskStore       from '../gantt/TaskStore.mjs';
+import Viewport        from '../container/Viewport.mjs';
+
+const tasks = [
+    {id: 'phase1', parentId: null,     isLeaf: false, collapsed: false, title: 'Phase 1: Foundation', startDate: '2026-11-09T00:00:00Z', endDate: '2026-11-14T00:00:00Z'},
+    {id: 'task1',  parentId: 'phase1', isLeaf: true,  title: 'Site Survey',          startDate: '2026-11-09T00:00:00Z', endDate: '2026-11-10T00:00:00Z'},
+    {id: 'task2',  parentId: 'phase1', isLeaf: true,  title: 'Architectural Blueprint', startDate: '2026-11-10T00:00:00Z', endDate: '2026-11-12T00:00:00Z'},
+    {id: 'task3',  parentId: 'phase1', isLeaf: true,  title: 'Material Procurement',   startDate: '2026-11-12T00:00:00Z', endDate: '2026-11-14T00:00:00Z'}
+];
+
+const dependencies = [
+    {id: 'dep-1-2', fromId: 'task1', toId: 'task2', type: 'FS', lag: 0, lagUnit: 'hour'},
+    {id: 'dep-2-3', fromId: 'task2', toId: 'task3', type: 'FS', lag: 0, lagUnit: 'hour'}
+];
+
+class MainViewport extends Viewport {
+    static config = {
+        className: 'MyApp.view.MainViewport',
+        layout   : {ntype: 'fit'},
+        items    : [{
+            module             : Gantt,
+            reference          : 'gantt',
+            editable           : true,
+            rowHeight          : 56,
+            store              : {module: TaskStore, data: tasks},
+            dependencyStore    : {module: DependencyStore, data: dependencies},
+            cascadeDependencies: true,
+            taskColumns        : [{type: 'tree', dataField: 'title', text: 'Task Name', width: 220, locked: 'start'}],
+            timeAxis           : {
+                start      : '2026-11-09',
+                end        : '2026-11-20',
+                timeZone   : 'UTC',
+                tickUnit   : 'day',
+                pxPerMinute: 0.12,
+                snapMinutes: 60
+            }
+        }]
+    }
+}
+
+export default Neo.setupClass(MainViewport);
+```
+
+### The task context menu
+
+The menu (`Neo.gantt.TaskContextMenu`) is enabled by default through the chart's reactive `taskContextMenu`
+config. It opens on a right-click on a task bar or task row, or from the keyboard with the `ContextMenu` key or
+`Shift+F10` on a focused bar or row, and returns focus to the invoking task when it closes. Commands that do not
+apply to the current task (indenting a first child, for example) are shown disabled. The built-in commands are
+the menu's static `defaultActions`:
+
+| Key               | Command              |
+| ----------------- | -------------------- |
+| `addTask`         | Add task             |
+| `addSubtask`      | Add subtask          |
+| `indent`          | Indent               |
+| `outdent`         | Outdent              |
+| `toggleMilestone` | Convert to milestone |
+| `deleteTask`      | Delete task          |
+
+Pass `false` to switch the menu off entirely:
+
+```javascript
+taskContextMenu: false
+```
+
+Customize it through the same config. An `actions` entry set to `null` removes a built-in command; a custom
+entry accepts `text` (or `labelKey`), `weight`, `iconCls`, `disabled`, and `separatorBefore`, and its `handler`
+is invoked with `{gantt, menu, record, task}`:
+
+```javascript
+taskContextMenu: {
+    actions: {
+        indent: null, // remove the built-in Indent command
+        publish: {
+            text   : 'Publish task',
+            weight : 55,
+            handler({gantt, record}) {
+                // Run an application command for the invoking task
+            }
+        }
+    }
+}
+```
+
+The config also accepts a `module` override and further menu configs, which are forwarded to the menu instance.
+
+### The programmatic operations
+
+Each operation is a single-writer method on the chart. All five return a receipt object,
+`{status: 'committed' | 'refused', ...}` — a refused receipt carries a `reason` (such as `'duplicate-task'` or
+`'unknown-parent'`) and leaves the chart unchanged:
+
+| Method                                 | Effect                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| `addTask(input, meta)`                 | Adds a task; `input` places it via `afterId`, `beforeId`, `index`, or `parentId`, and an id is generated when none is given |
+| `deleteTask(id, meta)`                 | Removes the task, its full subtree, and every dependency edge touching a removed task |
+| `indentTask(id, meta)`                 | Moves the task under its preceding sibling                             |
+| `outdentTask(id, meta)`                | Moves the task to its grandparent level, immediately after its former parent |
+| `convertTaskToMilestone({taskIdOrRecord, milestone, meta})` | Converts a leaf task to a milestone (`true`, collapsing its dates to one point) or back to a timed task (`false`) |
+
+```javascript
+const receipt = gantt.addTask({title: 'Safety Inspection', afterId: 'task3'});
+
+if (receipt.status === 'committed') {
+    gantt.indentTask(receipt.record.id);
+}
+```
+
+Prefer these methods over writing `record.parentId` yourself or calling `store.remove()` directly. An operation
+re-derives the affected parent phases, propagates dependency cascades, cleans up dependency edges, invalidates
+schedule analysis, and publishes a `taskChange` event — a direct record or store write skips most of that, the
+same way `task.set(...)` bypasses the cascade in section 3. The optional `meta` argument carries the edit origin
+(`meta.source`, defaulting to `api`), which surfaces as the `taskChange` listener's `changeSource`.
+
+## 8. Interactive Links & Next Steps
 
 `Neo.gantt.Container` provides direct gesture interaction for creating and adjusting links:
 
@@ -45353,7 +46472,7 @@ The engine tier (the `e2e-engine` jobs of `.github/workflows/test.yml`) runs wit
 No CI test job provisions a Brain. The specs that need one run only locally, with `NEO_AGENTOS_RUNTIME_ROOT` set: the Bridge's own sessions, imports of Brain services, and the window specs the off-socket adapter cannot run yet. Run the ones your change reaches before you hand it off. `LOCAL_ONLY` in `e2eCiSelection.mjs` names each one with its reason, and the tier refuses to start while a Neural Link spec is in neither `ADAPTER_ELIGIBLE_SPECS` nor `LOCAL_ONLY`, so a new spec is never silently left out of CI.
 
 The shared scope classifier picks the tier's population:
-- A **`dev` push** runs the tier in **full**, on twenty shards.
+- A **`dev` push** runs the tier in **full**, on twenty-six shards.
 - A **pull request** whose change reaches the E2E impact boundary runs only the specs it can reach. `buildScripts/util/e2eSpecReach.mjs` maps each spec to the app it navigates and that app's static import closure, plus the helpers the spec imports. `selectSpecs` in `e2eCiSelection.mjs` then picks:
   - every spec that reaches a changed file, or whose app fetches it;
   - every changed spec;
@@ -46203,6 +47322,74 @@ me.gradients.grad1 = grad1;
 drawStrand(bufA, me.gradients.grad1, ...);
 ```
 
+## Colours from a Theme
+
+A canvas never reads a stylesheet itself. Its colours travel from the host config, through a main-thread resolution, into a renderer palette — and the palette is the only thing `render()` reads.
+
+### 1. The host names the variables
+
+The host is a `Neo.app.SharedCanvas` (`src/app/SharedCanvas.mjs`). It declares what it needs in its `themeVariables` config: `colors`, the CSS custom-property names, and `values`, the names whose values are plain values rather than colours. When the theme changes, `readThemeVariables()` resolves those names through `Stylesheet#resolveThemeVariables` and passes `{colors, values}` to `applyThemeVariables()`. The default implementation calls `buildThemePalette(resolved)` and forwards a non-null palette through `renderer.setPalette()` when the canvas is ready. The Portal hero overrides `applyThemeVariables()` to overlay the resolved values on its own `look.palettes[scheme]` and send the updated look through `RoundTable#setLook()`.
+
+### 2. The main thread resolves them
+
+`Neo.main.addon.Stylesheet#resolveThemeVariables` (`src/main/addon/Stylesheet.mjs`) resolves the listed names on the host's node into concrete colour strings. A variable that is unset or empty is omitted from the result — it is not resolved to an empty string, and it does not clear anything.
+
+### 3. The renderer keeps the palette
+
+The renderer is a `Neo.canvas.Base` (`src/canvas/Base.mjs`). It receives the palette through `setPalette()`, and reads it back through `getColors()`, which returns one cached object until the palette or the scheme changes. Nothing in the render loop rebuilds it.
+
+The Portal hero shows the three steps side by side. Its host, `apps/portal/view/home/parts/hero/Canvas.mjs`, lists the variables it needs:
+
+```js
+themeVariables: {
+    colors: [
+        '--neo-portal-hero-canvas-card-background-color',
+        // ...
+        '--neo-portal-hero-canvas-group-claude-color',
+        '--neo-portal-hero-canvas-group-gemini-color',
+        '--neo-portal-hero-canvas-group-gpt-color',
+        // ...
+        '--neo-portal-hero-canvas-warn-color'
+    ],
+    values: [
+        '--neo-portal-hero-canvas-chord-opacity'
+    ]
+}
+```
+
+Its theme sheet, `resources/css/theme-base/apps/portal/home/parts/hero/Canvas.css`, sets the matching variables for the current theme:
+
+```css
+[class*="neo-theme-"] {
+    --neo-portal-hero-canvas-card-background-color: color-mix(in srgb, var(--neo-color-background-surface-raised) 95%, transparent);
+    --neo-portal-hero-canvas-chord-opacity        : 0.8;
+    --neo-portal-hero-canvas-door-color           : var(--neo-color-text-default);
+    --neo-portal-hero-canvas-ground-end-color     : color-mix(in srgb, var(--neo-color-background-brand) 8%, transparent);
+    --neo-portal-hero-canvas-ground-start-color   : color-mix(in srgb, var(--neo-color-background-accent) 8%, transparent);
+    --neo-portal-hero-canvas-ink-color            : var(--neo-color-text-default);
+    --neo-portal-hero-canvas-ink-dim-color        : var(--neo-color-text-muted);
+    --neo-portal-hero-canvas-line-color           : color-mix(in srgb, var(--neo-color-border-strong) 30%, transparent);
+    --neo-portal-hero-canvas-merge-color          : var(--neo-color-text-strong);
+    --neo-portal-hero-canvas-warn-color           : var(--neo-color-text-warning);
+}
+```
+
+### What happens when a theme leaves a variable unset
+
+The hero's three family colours — Claude, Gemini and GPT — are record data, not theme data. In theme-base, the `--neo-portal-hero-canvas-group-*-color` variables stay unset, so a theme pair that does not set them keeps the host's values instead: in the dark palette, Claude `#B49BFF`, Gemini `#5EA2FF` and GPT `#3DD6C4`; in the light palette, Claude `#6D4AE6`, Gemini `#1F6FEB` and GPT `#0E8F82`. A theme that does set a group variable overrides only that colour; the others still fall back to the host.
+
+### The render-loop rule
+
+A renderer reads `getColors()` in `render()` and builds no palette there. `getColors()` reuses the merged palette until the palette or the scheme changes. Reusing the cache keeps steady-state rendering within the zero-allocation discipline described in [Zero-Allocation Rendering](#zero-allocation-rendering).
+
+### Where each Portal canvas lists its variables
+
+- Header — `resources/css/theme-base/app/header/Canvas.css`
+- Hero — `resources/css/theme-base/apps/portal/home/parts/hero/Canvas.css`
+- Footer — `resources/css/theme-base/apps/portal/home/FooterContainer.css`
+- Services — `resources/css/theme-base/apps/portal/services/Container.css`
+- Timeline — `resources/css/theme-base/apps/portal/content/TimelineCanvas.css`
+
 ## The "Luminous Flux" Theme
 
 The visual effect is a procedural generation composed of four layers. Here is how each is implemented:
@@ -46925,7 +48112,7 @@ Specs of this kind have a blind side, and the scene's review found it. A reader 
 
 ## Step 6: Bring Your Own Record
 
-The engine's two classes hold no data and no colour. A consumer names three things: where the record comes from (`recordUrl`, or a `record` object), the palette per theme (`look`), and the statement. The Portal's whole part is [a subclass of some sixty lines](../../../apps/portal/view/home/parts/hero/Canvas.mjs), most of them colours.
+The engine's two classes hold no data and no colour. A consumer names three things: where the record comes from (`recordUrl`, or a `record` object), the fallback palette per theme (`look`), and the statement. In the Portal, the hero takes its colours from the theme sheet first and uses `look` as the fallback. The Portal's whole part is [a subclass of some sixty lines](../../../apps/portal/view/home/parts/hero/Canvas.mjs), most of them colours.
 
 The Portal's record is written by a build script from a repository's merged pull requests:
 
@@ -50587,6 +51774,171 @@ The DevIndex and the underlying Neo.mjs engine are open-source and thrive on com
 *   **Explore the Code:** The DevIndex app and its Data Factory live in [neomjs/devindex](https://github.com/neomjs/devindex); the engine underneath them is [neomjs/neo](https://github.com/neomjs/neo).
 *   **Join the Community:** Connect with us, ask questions, and share your ideas on our [Discord Server](https://discord.gg/6p8paPq).
 *   **Report Issues:** Found a bug or have a feature request? Open an issue on the [DevIndex tracker](https://github.com/neomjs/devindex/issues). Issues about the engine itself belong on [neomjs/neo](https://github.com/neomjs/neo/issues).
+
+---
+
+# [Build and Publish a Portfolio](https://neomjs.com/raw/learn/tutorials/Portfolio.md)
+Source: https://neomjs.com/learn/tutorials/Portfolio
+
+# Build and Publish a Portfolio
+
+Most developer portfolios fail before a visitor reads the second paragraph. Either they stay stuck on `localhost` because deployment setup turns into a weekend detour, or they ship as a static resume clone — a wall of bullet points and dead links that says nothing about how you actually build software. In an era where coding agents can generate boilerplate in seconds, grinding disposable algorithm puzzles proves very little. What stands out to hiring teams and peers is a live public URL you own, running real interactive software you designed, iterated, and shipped yourself.
+
+This tutorial takes you from an empty terminal to a live personal portfolio on GitHub Pages at `https://YOUR-USERNAME.github.io/portfolio/`, proves the repeatable redeploy loop with a second push, and shows how to grow that clean starting shell into a workspace that hosts live interactive Neo.mjs applications alongside your story.
+
+## Why Start from a Real Application Engine
+
+A static page generator gives you text and screenshots. Starting your portfolio on the **Neo.mjs Application Engine** gives you a clean, lightweight front door today *and* the full multi-threaded runtime underneath whenever you want a portfolio project to be something visitors can actually use in the browser.
+
+Your application logic, state, and components execute inside an **App Worker**, off the browser's main thread. The main thread stays dedicated to DOM updates and input responsiveness. Because Neo.mjs views are declarative JSON blueprints backed by real JavaScript classes, two things follow immediately:
+
+1. **You can embed live, working software instead of screenshots.** The same workspace can import data grids (`src/grid/`), Kanban boards (`src/board/`), Gantt charts (`src/gantt/`), calendars (`src/calendar/`), forms (`src/form/field/`), dockable workspaces (`src/dashboard/dock/`), flexible layouts (`src/layout/`), and main-thread addons (`src/main/addon/`) without bolting on separate libraries or rewriting your site.
+2. **Coding agents work cleanly inside the same files you do.** Every generated workspace ships with `AGENTS.md`, `CLAUDE.md`, and Neo app skills from day one, so an AI coding assistant can inspect your workspace layout, add a new interactive demo or refine a layout in idiomatic Neo classes, and verify its own work rather than guessing around ad-hoc markup.
+
+```mermaid
+flowchart TD
+    CMD["npx neo-app --template portfolio"] --> EDIT["Edit apps/portfolio/profile.mjs"]
+    EDIT --> DEV["Local Preview<br/>npm run server-start (zero-build ESM)"]
+    EDIT --> PUSH["git push → public repo portfolio"]
+    PUSH --> CI["GitHub Actions<br/>npm run build-all → dist/production/"]
+    CI --> LIVE["Live at username.github.io/portfolio/<br/>Relative paths resolve cleanly under /portfolio/"]
+    LIVE -->|"Next project or live Neo demo"| EDIT
+```
+
+## 1. Scaffold the Portfolio Workspace
+
+Run the Neo workspace generator with the portfolio template:
+
+```bash readonly
+npx neo-app@latest --template portfolio
+```
+
+> **Availability note:** The `--template portfolio` option requires the `neo-app` release that includes the portfolio starter template. If an older cached `npx` package runs without `--template`, run `npx neo-app@latest --template portfolio` once published.
+
+Accepting the template's defaults creates:
+
+- **Workspace folder:** `portfolio/`
+- **Application name:** `Portfolio` (under `apps/portfolio/`)
+- **Default theme:** Neo Light (`neo-theme-neo-light`), keeping first paint crisp and legible
+- **Worker mode:** Dedicated workers (`useSharedWorkers` off), keeping every visitor's browser tab self-contained on static hosting
+- **Starter view & publishing files:** `apps/portfolio/profile.mjs`, `apps/portfolio/view/Viewport.mjs` (including a small interactive type specimen), `resources/css/src/apps/portfolio/Viewport.css`, a root `index.html` entry redirect, a starter `README.md`, `.github/workflows/pages.yml`, and `AGENTS.md` / `CLAUDE.md` for coding agents
+
+When generation finishes, the generator automatically starts the zero-build local development server, opens your portfolio in a browser tab, and holds that terminal open. Leave it running while you edit your profile in another terminal or editor — because development mode runs native ES modules directly in the browser with no bundler wait, every edit you save shows up on the next reload.
+
+If you prefer not to start the server during scaffolding, pass `-s false` (`npx neo-app@latest --template portfolio -s false`). Whenever you close the server and want to restart your local preview later, run:
+
+```bash readonly
+cd portfolio
+npm run server-start
+```
+
+## 2. Make It Yours in `apps/portfolio/profile.mjs`
+
+Open a second terminal (keeping the local preview server running in the first) and enter your workspace so every edit and build command runs from inside `portfolio/`:
+
+```bash readonly
+cd portfolio
+```
+
+The generated shell is intentionally clean and uncluttered so your own voice and work take center stage rather than placeholder marketing copy. Open `apps/portfolio/profile.mjs` in your editor and replace the starter fields (`name`, `role`, `introduction`, `about`, optional `email`, and `projects`) with your own. For example, add your first project entry inside `projects`:
+
+```javascript readonly
+projects: [{
+    title      : 'Order review desk',
+    description: 'Interactive 100,000-row exception queue with live total recalculation.',
+    url        : 'https://example.com/my-demo/'
+}]
+```
+
+1. **Identity & headline:** Set `name`, `role`, `introduction`, and `about`, plus an optional `email` address if you want a contact link rendered.
+2. **Original projects:** Replace the example entry in `projects` with at least one real project you built or meaningfully extended (`title`, `description`, and an `https://` or `http://` `url` to a working demo or source repository).
+3. **Reload in development:** Save `apps/portfolio/profile.mjs` and refresh your local browser tab to confirm your headline, links, and project entries render cleanly across both desktop and narrow mobile widths.
+
+Treat the generated shell as a starting structure, not a cage. Because it is an ordinary Neo.mjs application under `apps/portfolio/`, you can reshape `apps/portfolio/view/Viewport.mjs`, customize `resources/css/src/apps/portfolio/Viewport.css` (then run `npm run build-themes -- -n -e dev` and reload), or swap themes whenever you are ready.
+
+## 3. Why Production Builds Work Under `/portfolio/`
+
+Deploying a multi-threaded browser application to a GitHub Pages **project site** (`https://YOUR-USERNAME.github.io/portfolio/`) breaks many front-end setups because root-relative paths like `/assets/app.js` or `/worker.js` resolve against `YOUR-USERNAME.github.io/` instead of `YOUR-USERNAME.github.io/portfolio/`, producing silent `404` errors on every worker and stylesheet.
+
+Neo.mjs avoids that trap by design. From inside `portfolio/`, run the production build:
+
+```bash readonly
+npm run build-all
+```
+
+1. On its first run in a fresh workspace, `npm run build-all` adds the workspace's build tools to `package.json` and `package-lock.json` automatically and compiles the main thread, workers, chunks, and themes into `dist/production/`. Commit both updated package files when you push so GitHub Actions builds with the exact versions you verified locally.
+2. The generated `.github/workflows/pages.yml` workflow copies the root `index.html` redirect entry into `dist/production/index.html` (which forwards to `./apps/portfolio/` while preserving query parameters and URL hash) and uploads `dist/production/` as the GitHub Pages artifact.
+3. Each application keeps a path-anchored `neo-config.json` with relative `basePath` and `workerBasePath` pointers, while Webpack's native ESM worker bundles emit with `publicPath: 'auto'` (explained in detail in [Build Architecture & Service Workers](../guides/advanced/BuildArchitecture.md)).
+4. Because every worker script, lazy chunk, and theme CSS file resolves relative to the deployed entry rather than assuming the domain root `/`, serving `dist/production/` under `/portfolio/` works with zero custom rewrite hacks.
+5. Keeping dedicated workers (`useSharedWorkers` off) avoids cross-tab SharedWorker scoping subtleties on shared `github.io` origins.
+
+Before pushing, you can inspect the production output locally via `npm run server-start` by opening `/dist/production/apps/portfolio/` on the server's local port (for example `http://localhost:8080/dist/production/apps/portfolio/`) and verifying zero `404` responses in your browser's Network panel.
+
+## 4. Publish to GitHub Pages
+
+Create an **empty, public repository named `portfolio`** under your GitHub account (do not initialize it with a README, license, or `.gitignore`, and do not fork another repository). From inside `portfolio/`, initialize git and push your workspace, replacing `YOUR-USERNAME` with your GitHub login:
+
+```bash readonly
+git init -b main
+git add .
+git commit -m "Initial portfolio site"
+git remote add origin https://github.com/YOUR-USERNAME/portfolio.git
+git push -u origin main
+```
+
+Next, enable GitHub Pages in your repository settings:
+
+1. Open **Settings → Pages** in `https://github.com/YOUR-USERNAME/portfolio`.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open **Actions → Deploy portfolio to GitHub Pages → Run workflow**, select your default branch (`main`), and wait for the workflow to finish building `dist/production/` and deploying the artifact. (Every subsequent push to `main` triggers the workflow automatically.)
+
+Once the workflow succeeds, open your live public URL in a clean browser window (or incognito tab, with no local dev server running):
+
+```text
+https://YOUR-USERNAME.github.io/portfolio/
+```
+
+Verify three things as a cold visitor would:
+
+- The page renders with your own name, headline, and styling — no `404` errors in DevTools Network or Console.
+- Every project link opens cleanly and shows real, working output.
+- The layout holds up on both a desktop viewport and a phone-sized viewport.
+
+## 5. Prove the Loop with a Second Push
+
+A portfolio only works if updating it is effortless. Make one concrete improvement right now so you know your publishing pipeline is repeatable:
+
+1. Edit `apps/portfolio/profile.mjs` — add a second project entry, refine a project description, or link a newly published demo.
+2. Preview the change locally with `npm run server-start`.
+3. Commit and push to `main`:
+
+```bash readonly
+git add apps/portfolio/profile.mjs
+git commit -m "Add second project to portfolio"
+git push
+```
+
+4. Watch the Pages workflow complete in the **Actions** tab, then hard-refresh `https://YOUR-USERNAME.github.io/portfolio/` and confirm your update is live.
+
+Once that second push lands cleanly, you have a durable personal publishing pipeline you control completely.
+
+## 6. Grow Beyond a Static Showcase (With or Without a Coding Agent)
+
+The biggest advantage of building your portfolio inside a Neo.mjs workspace shows up *after* day one. Instead of linking out to disconnected sandboxes, you can build real interactive applications right inside the same workspace and feature them directly from your portfolio:
+
+- **Add a companion interactive app in the same workspace:** Run `npm run create-app` (or `npm run create-app-minimal`) from the root of `portfolio/` to scaffold a second app under `apps/` that shares the same engine install, build pipeline, and theme system.
+- **Showcase real engineering depth:** Build an interactive data desk with virtualized rows ([Build an Order-Review Desk](./EnterpriseGrid.md)), a multi-pane dockable tool ([Your First Dock Layout](./DockLayoutsFirstLayout.md)), a reactive Kanban or Gantt planner ([Gantt Charts & Linked Tasks](../guides/datahandling/Gantt.md)), or a custom paired light/dark theme ([Styling and Theming](../guides/uibuildingblocks/StylingAndTheming.md)).
+- **Pair with a coding agent cleanly:** Open the `portfolio/` workspace in your preferred AI coding harness. Because `AGENTS.md`, `CLAUDE.md`, and Neo's app skills are already present, you can ask your agent to scaffold a new interactive component, wire a `Neo.data.Store` or `Neo.state.Provider`, or add Playwright verification — while you steer the design, review every diff, and own the deployed result.
+
+## Share What You Built
+
+Your portfolio belongs to you — host it in your own repository, put the URL on your GitHub profile and resume, and keep iterating on it as your work grows. If you build a standout Neo.mjs portfolio or write up how you designed and shipped an interactive demo inside it, share the live link with the Neo.mjs community; standout projects and contributor write-ups are welcome candidates for community highlights and guest blog posts.
+
+## Next Steps
+
+- Understand every folder inside a Neo workspace and how custom components compose in [Creating Your First App](../gettingstarted/CreatingYourFirstApp.md).
+- Learn how Neo's development and production workers resolve paths under any deployment prefix in [Build Architecture & Service Workers](../guides/advanced/BuildArchitecture.md).
+- Add hash or pathname routes if your portfolio grows into multiple views using [Routing](./Routing.md).
 
 ---
 
