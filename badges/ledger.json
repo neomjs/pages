@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-07T11:56:38Z",
+  "cursor": "2026-12-08T01:35:17Z",
   "accounts": [
     {
       "id": 6301,
@@ -718,7 +718,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-03T17:44:56Z"
     },
     {
@@ -1051,6 +1051,14 @@
       "firstMerge": "2026-10-20T10:32:59Z"
     },
     {
+      "id": 183281416,
+      "logins": [
+        "vinayakpotdar79"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-07T17:13:01Z"
+    },
+    {
       "id": 183808659,
       "logins": [
         "yashh1323"
@@ -1243,6 +1251,14 @@
       "firstMerge": "2026-09-19T20:09:57Z"
     },
     {
+      "id": 217928106,
+      "logins": [
+        "purnendu-rai"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-07T18:13:27Z"
+    },
+    {
       "id": 218596356,
       "logins": [
         "kaushlendra-pt-singh"
@@ -1403,6 +1419,14 @@
       "firstMerge": "2026-03-24T08:53:40Z"
     },
     {
+      "id": 264356408,
+      "logins": [
+        "onlykushalll"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-07T22:33:28Z"
+    },
+    {
       "id": 267604167,
       "logins": [
         "calude-bot"
@@ -1451,6 +1475,14 @@
       "firstMerge": "2026-11-13T13:55:44Z"
     },
     {
+      "id": 300829384,
+      "logins": [
+        "PloneMraz"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-08T00:38:57Z"
+    },
+    {
       "id": 310443301,
       "logins": [
         "Verlintas"
@@ -1491,5 +1523,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "84bd04bdfb1e25e6d24304076f3f9a31580e91a4ab0932b55ff38b6f41c4a4fd"
+  "digest": "0dd9d963941215186dfb3c6eb59059bbb0c5d97c5de8ab9b260539cf61156f94"
 }
