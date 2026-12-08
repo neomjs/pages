@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-08T01:35:17Z",
+  "cursor": "2026-12-08T16:04:39Z",
   "accounts": [
     {
       "id": 6301,
@@ -166,7 +166,7 @@
       "logins": [
         "akysil"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-03T17:46:20Z"
     },
     {
@@ -216,6 +216,14 @@
       ],
       "count": 29,
       "firstMerge": "2023-08-21T11:06:10Z"
+    },
+    {
+      "id": 28988277,
+      "logins": [
+        "Rastats"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-08T06:55:05Z"
     },
     {
       "id": 32009847,
@@ -310,7 +318,7 @@
       "logins": [
         "EnesKartal"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-04T09:05:17Z"
     },
     {
@@ -718,7 +726,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-03T17:44:56Z"
     },
     {
@@ -857,6 +865,14 @@
       ],
       "count": 1,
       "firstMerge": "2025-10-05T19:31:51Z"
+    },
+    {
+      "id": 147670147,
+      "logins": [
+        "MarezKwiup"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-08T13:09:24Z"
     },
     {
       "id": 150282703,
@@ -1025,6 +1041,14 @@
       ],
       "count": 5,
       "firstMerge": "2025-10-04T14:28:04Z"
+    },
+    {
+      "id": 177656792,
+      "logins": [
+        "pratyushdeosingh"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-08T10:12:12Z"
     },
     {
       "id": 179203101,
@@ -1275,6 +1299,14 @@
       "firstMerge": "2026-12-01T15:25:34Z"
     },
     {
+      "id": 221595948,
+      "logins": [
+        "Arjun2066"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-08T07:28:51Z"
+    },
+    {
       "id": 221672321,
       "logins": [
         "kamalkarthikshreya"
@@ -1479,8 +1511,16 @@
       "logins": [
         "PloneMraz"
       ],
-      "count": 2,
+      "count": 5,
       "firstMerge": "2026-12-08T00:38:57Z"
+    },
+    {
+      "id": 310428477,
+      "logins": [
+        "caseylee-TC"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-08T06:54:37Z"
     },
     {
       "id": 310443301,
@@ -1519,9 +1559,9 @@
       "logins": [
         "stan270"
       ],
-      "count": 2,
+      "count": 4,
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "0dd9d963941215186dfb3c6eb59059bbb0c5d97c5de8ab9b260539cf61156f94"
+  "digest": "1ffa35b2a4e51450924fe5cfca8cbc2ae52ed2d6066fec5c9fa534c495323883"
 }
