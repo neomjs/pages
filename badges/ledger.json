@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-08T22:08:55Z",
+  "cursor": "2026-12-09T16:22:15Z",
   "accounts": [
     {
       "id": 6301,
@@ -726,7 +726,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-03T17:44:56Z"
     },
     {
@@ -736,6 +736,14 @@
       ],
       "count": 1,
       "firstMerge": "2023-08-11T06:36:45Z"
+    },
+    {
+      "id": 126475941,
+      "logins": [
+        "vriebge"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-09T09:08:53Z"
     },
     {
       "id": 126779879,
@@ -907,6 +915,14 @@
       "firstMerge": "2026-11-09T21:53:54Z"
     },
     {
+      "id": 154118375,
+      "logins": [
+        "Leeyuno0419"
+      ],
+      "count": 4,
+      "firstMerge": "2026-12-09T07:05:11Z"
+    },
+    {
       "id": 155570569,
       "logins": [
         "paytida"
@@ -1043,12 +1059,28 @@
       "firstMerge": "2025-10-04T14:28:04Z"
     },
     {
+      "id": 175042599,
+      "logins": [
+        "mitchellfarley"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-09T07:04:24Z"
+    },
+    {
       "id": 177656792,
       "logins": [
         "pratyushdeosingh"
       ],
-      "count": 2,
+      "count": 4,
       "firstMerge": "2026-12-08T10:12:12Z"
+    },
+    {
+      "id": 177975472,
+      "logins": [
+        "Furox-Art"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-09T07:07:35Z"
     },
     {
       "id": 179203101,
@@ -1435,6 +1467,14 @@
       "firstMerge": "2026-11-12T12:49:29Z"
     },
     {
+      "id": 249310609,
+      "logins": [
+        "rfc1180"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-09T07:08:05Z"
+    },
+    {
       "id": 252762175,
       "logins": [
         "GabrielVarao"
@@ -1571,5 +1611,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "47f8776b5e4304e04104c3c5e72e27c99edd0d9a641aa60b629ca1b966ba8cfc"
+  "digest": "074da58d9a03d88724aed2aa95a0b608a3fe73b76e7c539323694fd2880039f8"
 }
