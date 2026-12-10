@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-09T23:48:19Z",
+  "cursor": "2026-12-10T17:34:02Z",
   "accounts": [
     {
       "id": 6301,
@@ -434,6 +434,14 @@
       "firstMerge": "2026-11-16T17:50:19Z"
     },
     {
+      "id": 69708111,
+      "logins": [
+        "oakawol"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-10T17:34:02Z"
+    },
+    {
       "id": 69825646,
       "logins": [
         "Mariam-Saeed"
@@ -478,7 +486,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
@@ -670,7 +678,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-06T17:26:47Z"
     },
     {
@@ -768,6 +776,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-23T02:16:31Z"
+    },
+    {
+      "id": 131554903,
+      "logins": [
+        "andrewcb22"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-10T14:24:33Z"
     },
     {
       "id": 133532046,
@@ -891,6 +907,14 @@
       "firstMerge": "2026-11-16T18:51:04Z"
     },
     {
+      "id": 150784692,
+      "logins": [
+        "XiaoBeiAjie"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-10T08:11:00Z"
+    },
+    {
       "id": 151680037,
       "logins": [
         "abhinav-rb"
@@ -919,7 +943,7 @@
       "logins": [
         "Leeyuno0419"
       ],
-      "count": 5,
+      "count": 9,
       "firstMerge": "2026-12-09T07:05:11Z"
     },
     {
@@ -1071,7 +1095,7 @@
       "logins": [
         "pratyushdeosingh"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-08T10:12:12Z"
     },
     {
@@ -1355,6 +1379,14 @@
       "firstMerge": "2026-12-04T21:36:31Z"
     },
     {
+      "id": 223312605,
+      "logins": [
+        "Divyanshgupta2580"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-10T14:16:40Z"
+    },
+    {
       "id": 224312127,
       "logins": [
         "sandeep780049"
@@ -1475,6 +1507,14 @@
       "firstMerge": "2026-12-09T07:08:05Z"
     },
     {
+      "id": 251044106,
+      "logins": [
+        "xsalaices"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-10T13:47:16Z"
+    },
+    {
       "id": 252762175,
       "logins": [
         "GabrielVarao"
@@ -1559,7 +1599,7 @@
       "logins": [
         "PloneMraz"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-08T00:38:57Z"
     },
     {
@@ -1611,5 +1651,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "2e177f43906c33ba494334c79150fa25b9246502fc6fb5b28a202efb1c5f26ff"
+  "digest": "0bcbd0d1bd9e6f6796cabe6784561a9686e8259d5efca36febea82c30bc9152a"
 }
