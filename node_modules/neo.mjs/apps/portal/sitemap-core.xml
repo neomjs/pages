@@ -367,7 +367,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/Hooks</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/ContentTrust</loc>
@@ -399,7 +399,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/EmbeddingLane</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/MemoryCore</loc>
@@ -427,7 +427,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/OwnAgentTeam</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/DeploymentCookbook</loc>
@@ -436,6 +436,174 @@
   <url>
     <loc>https://neomjs.com/learn/agentos/AiConfigModel</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/IdentitySchema</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/ModelStats</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0001-cross-process-cache-coherence</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0002-phase3-wake-substrate-standards-alignment</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0003-chroma-topology-unified-only</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0005-adr-at-graduation-for-ideation-sandbox</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0006-adrs-as-graph-queryable-entities</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0009-cross-daemon-lease-inheritance</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0010-lane-intent-coordination-primitive</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0011-substrate-numbering-convention</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0012-model-stats-framework</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0013-kb-ingestion-telemetry-schema</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0014-cloud-deployment-topology-and-scheduler-task-taxonomy</loc>
+    <lastmod>2026-08-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0015-graph-store-backend-posture</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0016-ai-script-cli-parser-convention</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0017-chroma-single-flat-unified-store</loc>
+    <lastmod>2026-08-28</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0019-aiconfig-reactive-provider-ssot</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0022-heavy-maintenance-scheduling-fairness</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0023-dreamservice-organism-map-fidelity-consolidation-liveness</loc>
+    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0024-native-edge-graph-model</loc>
+    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0025-orchestrator-container-health-self-healing</loc>
+    <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0026-recovery-actuator</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0027-autonomous-data-recovery-actuator</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0028-temporal-pyramid-summarization-substrate</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0030-work-graph-stall-inference</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0033-direction-contract</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0035-live-lane-awareness-composition</loc>
+    <lastmod>2026-10-11</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0036-durable-community-activity-authority</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0039-two-plane-sdk-barrel-boundary</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0040-agentos-extraction-topology</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0041-bootstrap-record-verified-plane-handoff</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0042-fm-publish-gate</loc>
+    <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/process/contract-ledger</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/process/correction-culture</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/process/evidence-ladder</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/process/reference-hygiene</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/wake-substrate/NightShiftLeasedDriver</loc>
+    <lastmod>2026-10-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/wake-substrate/PersistentProcessManagement</loc>
+    <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/wake-substrate/sandman-handoff-format</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/incidents/2026-05-04-runaway-spawn-pattern</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/incidents/2026-06-14-agent-identity-drift</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/incidents/sandman-silent-failure-forensics</loc>
+    <lastmod>2026-08-29</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/Authorization</loc>
@@ -447,7 +615,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/AgentAgnosticMcpConfig</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/KnowledgeBaseMcpApi</loc>
@@ -459,7 +627,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/MemoryCoreMcpAuth</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/CommunitySourceRunbook</loc>
@@ -467,7 +635,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/GraphBackfill</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/GitHubCLISetup</loc>
@@ -495,7 +663,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/NeuralLinkCapabilityMatrix</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/RestorationRunbook</loc>
@@ -508,6 +676,18 @@
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/WakeSubstrateIncidentProtocol</loc>
     <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/tooling/MCPServerBaseClass</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/tooling/MultiTenantMigrationGuide</loc>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/tooling/Tier2RevalidationSweep</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/cloud-deployment/WhyDeploy</loc>

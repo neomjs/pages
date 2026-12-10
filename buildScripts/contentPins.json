@@ -8,7 +8,7 @@
         {
             "spoke"     : "neomjs/neo-agent-brain",
             "repository": "https://github.com/neomjs/neo-agent-brain.git",
-            "commit"    : "ee5eff64e9007e1e27d20418a112dafb65846e38"
+            "commit"    : "caf308d1a71aff203c6007d7e787411db26f2efc"
         },
         {
             "spoke"     : "neomjs/neo-agent-institution",
