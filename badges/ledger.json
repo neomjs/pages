@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-11T00:23:36Z",
+  "cursor": "2026-12-11T00:49:27Z",
   "accounts": [
     {
       "id": 6301,
@@ -120,6 +120,14 @@
       ],
       "count": 1,
       "firstMerge": "2025-04-07T19:58:16Z"
+    },
+    {
+      "id": 6559924,
+      "logins": [
+        "EugeneNeverov"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-11T00:49:27Z"
     },
     {
       "id": 7022426,
@@ -1659,5 +1667,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "eb0267349df7f610919f4430ab6d3a5377e26e12e89e2aafed938465647a50d5"
+  "digest": "7cb6fee360e270e0c0e53c321f24b592908bba5c72a9196589f9e957a32adf7e"
 }
