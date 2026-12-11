@@ -1,47 +1,125 @@
-import assert   from 'node:assert/strict';
-import test     from 'node:test';
-import {decide} from './deployRetry.mjs';
+import assert         from 'node:assert/strict';
+import test           from 'node:test';
+import {decide, main} from './deployRetry.mjs';
 
 /**
- * @summary Builds one deploy run as `gh run list` reports it.
- * @param {String} conclusion
+ * @summary Builds one deploy run of commit `aaa` as `gh run list` reports it, with the job conclusions of `gh run view`.
+ * @param {String} conclusion The run's conclusion, and by default its `deploy` job's after a successful `build`
  * @param {Object} [overrides]
  * @returns {Object}
  */
-function run(conclusion, overrides) {
-    return {attempt: 1, conclusion, headSha: 'aaa', status: 'completed', ...overrides};
+function deployRun(conclusion, overrides) {
+    return {conclusion, headSha: 'aaa', jobs: {build: 'success', deploy: conclusion}, status: 'completed', ...overrides};
+}
+
+/**
+ * @summary Runs `decide` for the source head `aaa`, reading each run's jobs from the run itself.
+ * @param {Object[]} runs
+ * @param {Number}   [maxAttempts]
+ * @returns {{action: String, attempts: Number}}
+ */
+function decideFor(runs, maxAttempts) {
+    return decide({head: 'aaa', jobsOf: run => run.jobs, maxAttempts, runs});
+}
+
+/**
+ * @summary A `gh` stand-in for `main`: answers from the given source head and runs, and records every call.
+ * @param {String}   head
+ * @param {Object[]} runs Deploy runs with a `databaseId` and their `jobs`
+ * @returns {Function}
+ */
+function fakeGh(head, runs) {
+    const gh = args => {
+        const line = args.join(' ');
+
+        gh.calls.push(line);
+
+        if (line === 'api repos/neomjs/pages/pages --jq .source.branch') {
+            return 'main\n';
+        }
+
+        if (line === 'api repos/neomjs/pages/commits/main --jq .sha') {
+            return `${head}\n`;
+        }
+
+        if (line.startsWith('run list ')) {
+            return JSON.stringify(runs.map(({jobs, ...run}) => run));
+        }
+
+        if (line.startsWith('run view ')) {
+            return JSON.stringify(Object.entries(runs.find(run => line.startsWith(`run view ${run.databaseId} `)).jobs));
+        }
+
+        if (line === 'api --method POST repos/neomjs/pages/pages/builds --silent') {
+            return '';
+        }
+
+        throw new Error(`Unexpected gh call: ${line}`);
+    };
+
+    gh.calls = [];
+
+    return gh;
 }
 
 test('no run, a running deploy and a successful one need nothing', () => {
-    assert.deepEqual(decide({failedJobs: [], runs: []}), {action: 'idle', attempts: 0});
-    assert.deepEqual(decide({failedJobs: [], runs: [run('', {status: 'in_progress'}), run('failure')]}), {action: 'wait', attempts: 0});
-    assert.deepEqual(decide({failedJobs: [], runs: [run('success'), run('failure')]}), {action: 'live', attempts: 0});
+    assert.deepEqual(decideFor([]), {action: 'idle', attempts: 0});
+    assert.deepEqual(decideFor([deployRun('', {status: 'in_progress'}), deployRun('failure')]), {action: 'wait', attempts: 0});
+    assert.deepEqual(decideFor([deployRun('success'), deployRun('failure')]), {action: 'live', attempts: 0});
 });
 
-test('a failed deploy gets a new build', () => {
-    assert.deepEqual(decide({failedJobs: ['deploy'], runs: [run('failure')]}), {action: 'retry', attempts: 1});
+test('a failed deploy after a successful build gets a new build', () => {
+    assert.deepEqual(decideFor([deployRun('failure')]), {action: 'retry', attempts: 1});
 });
 
-// The state of 2026-12-11 18:53Z: one run re-run twice after a build failure of the commit before it.
-test('re-runs and requested builds of one commit count together, and other commits do not', () => {
-    const runs = [run('failure', {attempt: 3}), run('cancelled'), run('failure', {headSha: 'bbb'})];
-
-    assert.deepEqual(decide({failedJobs: ['deploy'], runs}), {action: 'retry', attempts: 4});
+test('a failed or timed-out build is never retried', () => {
+    for (const build of ['failure', 'timed_out']) {
+        assert.deepEqual(decideFor([deployRun('failure', {jobs: {build, deploy: 'skipped'}})]), {action: 'build-failed', attempts: 0});
+    }
 });
 
-test('a success ends the count of the same commit', () => {
-    const runs = [run('failure'), run('success'), run('failure', {attempt: 5})];
-
-    assert.deepEqual(decide({failedJobs: ['deploy'], runs}), {action: 'retry', attempts: 1});
+test('a run that ended without a failed deploy gets no build', () => {
+    assert.deepEqual(decideFor([deployRun('cancelled'), deployRun('failure')]), {action: 'other', attempts: 0});
+    assert.deepEqual(decideFor([deployRun('failure', {jobs: {}})]), {action: 'other', attempts: 0});
 });
 
-test('a failed build is never retried', () => {
-    assert.deepEqual(decide({failedJobs: ['build'], runs: [run('failure')]}), {action: 'build-failed', attempts: 1});
+test('a run of an older commit than the source head gets no build', () => {
+    assert.deepEqual(decideFor([deployRun('failure', {headSha: 'old'})]), {action: 'stale', attempts: 0});
+});
+
+test('only failed deploys of the head count, back to a success or another commit', () => {
+    const runs = [deployRun('failure'), deployRun('cancelled'), deployRun('failure'), deployRun('success'), deployRun('failure')];
+
+    assert.deepEqual(decideFor(runs), {action: 'retry', attempts: 2});
+    assert.deepEqual(decideFor([deployRun('failure'), deployRun('failure', {headSha: 'old'})]), {action: 'retry', attempts: 1});
+});
+
+test('cancelled runs do not use up the cap', () => {
+    const runs = [deployRun('failure'), ...Array.from({length: 23}, () => deployRun('cancelled'))];
+
+    assert.deepEqual(decideFor(runs, 24), {action: 'retry', attempts: 1});
 });
 
 test('the cap ends the retries', () => {
-    const runs = [run('failure', {attempt: 2}), run('failure')];
+    const runs = [deployRun('failure'), deployRun('failure'), deployRun('failure')];
 
-    assert.deepEqual(decide({failedJobs: ['deploy'], maxAttempts: 4, runs}), {action: 'retry', attempts: 3});
-    assert.deepEqual(decide({failedJobs: ['deploy'], maxAttempts: 3, runs}), {action: 'gave-up', attempts: 3});
+    assert.deepEqual(decideFor(runs, 4), {action: 'retry',   attempts: 3});
+    assert.deepEqual(decideFor(runs, 3), {action: 'gave-up', attempts: 3});
+});
+
+test('the command asks for a build when the failed deploy is of the source head', () => {
+    const gh = fakeGh('aaa', [deployRun('failure', {databaseId: 1})]);
+
+    assert.equal(main({argv: [], env: {}, gh, log: () => {}}), 0);
+    assert.equal(gh.calls.filter(call => call.includes('/pages/builds')).length, 1);
+});
+
+test('the command asks for nothing when the source branch moved past the failed run', () => {
+    const
+        gh    = fakeGh('bbb', [deployRun('failure', {databaseId: 1})]),
+        lines = [];
+
+    assert.equal(main({argv: [], env: {}, gh, log: line => lines.push(line)}), 0);
+    assert.equal(gh.calls.filter(call => call.includes('/pages/builds')).length, 0);
+    assert.deepEqual(lines, ['The newest deploy run is of aaa, and main is at bbb, so no build is requested.']);
 });
