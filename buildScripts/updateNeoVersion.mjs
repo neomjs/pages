@@ -335,6 +335,16 @@ if (!isSpokesOnly) {
     console.log('Step 8: Completed');
 }
 
+// 8.1 Drop what no route reads: a deploy syncs every file within ten minutes, and deploy-pages cannot raise that (#275).
+// Font Awesome ships its icons as css + webfonts, which stay; `buildScripts` stays because Step 7 runs it in every mode.
+console.log('Step 8.1: Dropping paths no route reads...');
+const fontAwesome = 'node_modules/neo.mjs/node_modules/@fortawesome/fontawesome-free';
+for (const unread of ['js', 'metadata', 'scss', 'sprites', 'sprites-full', 'svgs', 'svgs-full']) {
+    await rm(resolve(fontAwesome, unread), {force: true, recursive: true});
+}
+await rm(resolve('node_modules/neo.mjs/test'), {force: true, recursive: true});
+console.log('Step 8.1: Completed');
+
 // 9. git add on the neo.mjs node_module
 console.log('Step 9: Staging neo.mjs module...');
 const gitAddProcess = spawnSync('git', ['add', 'node_modules/neo.mjs']);
