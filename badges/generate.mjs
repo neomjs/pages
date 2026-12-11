@@ -16,13 +16,17 @@
  *
  *     node badges/generate.mjs --neo <engine checkout> --dry --since <ISO time>
  *         A rehearsal against GitHub: what a run would write if BADGES_SINCE were that time.
+ *
+ *     node badges/generate.mjs --neo <engine checkout> --share-images
+ *         Draws badges/share-<slug>.png (1200 × 627 px) for every rung from art.mjs via Playwright from <engine checkout>.
  */
-import crypto                         from 'node:crypto';
-import fs                             from 'node:fs';
-import os                             from 'node:os';
-import path                           from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-import {FORMS, renderBadge, renderRecord, renderSheet} from './art.mjs';
+import crypto                                                            from 'node:crypto';
+import fs                                                                from 'node:fs';
+import {createRequire}                                                   from 'node:module';
+import os                                                                from 'node:os';
+import path                                                              from 'node:path';
+import {fileURLToPath, pathToFileURL}                                    from 'node:url';
+import {FORMS, SHARE_SIZE, renderBadge, renderRecord, renderShareImage, renderSheet} from './art.mjs';
 
 const here          = path.dirname(fileURLToPath(import.meta.url)),
       args          = process.argv.slice(2),
@@ -225,11 +229,64 @@ function admitOptout(read) {
     return new Set(list)
 }
 
+/**
+ * @summary Ensures every rung in `rungs` has its pre-rendered share image (`badges/share-<slug>.png`) before a run
+ * publishes records pointing at it.
+ * @param {Object[]} rungs Entries of `RUNGS` from `contributorStanding.mjs`
+ */
+function assertShareImages(rungs) {
+    for (const rung of rungs) {
+        const file = `share-${rung.slug}.png`;
+
+        if (!fs.existsSync(path.join(here, file))) {
+            throw new Error(`The rung "${rung.slug}" has no share image: badges/${file} is missing.`)
+        }
+    }
+}
+
+/**
+ * @summary Renders `badges/share-<slug>.png` for every rung from `art.mjs#renderShareImage` using Playwright
+ * installed in the engine checkout (`--neo`). Run once when art or rungs change; scheduled runs never call it.
+ * @param {Object[]} rungs Entries of `RUNGS` from `contributorStanding.mjs`
+ * @param {String} neo Resolved path to the `neomjs/neo` checkout
+ */
+async function writeShareImages(rungs, neo) {
+    let playwright;
+
+    try {
+        playwright = createRequire(path.join(neo, 'package.json'))('playwright')
+    } catch (error) {
+        throw new Error(`Playwright did not load from ${neo}: ${error.message}`)
+    }
+
+    const browser = await playwright.chromium.launch();
+
+    try {
+        const page = await browser.newPage({viewport: SHARE_SIZE, deviceScaleFactor: 1});
+
+        for (const rung of rungs) {
+            const svg    = renderShareImage({rung, rungs}),
+                  target = path.join(here, `share-${rung.slug}.png`);
+
+            await page.setContent(`<!doctype html><html><body style="margin:0;overflow:hidden">${svg}</body></html>`);
+            await page.screenshot({path: target, type: 'png'});
+            console.log(`badges/share-${rung.slug}.png (${fs.statSync(target).size} bytes)`)
+        }
+    } finally {
+        await browser.close()
+    }
+}
+
 async function main() {
     const dry         = flag('--dry'),
+          shareImages = flag('--share-images'),
           fixtureFile = option('--fixture'),
           neo         = path.resolve(option('--neo') ?? path.join(here, '../../neo')),
           util        = file => import(pathToFileURL(path.join(neo, 'buildScripts/util', file)).href);
+
+    if (shareImages && (dry || fixtureFile || option('--since'))) {
+        throw new Error('--share-images cannot be combined with --dry, --fixture or --since.')
+    }
 
     if ((fixtureFile || option('--since')) && !dry) {
         throw new Error('--fixture and --since write nothing under badges/: add --dry.')
@@ -238,14 +295,22 @@ async function main() {
     const [{isOutsideHuman}, {BADGES_SINCE, RUNGS, badgeFolder, badgeLine, standing}] =
               await Promise.all([util('claimResponse.mjs'), util('contributorStanding.mjs')]).catch(error => {
                   throw new Error(`The standing module of neomjs/neo did not load from ${neo}: ${error.message}`)
-              }),
-          fixture = fixtureFile && JSON.parse(fs.readFileSync(fixtureFile, 'utf8')),
+              });
+
+    if (shareImages) {
+        await writeShareImages(RUNGS, neo);
+        return
+    }
+
+    const fixture = fixtureFile && JSON.parse(fs.readFileSync(fixtureFile, 'utf8')),
           since   = option('--since') ?? fixture?.badgesSince ?? BADGES_SINCE;
 
     if (!since) {
         console.log('BADGES_SINCE is unset: no folder is written and none is removed.');
         return
     }
+
+    assertShareImages(RUNGS);
 
     const stored = fixture ? fixture.ledger : JSON.parse(fs.readFileSync(path.join(here, 'ledger.json'), 'utf8')),
           ledger = shape(stored),

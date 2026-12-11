@@ -57,6 +57,12 @@ export const FORMS = Object.freeze([
 ]);
 
 /**
+ * @summary Dimensions of the per-rung link-preview share PNGs (`badges/share-<slug>.png`).
+ * @member {{width: Number, height: Number}} SHARE_SIZE
+ */
+export const SHARE_SIZE = Object.freeze({width: 1200, height: 627});
+
+/**
  * @summary Escapes text for an XML or HTML text node and for a double-quoted attribute.
  * @param {String} text
  * @returns {String}
@@ -222,6 +228,51 @@ export function renderBadge(form, {login, rung, rungs}) {
 }
 
 /**
+ * @summary Draws the 1200 × 627 link-preview share SVG for one rung, rasterized once into `badges/share-<slug>.png`.
+ * Shows the project name, the rung in words and the seven ladder pips in that rung's `PALETTE` colours, with no
+ * handle and no rung number.
+ * @param {Object} options
+ * @param {Object} options.rung The rung to draw, an entry of `rungs`
+ * @param {Object[]} options.rungs The whole ladder, lowest first: `{slug, merges, name}`
+ * @returns {String} The SVG, checked by `assertBadge`
+ */
+export function renderShareImage({rung, rungs}) {
+    const tone = PALETTE[rung.slug];
+
+    if (!tone) {
+        throw new Error(`The rung "${rung.slug}" has no art: add its colours to PALETTE in badges/art.mjs.`)
+    }
+
+    const {width: w, height: h} = SHARE_SIZE,
+          index                 = rungs.findIndex(candidate => candidate.slug === rung.slug),
+          label                 = escapeXml(`Neo.mjs ${rung.name}`),
+          pips                  = rungs.map((_, k) => {
+              const active = k <= index;
+
+              return `<circle cx="${431 + k * 38}" cy="396" r="11" fill="${active ? tone.light : '#2B3659'}" stroke="${active ? tone.light : '#3C4B78'}" stroke-opacity="${active ? '.4' : '.85'}" stroke-width="1.5"/>`
+          }).join('');
+
+    return assertBadge(`${head(w, h, label)}
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18233F"/><stop offset="1" stop-color="#0A0F1F"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1">${stops(tone.g)}</linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${tone.light}" stop-opacity=".24"/><stop offset="1" stop-color="${tone.light}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="${w}" height="${h}" fill="url(#b)"/>
+<circle cx="250" cy="313.5" r="270" fill="url(#g)"/>
+<rect x="24" y="24" width="${w - 48}" height="${h - 48}" rx="28" fill="none" stroke="${tone.light}" stroke-opacity=".35" stroke-width="2"/>
+<rect x="140" y="203.5" width="220" height="220" rx="48" fill="url(#t)"/>
+<rect x="141.5" y="205" width="217" height="217" rx="46.5" fill="none" stroke="${tone.core ? '#F2C230' : '#FFFFFF'}" stroke-opacity="${tone.core ? '.95' : '.32'}" stroke-width="2.5"/>
+${mark(184, 247.5, 132, tone.core ? '#FFDB63' : tone.darkMark ? '#16203A' : '#FFFFFF', 13)}
+<g font-family="${FONT}">
+<text x="420" y="258" font-size="48" font-weight="700" fill="#FFFFFF">Neo.mjs</text>
+<text x="420" y="336" font-size="56" font-weight="700" fill="${tone.light}">${escapeXml(rung.name)}</text>
+</g>
+${pips}
+</svg>`)
+}
+
+/**
  * @summary Refuses a badge that could not be shown as an image: script, an event attribute, a foreign object, a
  * reference to anything outside the file, a missing size or a font that is not the system stack.
  * @param {String} svg
@@ -279,6 +330,8 @@ export function renderRecord({login, id, count, firstMerge, rung, next, remainin
     const handle  = escapeXml(`@${login}`),
           name    = escapeXml(rung.name),
           address = `${HOME}/badges/${folder}/`,
+          image   = `${HOME}/badges/share-${rung.slug}.png`,
+          summary = `${name} to Neo.mjs: ${count === 1 ? '1 merged pull request, on' : `${count} merged pull requests, the first on`} ${date(firstMerge)}.`,
           list    = `https://github.com/search?q=${encodeURIComponent(`org:neomjs is:pr is:merged author:${login}`)}&amp;type=pullrequests`,
           leave   = `https://github.com/neomjs/pages/issues/new?title=${encodeURIComponent('Leave my account out of the contributor badges')}`,
           day     = firstMerge.slice(0, 10);
@@ -291,6 +344,16 @@ export function renderRecord({login, id, count, firstMerge, rung, next, remainin
 <meta name="robots" content="noindex,follow">
 <title>${handle} · Neo.mjs ${name}</title>
 <link rel="canonical" href="${address}">
+<meta property="og:title" content="${handle} · Neo.mjs ${name}">
+<meta property="og:description" content="${summary}">
+<meta property="og:url" content="${address}">
+<meta property="og:site_name" content="Neo.mjs">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="${SHARE_SIZE.width}">
+<meta property="og:image:height" content="${SHARE_SIZE.height}">
+<meta property="og:image:alt" content="Neo.mjs ${name}">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--bg:#f5f6fa;--panel:#ffffff;--ink:#141a2b;--muted:#586177;--line:#dde2ec;--link:#3552c8;--code:#f1f3f8}
 @media (prefers-color-scheme:dark){:root{--bg:#0a0f1f;--panel:#111831;--ink:#eef1f8;--muted:#9aa7c7;--line:#243059;--link:#9db1ff;--code:#0b1124}}
@@ -341,7 +404,7 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
 </section>
 <section>
 <h2>Show it</h2>
-<p>Three forms, one line each for a profile README or a site. A line keeps showing the current rung and handle.</p>
+<p>Three forms, one line each for a profile README or a site. A line keeps showing the current rung and handle. Pasted into LinkedIn or X, this page's address shows as a card.</p>
 ${FORMS.map(form => `<div class="form">
 <img src="${form.key}.svg" alt="${form.title}: Neo.mjs ${name}, ${handle}">
 <p><strong>${form.title}.</strong> <span class="muted">${form.note}</span></p>
@@ -364,17 +427,41 @@ ${FORMS.map(form => `<div class="form">
 }
 
 /**
- * @summary Refuses a record that carries script, an event attribute or an image from outside its own folder.
+ * @summary Refuses a record that carries script, an event attribute, an image from outside its own folder,
+ * or an `og:image` / `twitter:image` tag pointing anywhere other than `https://neomjs.com/badges/share-<slug>.png`.
  * @param {String} html
  * @returns {String} The same HTML
  */
-function assertRecord(html) {
+export function assertRecord(html) {
     if (/<script|\son[a-z]+\s*=|<iframe|<object|<embed/i.test(html)) {
         throw new Error('A record contains script, an event attribute or an embedded document.')
     }
 
     if ([...html.matchAll(/\ssrc="([^"]*)"/g)].some(([, source]) => !FORMS.some(form => source === `${form.key}.svg`))) {
         throw new Error('A record shows an image from outside its folder.')
+    }
+
+    const shareImage = new RegExp(`^${HOME.replaceAll('.', '\\.')}/badges/share-(?:${Object.keys(PALETTE).join('|')})\\.png$`),
+          ogImages   = [];
+
+    for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+        const key = tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean)?.toLowerCase();
+
+        if (key === 'og:image' || key === 'twitter:image') {
+            const content = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '';
+
+            if (!shareImage.test(content)) {
+                throw new Error(`A record carries an unexpected ${key} address: ${content || '(empty)'}.`)
+            }
+
+            if (key === 'og:image') {
+                ogImages.push(content)
+            }
+        }
+    }
+
+    if (ogImages.length !== 1) {
+        throw new Error(`A record must carry one og:image tag, found ${ogImages.length}.`)
     }
 
     return html
