@@ -42,8 +42,14 @@ function fakeGh(head, runs) {
             return `${head}\n`;
         }
 
-        if (line.startsWith('run list ')) {
-            return JSON.stringify(runs.map(({jobs, ...run}) => run));
+        if (line.startsWith('run list ') && args.includes('--commit')) {
+            const sha = args[args.indexOf('--commit') + 1];
+
+            return JSON.stringify(runs.filter(run => run.headSha === sha).map(({jobs, ...run}) => run));
+        }
+
+        if (line.startsWith('run list ') && args.includes('--branch')) {
+            return JSON.stringify(runs.slice(0, 1).map(({jobs, ...run}) => run));
         }
 
         if (line.startsWith('run view ')) {
@@ -112,6 +118,18 @@ test('the command asks for a build when the failed deploy is of the source head'
 
     assert.equal(main({argv: [], env: {}, gh, log: () => {}}), 0);
     assert.equal(gh.calls.filter(call => call.includes('/pages/builds')).length, 1);
+});
+
+test('the command counts every deploy run of the head, so cancelled runs cannot hide a failed deploy from the cap', () => {
+    const
+        failed = Array.from({length: 24}, (_, index) => deployRun('failure', {databaseId: 100 + index})),
+        runs   = [failed[0], deployRun('cancelled', {databaseId: 1}), deployRun('cancelled', {databaseId: 2}), ...failed.slice(1)],
+        gh     = fakeGh('aaa', runs),
+        lines  = [];
+
+    assert.equal(main({argv: [], env: {}, gh, log: line => lines.push(line)}), 1);
+    assert.equal(gh.calls.filter(call => call.includes('/pages/builds')).length, 0);
+    assert.match(lines[0], /^::error::24 deploys of aaa failed\./)
 });
 
 test('the command asks for nothing when the source branch moved past the failed run', () => {

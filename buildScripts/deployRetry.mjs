@@ -15,6 +15,13 @@ const deployWorkflow = 'pages-build-deployment';
 const maxAttempts = 24;
 
 /**
+ * How many deploy runs of the head commit are read for the count: far above `maxAttempts`, so cancelled or skipped
+ * runs cannot push a failed deploy out of the window.
+ * @type {Number}
+ */
+const historyLimit = 1000;
+
+/**
  * @summary Tells whether a deploy run's `deploy` job failed after its `build` job succeeded.
  *
  * That pair is the stall neomjs/pages#275 retries. A cancelled, skipped or unfinished job is no evidence of it.
@@ -120,16 +127,18 @@ export function main({argv = process.argv, env = process.env, gh = ghCli, log = 
         repository = env.GITHUB_REPOSITORY || 'neomjs/pages',
         branch     = gh(['api', `repos/${repository}/pages`, '--jq', '.source.branch']).trim(),
         head       = gh(['api', `repos/${repository}/commits/${branch}`, '--jq', '.sha']).trim(),
-        runs       = JSON.parse(gh([
-            'run', 'list', '--repo', repository, '--workflow', deployWorkflow, '--branch', branch,
-            '--limit', String(maxAttempts + 1), '--json', 'conclusion,databaseId,headSha,status'
+        listRuns   = filter => JSON.parse(gh([
+            'run', 'list', '--repo', repository, '--workflow', deployWorkflow, ...filter,
+            '--json', 'conclusion,databaseId,headSha,status'
         ])),
+        [newest]   = listRuns(['--branch', branch, '--limit', '1']),
+        // The newest run decides staleness; the count reads every run of the head, newest first.
+        runs       = newest?.headSha === head ? listRuns(['--commit', head, '--limit', String(historyLimit)]) : newest ? [newest] : [],
         jobsOf     = ({databaseId}) => Object.fromEntries(JSON.parse(gh([
             'run', 'view', String(databaseId), '--repo', repository,
             '--json', 'jobs', '--jq', '[.jobs[] | [.name, .conclusion]]'
         ]))),
         {action, attempts} = decide({head, jobsOf, runs}),
-        [newest]   = runs,
         commit     = newest?.headSha.slice(0, 10),
         messages   = {
             'build-failed': `The build of ${commit} failed, and a new build of the same tree fails the same way. It needs a commit.`,
