@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-10T17:34:02Z",
+  "cursor": "2026-12-11T00:23:36Z",
   "accounts": [
     {
       "id": 6301,
@@ -200,6 +200,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-10-21T09:12:21Z"
+    },
+    {
+      "id": 23304602,
+      "logins": [
+        "moamen-ui"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-10T22:23:24Z"
     },
     {
       "id": 26696359,
@@ -438,7 +446,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 1,
+      "count": 4,
       "firstMerge": "2026-12-10T17:34:02Z"
     },
     {
@@ -486,7 +494,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 8,
+      "count": 9,
       "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
@@ -879,7 +887,7 @@
       "logins": [
         "jeeva-m-21"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-06T03:27:28Z"
     },
     {
@@ -1503,7 +1511,7 @@
       "logins": [
         "rfc1180"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-09T07:08:05Z"
     },
     {
@@ -1511,7 +1519,7 @@
       "logins": [
         "xsalaices"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-10T13:47:16Z"
     },
     {
@@ -1651,5 +1659,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "0bcbd0d1bd9e6f6796cabe6784561a9686e8259d5efca36febea82c30bc9152a"
+  "digest": "eb0267349df7f610919f4430ab6d3a5377e26e12e89e2aafed938465647a50d5"
 }
