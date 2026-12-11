@@ -8,6 +8,7 @@ One folder per outside contributor, served under `https://neomjs.com/badges/`. I
 | `<login>-<id>/card.svg` | the card, 244 × 60 px, wider only for a very long handle |
 | `<login>-<id>/plate.svg` | the plate, 28 px high, for a row of README badges |
 | `<login>-<id>/medal.svg` | the medal |
+| `share-<slug>.png` | the link-preview image for each rung, 1200 × 627 px, shown when a record's address is pasted into LinkedIn or X (names no handle and no rung number) |
 
 `<id>` is GitHub's numeric account id and decides whose folder it is. `<login>` is the lowercase login, the readable part. A static file per rung would let any account show any rung, and a folder named by the login alone would hand a badge to whoever claims a freed login.
 
@@ -30,7 +31,8 @@ One folder per outside contributor, served under `https://neomjs.com/badges/`. I
 | Part | Job |
 |---|---|
 | `generate.mjs` | the run: who merged since the last run, the whole record of each account that is due, every folder again |
-| `art.mjs` | the three forms and the record page |
+| `art.mjs` | the three forms, the record page and the share image SVG |
+| `share-<slug>.png` | the seven static link-preview PNGs, one per rung; made once and again only when the art changes, never by a scheduled run |
 | `ledger.json` | per account the id, the logins it has had, the count and the first merge; `cursor` is the newest outside merge a run has seen |
 | `optout.json` | the account ids that asked to be left out, as a JSON array of numbers; the run refuses any other shape and writes nothing, because a quoted id skips nobody. The merge comment in neomjs/neo reads this file at this path on `main` and offers no badge to a listed account, so the path and the shape change only together with that reader |
 | `fixture.json` | an invented record for a run without the network |
@@ -47,7 +49,16 @@ node badges/generate.mjs --neo ../neo --dry --fixture badges/fixture.json --shee
 
 It prints the folder it wrote. `sheet.html` there shows every badge as an image on GitHub's light and dark backgrounds. `--dry --since <ISO time>` instead of the fixture reads GitHub and shows what a run would write if the launch time were that one.
 
+## Rebuilding the share images
+
+```bash
+node badges/generate.mjs --neo ../neo --share-images
+```
+
+Draws `badges/share-<slug>.png` (1200 × 627 px) for every rung from `renderShareImage()` in `art.mjs`, using Playwright from the `--neo` checkout. Run it only when the art or the ladder changes and commit the resulting PNGs; the scheduled workflow never draws them.
+
 ## When a run fails
 
 - **"The rung … has no art":** the ladder in neomjs/neo gained a rung. Add its colours to `PALETTE` in `art.mjs`.
+- **"The rung … has no share image":** `badges/share-<slug>.png` is missing for a rung in `RUNGS`. Run `node badges/generate.mjs --neo ../neo --share-images` and commit the file.
 - **"GitHub refused the build request":** the commit is on `main` and the site was not rebuilt. Any push to `main` by a person publishes it.
