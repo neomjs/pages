@@ -249,24 +249,24 @@ export function renderShareImage({rung, rungs}) {
           pips                  = rungs.map((_, k) => {
               const active = k <= index;
 
-              return `<circle cx="${431 + k * 38}" cy="396" r="11" fill="${active ? tone.light : '#2B3659'}" stroke="${active ? tone.light : '#3C4B78'}" stroke-opacity="${active ? '.4' : '.85'}" stroke-width="1.5"/>`
+              return `<circle cx="${97 + k * 44}" cy="500" r="13" fill="${active ? tone.light : '#2B3659'}" stroke="${active ? tone.light : '#3C4B78'}" stroke-opacity="${active ? '.4' : '.85'}" stroke-width="1.5"/>`
           }).join('');
 
     return assertBadge(`${head(w, h, label)}
 <defs>
 <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18233F"/><stop offset="1" stop-color="#0A0F1F"/></linearGradient>
 <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">${stops(tone.g)}</linearGradient>
-<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${tone.light}" stop-opacity=".24"/><stop offset="1" stop-color="${tone.light}" stop-opacity="0"/></radialGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${tone.light}" stop-opacity=".22"/><stop offset="1" stop-color="${tone.light}" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="${w}" height="${h}" fill="url(#b)"/>
-<circle cx="250" cy="313.5" r="270" fill="url(#g)"/>
-<rect x="24" y="24" width="${w - 48}" height="${h - 48}" rx="28" fill="none" stroke="${tone.light}" stroke-opacity=".35" stroke-width="2"/>
-<rect x="140" y="203.5" width="220" height="220" rx="48" fill="url(#t)"/>
-<rect x="141.5" y="205" width="217" height="217" rx="46.5" fill="none" stroke="${tone.core ? '#F2C230' : '#FFFFFF'}" stroke-opacity="${tone.core ? '.95' : '.32'}" stroke-width="2.5"/>
-${mark(184, 247.5, 132, tone.core ? '#FFDB63' : tone.darkMark ? '#16203A' : '#FFFFFF', 13)}
+<circle cx="144" cy="174" r="300" fill="url(#g)"/>
+<rect x="84" y="114" width="120" height="120" rx="26" fill="url(#t)"/>
+<rect x="85" y="115" width="118" height="118" rx="25" fill="none" stroke="${tone.core ? '#F2C230' : '#FFFFFF'}" stroke-opacity="${tone.core ? '.95' : '.32'}" stroke-width="2"/>
+${mark(108, 138, 72, tone.core ? '#FFDB63' : tone.darkMark ? '#16203A' : '#FFFFFF', 13)}
 <g font-family="${FONT}">
-<text x="420" y="258" font-size="48" font-weight="700" fill="#FFFFFF">Neo.mjs</text>
-<text x="420" y="336" font-size="56" font-weight="700" fill="${tone.light}">${escapeXml(rung.name)}</text>
+<text x="232" y="190" font-size="44" font-weight="700" fill="#FFFFFF">Neo.mjs</text>
+<text x="84" y="402" font-size="88" font-weight="700" fill="${tone.light}">${escapeXml(rung.name)}</text>
+<text x="1116" y="510" text-anchor="end" font-size="28" font-weight="600" fill="#A3AFCD">neomjs.com</text>
 </g>
 ${pips}
 </svg>`)
