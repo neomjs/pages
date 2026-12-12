@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-11T18:42:45Z",
+  "cursor": "2026-12-12T07:19:24Z",
   "accounts": [
     {
       "id": 6301,
@@ -442,6 +442,14 @@
       "firstMerge": "2026-11-17T23:14:05Z"
     },
     {
+      "id": 64947174,
+      "logins": [
+        "j-w-i"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-12T03:51:06Z"
+    },
+    {
       "id": 68153692,
       "logins": [
         "nabeel001"
@@ -462,7 +470,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 6,
+      "count": 9,
       "firstMerge": "2026-12-10T17:34:02Z"
     },
     {
@@ -496,6 +504,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-09-01T19:01:53Z"
+    },
+    {
+      "id": 78154460,
+      "logins": [
+        "arturbordignon"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-11T22:05:45Z"
     },
     {
       "id": 78610722,
@@ -584,6 +600,14 @@
       ],
       "count": 7,
       "firstMerge": "2025-10-11T08:40:34Z"
+    },
+    {
+      "id": 96925769,
+      "logins": [
+        "amirplop"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-12T01:43:37Z"
     },
     {
       "id": 97548378,
@@ -702,7 +726,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-06T17:26:47Z"
     },
     {
@@ -766,7 +790,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-03T17:44:56Z"
     },
     {
@@ -792,6 +816,14 @@
       ],
       "count": 14,
       "firstMerge": "2023-05-19T11:10:57Z"
+    },
+    {
+      "id": 127314657,
+      "logins": [
+        "Atharvachavan2005"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-12T07:19:24Z"
     },
     {
       "id": 127868165,
@@ -913,6 +945,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-07T00:40:29Z"
+    },
+    {
+      "id": 143331243,
+      "logins": [
+        "xandev641"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-11T22:56:21Z"
     },
     {
       "id": 146186034,
@@ -1311,7 +1351,7 @@
       "logins": [
         "chaitanya-y20"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-11-10T13:30:02Z"
     },
     {
@@ -1531,6 +1571,14 @@
       "firstMerge": "2026-11-11T13:42:10Z"
     },
     {
+      "id": 244153020,
+      "logins": [
+        "lb1192176991-lab"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-12T03:30:40Z"
+    },
+    {
       "id": 246818579,
       "logins": [
         "Rewaskc02-lang"
@@ -1707,5 +1755,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "222bcb8d79811b4fb3db1ca7ba1874a406ee167b2bbd8b1a86532ab0c3702892"
+  "digest": "4a3f09ff7411dbb6c0164521c2f315b610dc3f5cba8d7786f7ab49a3fe70c0d5"
 }
