@@ -1,21 +1,26 @@
-# Asks GitHub for a new Pages build while the newest deploy of the Pages source branch failed after a successful build,
-# so a deploy that the Pages service stalls reaches neomjs.com without a person (neomjs/pages#275). The decision is in
+# Deploys the Pages source branch again while its newest deploy failed after a successful build, so a deploy that the
+# Pages service stalls reaches neomjs.com without a person (neomjs/pages#275). The decision is in
 # buildScripts/deployRetry.mjs.
 #
-# It changes no file. A failed build is never retried, a run of an older commit than the branch head gets no request,
-# and after the script's cap the run ends red.
+# A retry is an empty commit on the branch: GitHub never lands a second deploy of one commit (neomjs/pages#284). It
+# changes no file. A failed build is never retried, nothing is pushed once the branch has moved on, and after the
+# script's cap the run ends red.
 name: Deploy retry
 
 on:
+  # The end of a Pages deploy starts the check within seconds.
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
   schedule:
-    # Twice an hour, off the hour and apart from the badge runs (17 and 47), whose pushes start deploys of their own.
+    # The fallback. GitHub runs it a few times a day, not twice an hour. It stays apart from the badge runs (17 and 47).
     - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
-  actions: read   # the deploy runs and their jobs
-  contents: read  # the checkout of the one script, and the branch head
-  pages: write    # the source branch, and the build request
+  actions: read    # the deploy runs and their jobs
+  contents: write  # the branch head, and the empty commit
+  pages: read      # the source branch
 
 concurrency:
   group: deploy-retry
@@ -23,12 +28,15 @@ concurrency:
 
 jobs:
   retry:
+    # A deploy that landed needs nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check out the script
         uses: actions/checkout@v7
         with:
+          ref: main
           sparse-checkout: buildScripts/deployRetry.mjs
           sparse-checkout-cone-mode: false
 
@@ -36,7 +44,7 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Ask for a build when the newest deploy failed
+      - name: Deploy again when the newest deploy failed
         env:
           GH_TOKEN: ${{ github.token }}
         run: node buildScripts/deployRetry.mjs
