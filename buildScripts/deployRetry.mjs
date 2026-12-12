@@ -9,14 +9,14 @@ import {fileURLToPath}  from 'node:url';
 const deployWorkflow = 'pages-build-deployment';
 
 /**
- * How many failed deploys of one commit get a new build before the job ends red. At two checks an hour that is twelve hours.
+ * How many deploys in a row may fail before the job ends red. A failed one takes about eleven minutes and its end starts
+ * the next try, so that is about five hours.
  * @type {Number}
  */
 const maxAttempts = 24;
 
 /**
- * How many deploy runs of the head commit are read for the count: far above `maxAttempts`, so cancelled or skipped
- * runs cannot push a failed deploy out of the window.
+ * How many deploy runs of the source branch are read for the count: the most GitHub lists for one branch.
  * @type {Number}
  */
 const historyLimit = 1000;
@@ -33,23 +33,26 @@ export function isFailedDeploy(jobs) {
 }
 
 /**
- * @summary Decides what the newest deploy of the Pages source branch needs: nothing, patience, a new build, or a person.
+ * @summary Decides what the newest deploy of the Pages source branch needs: nothing, patience, a new commit, or a person.
  *
  * GitHub's Pages service sometimes stays in `syncing_files` until `actions/deploy-pages` cancels the deployment at
  * ten minutes (neomjs/pages#275), and the branch build never tries again. So a failed deploy (`isFailedDeploy`) of the
- * branch head gets a new build, until `maxAttempts` runs of that commit have failed that way. A failed or timed-out
- * `build` gets none: the same tree fails the same way, and only a commit changes that. A run that ended any other way
- * (cancelled, skipped, no jobs) is no evidence of the stall: it is neither retried nor counted.
+ * branch head is retried, until `maxAttempts` deploys in a row have failed that way. A retry is a commit of its own
+ * (`deployAgain`), so the count spans commits, back to the last deploy that landed. A failed or timed-out `build` is
+ * not retried: the same files fail the same way. A run that ended any other way (cancelled, skipped, no jobs) is no
+ * evidence of the stall: it is neither retried nor counted. When the runs are cut off before a landed deploy or the cap,
+ * the count is only a lower bound, so nothing is retried and a person decides.
  *
- * The Pages API builds the head of the source branch, so a newest run of an older commit is stale and gets no request.
+ * A newest run of an older commit is stale: the head's own deploy has not started yet, and it decides.
  * @param {Object}   options
  * @param {String}   options.head                      The head commit of the Pages source branch
  * @param {Function} options.jobsOf                    Returns a run's job conclusions by job name
  * @param {Number}   [options.maxAttempts=maxAttempts]
  * @param {Object[]} options.runs                      The deploy runs of the source branch, newest first: `{conclusion, headSha, status}`
- * @returns {{action: String, attempts: Number}} `action`: `idle`, `stale`, `wait`, `live`, `other`, `retry`, `build-failed` or `gave-up`
+ * @param {Boolean}  [options.truncated=false]         Whether older runs exist that `runs` leaves out
+ * @returns {{action: String, attempts: Number}} `action`: `idle`, `stale`, `wait`, `live`, `other`, `retry`, `build-failed`, `gave-up` or `unknown`
  */
-export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs}) {
+export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs, truncated = false}) {
     const [newest] = runs;
 
     if (!newest) {
@@ -78,83 +81,125 @@ export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs}) {
         return {action: 'other', attempts: 0};
     }
 
-    let attempts = 1;
+    let attempts = 1,
+        complete = !truncated;
 
-    // Every requested build is a run of its own. A success or another commit ends the count, and a run that ended any
-    // other way than in a failed deploy is passed over.
     for (const run of runs.slice(1)) {
-        if (run.headSha !== head || run.conclusion === 'success') {
+        if (attempts === cap) {
             break;
         }
 
-        if (run.status === 'completed' && isFailedDeploy(jobsOf(run))) {
+        if (run.conclusion === 'success') {
+            complete = true;
+            break;
+        }
+
+        // a failed deploy fails its run, so no other run needs a look at its jobs
+        if (run.conclusion === 'failure' && isFailedDeploy(jobsOf(run))) {
             attempts++;
         }
     }
 
-    return {action: attempts >= cap ? 'gave-up' : 'retry', attempts};
+    return {action: attempts >= cap ? 'gave-up' : complete ? 'retry' : 'unknown', attempts};
 }
 
 /**
- * @summary Runs the GitHub CLI and returns what it printed.
+ * @summary Runs a command and returns what it printed.
+ * @param {String}   command
  * @param {String[]} args
  * @returns {String}
  */
-function ghCli(args) {
-    const {status, stderr, stdout} = spawnSync('gh', args, {encoding: 'utf8'});
+function run(command, args) {
+    const {status, stderr, stdout} = spawnSync(command, args, {encoding: 'utf8'});
 
     if (status !== 0) {
-        throw new Error(`gh ${args.join(' ')} failed: ${stderr.trim()}`);
+        throw new Error(`${command} ${args.join(' ')} failed: ${stderr.trim()}`);
     }
 
     return stdout;
 }
 
 /**
- * @summary Reads the Pages source head and its deploy runs, and asks GitHub for a new Pages build when `decide` says `retry`.
+ * @summary Pushes an empty commit onto the Pages source branch. The push starts a build, and its deploy can land.
  *
- * `--dry-run` reports the decision and asks for nothing.
+ * GitHub takes the commit as the deployment's ID, and the deploy that timed out has cancelled that one. No later deploy
+ * of such a commit has ever landed here (neomjs/pages#284), so neither a re-run nor a requested build of the head helps.
+ * @param {Object}   options
+ * @param {String}   options.branch
+ * @param {Function} options.git      Takes the `git` arguments and throws when `git` fails
+ * @param {String}   options.head     The commit whose deploy failed
+ * @param {Function} options.readHead Reads the branch's head commit
+ * @returns {Boolean} `false` when the branch moved first: nothing was pushed, and the newer commit has its own deploy
+ */
+function deployAgain({branch, git, head, readHead}) {
+    if (git(['rev-parse', 'HEAD']).trim() !== head) {
+        return false;
+    }
+
+    git([
+        '-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+        'commit', '--quiet', '--allow-empty', '--message', `chore(deploy): deploy again after the stalled deploy of ${head.slice(0, 10)} (#284)`
+    ]);
+
+    try {
+        git(['push', '--quiet', 'origin', `HEAD:${branch}`]);
+    } catch (error) {
+        if (readHead() === head) {
+            throw error;
+        }
+
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * @summary Reads the Pages source head and the branch's deploy runs, and deploys again when `decide` says `retry`.
+ *
+ * `--dry-run` reports the decision and pushes nothing. Without it, the checkout must be at the branch's head.
  * @param {Object}   [options]
  * @param {String[]} [options.argv=process.argv]
  * @param {Object}   [options.env=process.env]
  * @param {Function} [options.gh]                 Takes the `gh` arguments and returns what `gh` printed
+ * @param {Function} [options.git]                Takes the `git` arguments and returns what `git` printed
  * @param {Function} [options.log=console.log]
  * @returns {Number} The exit code: 1 when a person is needed
  */
-export function main({argv = process.argv, env = process.env, gh = ghCli, log = console.log} = {}) {
+export function main({argv = process.argv, env = process.env, gh = args => run('gh', args), git = args => run('git', args), log = console.log} = {}) {
     const
         dryRun     = argv.includes('--dry-run'),
         repository = env.GITHUB_REPOSITORY || 'neomjs/pages',
         branch     = gh(['api', `repos/${repository}/pages`, '--jq', '.source.branch']).trim(),
-        head       = gh(['api', `repos/${repository}/commits/${branch}`, '--jq', '.sha']).trim(),
-        listRuns   = filter => JSON.parse(gh([
-            'run', 'list', '--repo', repository, '--workflow', deployWorkflow, ...filter,
+        readHead   = () => gh(['api', `repos/${repository}/commits/${branch}`, '--jq', '.sha']).trim(),
+        head       = readHead(),
+        runs       = JSON.parse(gh([
+            'run', 'list', '--repo', repository, '--workflow', deployWorkflow, '--branch', branch, '--limit', String(historyLimit),
             '--json', 'conclusion,databaseId,headSha,status'
         ])),
-        [newest]   = listRuns(['--branch', branch, '--limit', '1']),
-        // The newest run decides staleness; the count reads every run of the head, newest first.
-        runs       = newest?.headSha === head ? listRuns(['--commit', head, '--limit', String(historyLimit)]) : newest ? [newest] : [],
         jobsOf     = ({databaseId}) => Object.fromEntries(JSON.parse(gh([
             'run', 'view', String(databaseId), '--repo', repository,
             '--json', 'jobs', '--jq', '[.jobs[] | [.name, .conclusion]]'
         ]))),
-        {action, attempts} = decide({head, jobsOf, runs}),
+        decision   = decide({head, jobsOf, runs, truncated: runs.length >= historyLimit}),
+        {attempts} = decision,
+        moved      = decision.action === 'retry' && !dryRun && !deployAgain({branch, git, head, readHead}),
+        action     = moved ? 'moved' : decision.action,
+        [newest]   = runs,
         commit     = newest?.headSha.slice(0, 10),
         messages   = {
-            'build-failed': `The build of ${commit} failed, and a new build of the same tree fails the same way. It needs a commit.`,
-            'gave-up'     : `${attempts} deploys of ${commit} failed. neomjs.com does not serve ${branch}, and no further build is requested.`,
+            'build-failed': `The build of ${commit} failed, and a new build of the same files fails the same way. It needs a change.`,
+            'gave-up'     : `${attempts} deploys in a row failed, the last one of ${commit}. neomjs.com does not serve ${branch}, and no further commit is pushed.`,
             idle          : `There is no deploy run of ${branch}.`,
             live          : `The newest deploy, of ${commit}, succeeded.`,
-            other         : `The newest deploy run, of ${commit}, ended ${newest?.conclusion} without a failed deploy, so no build is requested.`,
-            retry         : `${attempts} deploy(s) of ${commit} failed. ${dryRun ? 'A new build would be requested.' : 'A new build is requested.'}`,
-            stale         : `The newest deploy run is of ${commit}, and ${branch} is at ${head.slice(0, 10)}, so no build is requested.`,
+            moved         : `${branch} moved past ${commit}, whose deploy failed. Nothing is pushed, because the newer commit has its own deploy.`,
+            other         : `The newest deploy run, of ${commit}, ended ${newest?.conclusion} without a failed deploy, so nothing is pushed.`,
+            retry         : `${attempts} deploy(s) in a row failed, the last one of ${commit}. ${dryRun ? 'An empty commit would be pushed' : 'An empty commit is pushed'} to deploy again.`,
+            stale         : `The newest deploy run is of ${commit}, and ${branch} is at ${head.slice(0, 10)}, so nothing is pushed.`,
+            unknown       : `At least ${attempts} deploys in a row failed, the last one of ${commit}. The newest ${runs.length} runs do not show where the row began, so the cap of ${maxAttempts} may be spent and nothing is pushed.`,
             wait          : `A deploy of ${commit} is running.`
         },
-        needsPerson = action === 'build-failed' || action === 'gave-up';
-
-    if (action === 'retry' && !dryRun) {
-        gh(['api', '--method', 'POST', `repos/${repository}/pages/builds`, '--silent']);
-    }
+        needsPerson = ['build-failed', 'gave-up', 'unknown'].includes(action);
 
     log(needsPerson ? `::error::${messages[action]}` : messages[action]);
 
