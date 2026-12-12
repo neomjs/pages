@@ -16,11 +16,10 @@ const deployWorkflow = 'pages-build-deployment';
 const maxAttempts = 24;
 
 /**
- * How many deploy runs of the source branch are read for the count: far above `maxAttempts`, so cancelled or skipped
- * runs cannot push a failed deploy out of the window.
+ * How many deploy runs of the source branch are read for the count: the most GitHub lists for one branch.
  * @type {Number}
  */
-const historyLimit = 200;
+const historyLimit = 1000;
 
 /**
  * @summary Tells whether a deploy run's `deploy` job failed after its `build` job succeeded.
@@ -41,7 +40,8 @@ export function isFailedDeploy(jobs) {
  * branch head is retried, until `maxAttempts` deploys in a row have failed that way. A retry is a commit of its own
  * (`deployAgain`), so the count spans commits, back to the last deploy that landed. A failed or timed-out `build` is
  * not retried: the same files fail the same way. A run that ended any other way (cancelled, skipped, no jobs) is no
- * evidence of the stall: it is neither retried nor counted.
+ * evidence of the stall: it is neither retried nor counted. When the runs are cut off before a landed deploy or the cap,
+ * the count is only a lower bound, so nothing is retried and a person decides.
  *
  * A newest run of an older commit is stale: the head's own deploy has not started yet, and it decides.
  * @param {Object}   options
@@ -49,9 +49,10 @@ export function isFailedDeploy(jobs) {
  * @param {Function} options.jobsOf                    Returns a run's job conclusions by job name
  * @param {Number}   [options.maxAttempts=maxAttempts]
  * @param {Object[]} options.runs                      The deploy runs of the source branch, newest first: `{conclusion, headSha, status}`
- * @returns {{action: String, attempts: Number}} `action`: `idle`, `stale`, `wait`, `live`, `other`, `retry`, `build-failed` or `gave-up`
+ * @param {Boolean}  [options.truncated=false]         Whether older runs exist that `runs` leaves out
+ * @returns {{action: String, attempts: Number}} `action`: `idle`, `stale`, `wait`, `live`, `other`, `retry`, `build-failed`, `gave-up` or `unknown`
  */
-export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs}) {
+export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs, truncated = false}) {
     const [newest] = runs;
 
     if (!newest) {
@@ -80,19 +81,26 @@ export function decide({head, jobsOf, maxAttempts: cap = maxAttempts, runs}) {
         return {action: 'other', attempts: 0};
     }
 
-    let attempts = 1;
+    let attempts = 1,
+        complete = !truncated;
 
     for (const run of runs.slice(1)) {
-        if (attempts === cap || run.conclusion === 'success') {
+        if (attempts === cap) {
             break;
         }
 
-        if (run.status === 'completed' && isFailedDeploy(jobsOf(run))) {
+        if (run.conclusion === 'success') {
+            complete = true;
+            break;
+        }
+
+        // a failed deploy fails its run, so no other run needs a look at its jobs
+        if (run.conclusion === 'failure' && isFailedDeploy(jobsOf(run))) {
             attempts++;
         }
     }
 
-    return {action: attempts >= cap ? 'gave-up' : 'retry', attempts};
+    return {action: attempts >= cap ? 'gave-up' : complete ? 'retry' : 'unknown', attempts};
 }
 
 /**
@@ -173,7 +181,7 @@ export function main({argv = process.argv, env = process.env, gh = args => run('
             'run', 'view', String(databaseId), '--repo', repository,
             '--json', 'jobs', '--jq', '[.jobs[] | [.name, .conclusion]]'
         ]))),
-        decision   = decide({head, jobsOf, runs}),
+        decision   = decide({head, jobsOf, runs, truncated: runs.length >= historyLimit}),
         {attempts} = decision,
         moved      = decision.action === 'retry' && !dryRun && !deployAgain({branch, git, head, readHead}),
         action     = moved ? 'moved' : decision.action,
@@ -188,9 +196,10 @@ export function main({argv = process.argv, env = process.env, gh = args => run('
             other         : `The newest deploy run, of ${commit}, ended ${newest?.conclusion} without a failed deploy, so nothing is pushed.`,
             retry         : `${attempts} deploy(s) in a row failed, the last one of ${commit}. ${dryRun ? 'An empty commit would be pushed' : 'An empty commit is pushed'} to deploy again.`,
             stale         : `The newest deploy run is of ${commit}, and ${branch} is at ${head.slice(0, 10)}, so nothing is pushed.`,
+            unknown       : `At least ${attempts} deploys in a row failed, the last one of ${commit}. The newest ${runs.length} runs do not show where the row began, so the cap of ${maxAttempts} may be spent and nothing is pushed.`,
             wait          : `A deploy of ${commit} is running.`
         },
-        needsPerson = action === 'build-failed' || action === 'gave-up';
+        needsPerson = ['build-failed', 'gave-up', 'unknown'].includes(action);
 
     log(needsPerson ? `::error::${messages[action]}` : messages[action]);
 

@@ -144,6 +144,24 @@ test('failed deploys in a row count across commits, back to the last one that la
     assert.deepEqual(decideFor(runs), {action: 'retry', attempts: 3});
 });
 
+test('a history that is cut off before a landed deploy or the cap retries nothing', () => {
+    const
+        runs    = [deployRun('failure'), deployRun('failure', {headSha: 'b'})],
+        cutOff  = (list, maxAttempts) => decide({head: 'aaa', jobsOf: run => run.jobs, maxAttempts, runs: list, truncated: true});
+
+    assert.deepEqual(cutOff(runs, 24), {action: 'unknown', attempts: 2});
+    assert.deepEqual(cutOff([...runs, deployRun('success', {headSha: 'c'})], 24), {action: 'retry', attempts: 2});
+    assert.deepEqual(cutOff(runs, 2), {action: 'gave-up', attempts: 2});
+});
+
+test('only failed runs are looked up', () => {
+    const looked = [], runs = [deployRun('failure'), deployRun('cancelled', {headSha: 'b'}), deployRun('skipped', {headSha: 'c'}), deployRun('failure', {headSha: 'd'})];
+
+    decide({head: 'aaa', jobsOf: run => { looked.push(run.headSha); return run.jobs }, runs});
+
+    assert.deepEqual(looked, ['aaa', 'd']);
+});
+
 test('cancelled runs do not use up the cap', () => {
     const runs = [deployRun('failure'), ...Array.from({length: 23}, () => deployRun('cancelled'))];
 
@@ -233,15 +251,25 @@ test('a push that fails for another reason fails the command', () => {
     });
 });
 
-test('at the cap the command ends red and pushes nothing, and cancelled runs cannot hide a failed deploy from it', () => {
+test('at the cap the command ends red and pushes nothing, however many cancelled runs lie between, and one below it pushes', () => {
     const
-        failed        = Array.from({length: 24}, (_, index) => deployRun('failure', {headSha: index ? `older-${index}` : 'aaa'})),
-        cancelled     = Array.from({length: 80}, (_, index) => deployRun('cancelled', {headSha: `cancelled-${index}`})),
-        git           = args => { throw new Error(`Unexpected git call: ${args.join(' ')}`) },
-        {code, lines} = runMain({gh: fakeGh(() => 'aaa', [failed[0], ...cancelled, ...failed.slice(1)]), git});
+        failed    = Array.from({length: 24}, (_, index) => deployRun('failure', {headSha: index ? `older-${index}` : 'aaa'})),
+        cancelled = count => Array.from({length: count}, (_, index) => deployRun('cancelled', {headSha: `cancelled-${index}`}));
 
-    assert.equal(code, 1);
-    assert.match(lines[0], /^::error::24 deploys in a row failed, the last one of aaa\./);
+    for (const [between, failures, expected] of [
+        [177, 24, {code: 1, pushes: 0, line: /^::error::24 deploys in a row failed, the last one of aaa\./}],
+        [177, 23, {code: 0, pushes: 1, line: /^23 deploy\(s\) in a row failed/}],
+        [990, 24, {code: 1, pushes: 0, line: /^::error::At least 10 deploys in a row failed, .* the cap of 24 may be spent and nothing is pushed\.$/}]
+    ]) {
+        const
+            calls         = [],
+            git           = args => { calls.push(args); return args[0] === 'rev-parse' ? 'aaa\n' : '' },
+            {code, lines} = runMain({gh: fakeGh(() => 'aaa', [failed[0], ...cancelled(between), ...failed.slice(1, failures)]), git});
+
+        assert.equal(code, expected.code, String(between));
+        assert.equal(calls.filter(([command]) => command === 'push').length, expected.pushes, String(between));
+        assert.match(lines[0], expected.line);
+    }
 });
 
 test('the command pushes nothing while the head has no deploy run of its own', () => {
