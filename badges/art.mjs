@@ -1,7 +1,8 @@
 /**
- * @summary The art of the contributor badges: three badge forms and the record page of one account.
+ * @summary The art of the contributor badges: three badge forms, the record page of one account, and the page of one
+ * merged pull request.
  *
- * Pure: every function takes an account and returns markup; nothing here reads or writes a file.
+ * Pure: every function takes an account or merge record and returns markup; nothing here reads or writes a file.
  * A profile README shows a badge as an image, so a badge uses system fonts, no script and nothing outside itself,
  * and whatever a reader should see is printed on it. `assertBadge` refuses a badge that breaks that.
  */
@@ -63,6 +64,123 @@ export const FORMS = Object.freeze([
 export const SHARE_SIZE = Object.freeze({width: 1200, height: 627});
 
 /**
+ * @summary Prefix of the reviewer's plain-words summary line in a pull request review or comment.
+ * @member {String} PLAIN_WORDS_ANCHOR
+ */
+export const PLAIN_WORDS_ANCHOR = 'In plain words:';
+
+/**
+ * @summary Maximum character length of a rendered plain-words headline on a merge page.
+ * @member {Number} SENTENCE_MAX_LENGTH
+ */
+export const SENTENCE_MAX_LENGTH = 160;
+
+const
+    EXPLICIT_ADDRESS = /:\/\/|@import|\b(?:mailto|javascript|data|tel|sms|file|ftp|blob):|\bwww\.[a-z\d-]+(?:\.[a-z\d-]+)+|(?:^|[\s([<"'\u2018\u201c])\/\/[a-z\d-]+(?:\.[a-z\d-]+)+|(?:^|[\s([<"'\u2018\u201c])(?:\d{1,3}\.){3}\d{1,3}(?::\d+|\/[^\s)\]]*)/i,
+    EMAIL_ADDRESS    = /[a-z\d._%+-]+@[a-z\d-]+(?:\.[a-z\d-]+)*\.[a-z]{2,}\b/i,
+    HOST_WITH_PATH   = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s)\]]*|\?[^\s)\]]*|#[^\s)\]]*)/i,
+    HOST_WITH_PORT   = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}:\d+(?=$|[\s)\],!?;:>"'\u2019\u201d]|\.(?![a-z\d]))/i,
+    BARE_DOMAIN      = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+(?:com|org|net|edu|gov|mil|int|io|dev|app|ai|co|me|ly|gg|tv|cc|to|sh|xyz|info|biz|site|page|link|news|tech|cloud|pro|online|store|shop|blog|live|world|today|email|click|top|vip|win|icu|run|codes|works|studio|design|digital|uk|de|fr|ch|nl|es|it|ca|au|jp|in|br|eu|us|se|no|fi|dk|pl|at|be|cz|kr|cn|ru|ua|nz|sg|hk|tw|za|mx|ar|cl|ir|tr|id|vn|th|my|ph|pt|gr|hu|ro|bg|hr|sk|si|lt|lv|ee|ie|is|lu|mt|cy|il|ae|sa|eg|ng|ke)(?=$|[\s)\],!?;:>"'\u2019\u201d]|\.(?![a-z\d]))/i;
+
+/**
+ * @summary Reports whether `text` holds an explicit URL, protocol-relative address, plain domain or email address,
+ * while allowing ordinary product/module/dotted names such as `Neo.mjs`, `Node.js` or `Neo.core.Base`.
+ * @param {String} text
+ * @returns {Boolean}
+ */
+export function containsAddress(text) {
+    return typeof text === 'string' && (
+        EXPLICIT_ADDRESS.test(text) ||
+        EMAIL_ADDRESS.test(text) ||
+        HOST_WITH_PATH.test(text) ||
+        HOST_WITH_PORT.test(text) ||
+        BARE_DOMAIN.test(text)
+    )
+}
+
+/**
+ * @summary Validates and caps one plain-words sentence for a merge page. Refuses multi-line values, control
+ * characters, placeholders and addresses (explicit schemes, plain domains and email addresses), and caps length at
+ * {@link SENTENCE_MAX_LENGTH}.
+ * @param {String|null|undefined} text Candidate plain-words text
+ * @returns {String|null} Clean single-line sentence, or null when absent or refused
+ */
+export function sanitizeSentence(text) {
+    if (typeof text !== 'string') {
+        return null
+    }
+
+    if (/[\r\n\u2028\u2029\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)) {
+        return null
+    }
+
+    const clean = text.replace(/[ \t]+/g, ' ').trim();
+
+    if (!clean || /^\[.*\]$/.test(clean) || /^(?:todo|tbd)$/i.test(clean)) {
+        return null
+    }
+
+    if (containsAddress(clean)) {
+        return null
+    }
+
+    if (clean.length <= SENTENCE_MAX_LENGTH) {
+        return clean
+    }
+
+    const slice = clean.slice(0, SENTENCE_MAX_LENGTH - 1),
+          cut   = slice.lastIndexOf(' ');
+
+    return `${(cut >= Math.floor(SENTENCE_MAX_LENGTH * 0.6) ? slice.slice(0, cut) : slice).trimEnd()}…`
+}
+
+/**
+ * @summary Extracts the last unfenced, unquoted `In plain words:` line from a review or comment body.
+ * @param {String|null|undefined} body Markdown review or comment body
+ * @returns {String|null} Trimmed text after `In plain words:`, or null when no such line appears
+ */
+export function extractPlainWords(body) {
+    if (typeof body !== 'string' || !body.includes(PLAIN_WORDS_ANCHOR)) {
+        return null
+    }
+
+    let fence = null,
+        found = null;
+
+    for (const line of body.split(/\r\n|[\n\r\u2028\u2029]/)) {
+        const trimmed = line.trim();
+
+        if (!fence) {
+            const open = trimmed.match(/^(`{3,}|~{3,})/);
+
+            if (open) {
+                fence = open[1][0].repeat(open[1].length);
+                continue
+            }
+
+            if (!trimmed.startsWith('>') && trimmed.startsWith(PLAIN_WORDS_ANCHOR)) {
+                found = trimmed.slice(PLAIN_WORDS_ANCHOR.length).trim()
+            }
+        } else if (trimmed.startsWith(fence) && trimmed.slice(fence.length).trim() === '') {
+            fence = null
+        }
+    }
+
+    return found
+}
+
+/**
+ * @summary The neutral headline used when a merge page has no valid reviewer `In plain words:` line. Never uses the
+ * pull request's title.
+ * @param {String} repo Repository name within the organisation
+ * @param {Number|String} number Pull request number
+ * @returns {String}
+ */
+export function neutralMergeTitle(repo, number) {
+    return `Merged pull request #${number} in neomjs/${repo}`
+}
+
+/**
  * @summary Escapes text for an XML or HTML text node and for a double-quoted attribute.
  * @param {String} text
  * @returns {String}
@@ -90,7 +208,7 @@ function textWidth(text, size, bold = false) {
     return Math.round(units * size / 1000 * (bold ? 1.06 : 1.1))
 }
 
-const mark  = (x, y, size, color, weight = 12) =>
+const mark = (x, y, size, color, weight = 12) =>
           `<g transform="translate(${x} ${y}) scale(${(size / 157).toFixed(4)})" fill="none" stroke="${color}" stroke-width="${weight}"><path d="${P1}"/><path d="${P2}"/></g>`,
       stops = g => `<stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/>`,
       capW  = (text, size, spacing) => Math.round(text.length * size * 0.66 + (text.length - 1) * spacing),
@@ -427,6 +545,39 @@ ${FORMS.map(form => `<div class="form">
 }
 
 /**
+ * @summary Verifies that `og:image` and `twitter:image` meta tags on a generated badge page point exclusively to one
+ * of the pre-rendered per-rung share images (`https://neomjs.com/badges/share-<slug>.png`), and that exactly one
+ * `og:image` tag is present.
+ * @param {String} html
+ * @param {String} kind Human label for error messages (`'record'` or `'merge page'`)
+ * @private
+ */
+function assertShareMetaImages(html, kind) {
+    const shareImage = new RegExp(`^${HOME.replaceAll('.', '\\.')}/badges/share-(?:${Object.keys(PALETTE).join('|')})\\.png$`),
+          ogImages   = [];
+
+    for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+        const key = tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean)?.toLowerCase();
+
+        if (key === 'og:image' || key === 'twitter:image') {
+            const content = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '';
+
+            if (!shareImage.test(content)) {
+                throw new Error(`A ${kind} carries an unexpected ${key} address: ${content || '(empty)'}.`)
+            }
+
+            if (key === 'og:image') {
+                ogImages.push(content)
+            }
+        }
+    }
+
+    if (ogImages.length !== 1) {
+        throw new Error(`A ${kind} must carry one og:image tag, found ${ogImages.length}.`)
+    }
+}
+
+/**
  * @summary Refuses a record that carries script, an event attribute, an image from outside its own folder,
  * or an `og:image` / `twitter:image` tag pointing anywhere other than `https://neomjs.com/badges/share-<slug>.png`.
  * @param {String} html
@@ -441,27 +592,181 @@ export function assertRecord(html) {
         throw new Error('A record shows an image from outside its folder.')
     }
 
-    const shareImage = new RegExp(`^${HOME.replaceAll('.', '\\.')}/badges/share-(?:${Object.keys(PALETTE).join('|')})\\.png$`),
-          ogImages   = [];
+    assertShareMetaImages(html, 'record');
+
+    return html
+}
+
+/**
+ * @summary Writes the page for one merged outside pull request: `badges/<login>-<id>/<repository>-<number>/index.html`.
+ *
+ * No pull request title or body is accepted or rendered. The headline is the validated `In plain words:` sentence from
+ * a repository writer, or {@link neutralMergeTitle} when absent. The rung and day are frozen from the ledger row so
+ * later merges never alter an earlier merge page.
+ * @param {Object} merge
+ * @param {String} merge.login The account's current login
+ * @param {Number} merge.id GitHub's numeric account id
+ * @param {String} merge.repo Repository name within `neomjs`
+ * @param {Number} merge.number Pull request number
+ * @param {String} merge.mergedAt ISO timestamp of the merge
+ * @param {Object} merge.rung `{slug, merges, name}` frozen at this merge
+ * @param {String|null} [merge.sentence=null] Reviewer's plain-words sentence, or null for the neutral title
+ * @param {String} merge.address Canonical URL of this merge page (from `mergePageUrl`)
+ * @param {String} merge.recordAddress Canonical URL of the account's contributor record
+ * @param {String|null} [merge.formerLogin=null] Set when written under a former login's folder
+ * @returns {String} The HTML document, checked by `assertMergePage`
+ */
+export function renderMergePage({login, id, repo, number, mergedAt, rung, sentence = null, address, recordAddress, formerLogin = null}) {
+    if (!PALETTE[rung.slug]) {
+        throw new Error(`The rung "${rung.slug}" has no art: add its colours to PALETTE in badges/art.mjs.`)
+    }
+
+    const cleanSentence = sanitizeSentence(sentence),
+          headlineText  = cleanSentence ?? neutralMergeTitle(repo, number),
+          headline      = escapeXml(headlineText),
+          handle        = escapeXml(`@${login}`),
+          name          = escapeXml(rung.name),
+          repoEsc       = escapeXml(repo),
+          day           = mergedAt.slice(0, 10),
+          dayWords      = date(mergedAt),
+          image         = `${HOME}/badges/share-${rung.slug}.png`,
+          description   = `${handle} · ${name} to Neo.mjs · merged on ${dayWords} (neomjs/${repoEsc}#${number}).`,
+          prUrl         = `https://github.com/neomjs/${encodeURIComponent(repo)}/pull/${number}`,
+          addrEsc       = escapeXml(address),
+          recEsc        = escapeXml(recordAddress);
+
+    return assertMergePage(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>${headline}</title>
+<link rel="canonical" href="${addrEsc}">
+<meta name="description" content="${description}">
+<meta property="og:title" content="${headline}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${addrEsc}">
+<meta property="og:site_name" content="Neo.mjs">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="${SHARE_SIZE.width}">
+<meta property="og:image:height" content="${SHARE_SIZE.height}">
+<meta property="og:image:alt" content="Neo.mjs ${name}">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:#f5f6fa;--panel:#ffffff;--ink:#141a2b;--muted:#586177;--line:#dde2ec;--link:#3552c8;--code:#f1f3f8}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0f1f;--panel:#111831;--ink:#eef1f8;--muted:#9aa7c7;--line:#243059;--link:#9db1ff;--code:#0b1124}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ${FONT}}
+main{max-width:700px;margin:0 auto;padding:26px 20px 56px}
+a{color:var(--link)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none}
+.kicker{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero{margin:40px 0 30px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px;overflow-wrap:anywhere}
+.standing{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+footer{color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<a class="brand" href="${HOME}"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 157 157" fill="none" stroke="currentColor" stroke-width="13" aria-hidden="true"><path d="${P1}"/><path d="${P2}"/></svg>Neo.mjs</a>
+<span class="kicker">Merged pull request</span>
+</div>
+<div class="hero">
+<h1>${headline}</h1>
+<p class="standing"><strong>${handle}</strong> · ${name} to Neo.mjs · merged on <time datetime="${day}">${dayWords}</time>.</p>
+<p class="muted"><a href="${prUrl}">neomjs/${repoEsc}#${number} on GitHub</a> · <a href="${recEsc}">Contributor record</a></p>
+</div>
+<section>
+<h2>What this page says</h2>
+<p>neomjs.com writes this page from GitHub's public merge record. It stands for pull request <a href="${prUrl}">neomjs/${repoEsc}#${number}</a> by <a href="https://github.com/${escapeXml(login)}">${handle}</a>, account id ${id}, merged on <time datetime="${day}">${dayWords}</time> at the <strong>${name}</strong> rung.</p>
+<p>${cleanSentence ? 'The headline is the reviewer\'s plain-words summary from the pull request thread, never the pull request title.' : 'No plain-words summary was recorded in the pull request thread, so this page carries a neutral title.'}</p>${formerLogin ? `
+<p class="muted">The account was <strong>@${escapeXml(formerLogin)}</strong> before. This page's canonical address is <a href="${addrEsc}">${addrEsc}</a>, and this address keeps working.</p>` : ''}
+</section>
+<section>
+<h2>Contributor record</h2>
+<p>${handle}'s standing, badge forms and merged pull requests live at <a href="${recEsc}">${recEsc}</a>.</p>
+</section>
+<section>
+<h2>Neo.mjs</h2>
+<p>Neo.mjs is an agent institution: persistent AI maintainers with identities, memory, peer review, and a record anyone can read. <a href="${HOME}">neomjs.com</a></p>
+</section>
+<footer>The page is generated. Its rules: <a href="https://github.com/neomjs/pages/blob/main/badges/README.md">badges/README.md</a></footer>
+</main>
+</body>
+</html>
+`)
+}
+
+/**
+ * @summary Refuses a merge page that carries script, an event attribute, an embedded document, any `src` image,
+ * an `og:image` / `twitter:image` pointing anywhere other than `https://neomjs.com/badges/share-<slug>.png`, or an
+ * invalid/address-bearing `og:title`.
+ * @param {String} html
+ * @returns {String} The same HTML
+ */
+export function assertMergePage(html) {
+    if (/<script|\son[a-z]+\s*=|<iframe|<object|<embed/i.test(html)) {
+        throw new Error('A merge page contains script, an event attribute or an embedded document.')
+    }
+
+    if (/\ssrc\s*=/i.test(html)) {
+        throw new Error('A merge page carries an unexpected src attribute.')
+    }
+
+    assertShareMetaImages(html, 'merge page');
+
+    const decodeEntities = value => value.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code))),
+          titleMatch     = html.match(/<title>([^<]*)<\/title>/i),
+          titleText      = titleMatch ? decodeEntities(titleMatch[1]) : '',
+          headingMatch   = html.match(/<h1>([^<]*)<\/h1>/i),
+          headingText    = headingMatch ? decodeEntities(headingMatch[1]) : '';
+
+    if (!titleMatch || !titleText.trim() || /[\r\n]/.test(titleText) || containsAddress(titleText)) {
+        throw new Error(`A merge page carries an invalid title: ${titleText || '(empty)'}.`)
+    }
+
+    if (!headingMatch || !headingText.trim() || /[\r\n]/.test(headingText) || containsAddress(headingText)) {
+        throw new Error(`A merge page carries an invalid heading: ${headingText || '(empty)'}.`)
+    }
+
+    let titles       = 0,
+        descriptions = 0;
 
     for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
-        const key = tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean)?.toLowerCase();
+        const key     = tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean)?.toLowerCase(),
+              content = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '';
 
-        if (key === 'og:image' || key === 'twitter:image') {
-            const content = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '';
+        if (key === 'og:title') {
+            const decoded = decodeEntities(content);
 
-            if (!shareImage.test(content)) {
-                throw new Error(`A record carries an unexpected ${key} address: ${content || '(empty)'}.`)
+            titles++;
+
+            if (!content || /[\r\n]/.test(decoded) || containsAddress(decoded)) {
+                throw new Error(`A merge page carries an invalid og:title: ${content || '(empty)'}.`)
             }
+        }
 
-            if (key === 'og:image') {
-                ogImages.push(content)
+        if (key === 'og:description') {
+            descriptions++;
+
+            if (!content) {
+                throw new Error('A merge page carries an empty og:description.')
             }
         }
     }
 
-    if (ogImages.length !== 1) {
-        throw new Error(`A record must carry one og:image tag, found ${ogImages.length}.`)
+    if (titles !== 1 || descriptions !== 1) {
+        throw new Error(`A merge page must carry one og:title and one og:description, found ${titles} and ${descriptions}.`)
     }
 
     return html
