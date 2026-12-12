@@ -114,8 +114,8 @@ function run(command, args) {
 /**
  * @summary Pushes an empty commit onto the Pages source branch. The push starts a build, and its deploy can land.
  *
- * GitHub takes the commit as the deployment's ID, and no second deploy of one commit has ever landed here
- * (neomjs/pages#284). So neither a re-run of the failed deploy nor a requested build of the same head helps.
+ * GitHub takes the commit as the deployment's ID, and the deploy that timed out has cancelled that one. No later deploy
+ * of such a commit has ever landed here (neomjs/pages#284), so neither a re-run nor a requested build of the head helps.
  * @param {Object}   options
  * @param {String}   options.branch
  * @param {Function} options.git      Takes the `git` arguments and throws when `git` fails

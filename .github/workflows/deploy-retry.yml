@@ -2,9 +2,9 @@
 # Pages service stalls reaches neomjs.com without a person (neomjs/pages#275). The decision is in
 # buildScripts/deployRetry.mjs.
 #
-# A retry is an empty commit on the branch: GitHub never lands a second deploy of one commit (neomjs/pages#284). It
-# changes no file. A failed build is never retried, nothing is pushed once the branch has moved on, and after the
-# script's cap the run ends red.
+# A retry is an empty commit on the branch: once the deploy of a commit has failed, no later deploy of it lands
+# (neomjs/pages#284). It changes no file. A failed build is never retried, nothing is pushed once the branch has moved
+# on, and after the script's cap the run ends red.
 name: Deploy retry
 
 on:
