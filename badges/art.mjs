@@ -75,11 +75,32 @@ export const PLAIN_WORDS_ANCHOR = 'In plain words:';
  */
 export const SENTENCE_MAX_LENGTH = 160;
 
-const ADDRESS_PATTERN = /:\/\/|@import|\b(?:mailto|javascript|data):|\bwww\.[a-z\d-]+\.[a-z]{2,}/i;
+const
+    EXPLICIT_ADDRESS = /:\/\/|@import|\b(?:mailto|javascript|data|tel|sms|file|ftp|blob):|\bwww\.[a-z\d-]+(?:\.[a-z\d-]+)+|(?:^|[\s([<"'\u2018\u201c])\/\/[a-z\d-]+(?:\.[a-z\d-]+)+|(?:^|[\s([<"'\u2018\u201c])(?:\d{1,3}\.){3}\d{1,3}(?::\d+|\/[^\s)\]]*)/i,
+    EMAIL_ADDRESS    = /[a-z\d._%+-]+@[a-z\d-]+(?:\.[a-z\d-]+)*\.[a-z]{2,}\b/i,
+    HOST_WITH_PATH   = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s)\]]*|\?[^\s)\]]*|#[^\s)\]]*)/i,
+    HOST_WITH_PORT   = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}:\d+(?=$|[\s)\],!?;:>"'\u2019\u201d]|\.(?![a-z\d]))/i,
+    BARE_DOMAIN      = /(?:^|[\s([<"'\u2018\u201c])(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+(?:com|org|net|edu|gov|mil|int|io|dev|app|ai|co|me|ly|gg|tv|cc|to|sh|xyz|info|biz|site|page|link|news|tech|cloud|pro|online|store|shop|blog|live|world|today|email|click|top|vip|win|icu|run|codes|works|studio|design|digital|uk|de|fr|ch|nl|es|it|ca|au|jp|in|br|eu|us|se|no|fi|dk|pl|at|be|cz|kr|cn|ru|ua|nz|sg|hk|tw|za|mx|ar|cl|ir|tr|id|vn|th|my|ph|pt|gr|hu|ro|bg|hr|sk|si|lt|lv|ee|ie|is|lu|mt|cy|il|ae|sa|eg|ng|ke)(?=$|[\s)\],!?;:>"'\u2019\u201d]|\.(?![a-z\d]))/i;
+
+/**
+ * @summary Reports whether `text` holds an explicit URL, protocol-relative address, plain domain or email address,
+ * while allowing ordinary product/module/dotted names such as `Neo.mjs`, `Node.js` or `Neo.core.Base`.
+ * @param {String} text
+ * @returns {Boolean}
+ */
+export function containsAddress(text) {
+    return typeof text === 'string' && (
+        EXPLICIT_ADDRESS.test(text) ||
+        EMAIL_ADDRESS.test(text) ||
+        HOST_WITH_PATH.test(text) ||
+        HOST_WITH_PORT.test(text) ||
+        BARE_DOMAIN.test(text)
+    )
+}
 
 /**
  * @summary Validates and caps one plain-words sentence for a merge page. Refuses multi-line values, control
- * characters, placeholders and addresses (matching `assertBadge`'s refusal of addresses), and caps length at
+ * characters, placeholders and addresses (explicit schemes, plain domains and email addresses), and caps length at
  * {@link SENTENCE_MAX_LENGTH}.
  * @param {String|null|undefined} text Candidate plain-words text
  * @returns {String|null} Clean single-line sentence, or null when absent or refused
@@ -99,7 +120,7 @@ export function sanitizeSentence(text) {
         return null
     }
 
-    if (ADDRESS_PATTERN.test(clean)) {
+    if (containsAddress(clean)) {
         return null
     }
 
@@ -187,7 +208,7 @@ function textWidth(text, size, bold = false) {
     return Math.round(units * size / 1000 * (bold ? 1.06 : 1.1))
 }
 
-const mark  = (x, y, size, color, weight = 12) =>
+const mark = (x, y, size, color, weight = 12) =>
           `<g transform="translate(${x} ${y}) scale(${(size / 157).toFixed(4)})" fill="none" stroke="${color}" stroke-width="${weight}"><path d="${P1}"/><path d="${P2}"/></g>`,
       stops = g => `<stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/>`,
       capW  = (text, size, spacing) => Math.round(text.length * size * 0.66 + (text.length - 1) * spacing),
@@ -704,11 +725,18 @@ export function assertMergePage(html) {
 
     assertShareMetaImages(html, 'merge page');
 
-    const titleMatch = html.match(/<title>([^<]*)<\/title>/i),
-          titleText  = titleMatch ? titleMatch[1].replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code))) : '';
+    const decodeEntities = value => value.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code))),
+          titleMatch     = html.match(/<title>([^<]*)<\/title>/i),
+          titleText      = titleMatch ? decodeEntities(titleMatch[1]) : '',
+          headingMatch   = html.match(/<h1>([^<]*)<\/h1>/i),
+          headingText    = headingMatch ? decodeEntities(headingMatch[1]) : '';
 
-    if (!titleMatch || !titleText.trim() || /[\r\n]/.test(titleText) || ADDRESS_PATTERN.test(titleText)) {
+    if (!titleMatch || !titleText.trim() || /[\r\n]/.test(titleText) || containsAddress(titleText)) {
         throw new Error(`A merge page carries an invalid title: ${titleText || '(empty)'}.`)
+    }
+
+    if (!headingMatch || !headingText.trim() || /[\r\n]/.test(headingText) || containsAddress(headingText)) {
+        throw new Error(`A merge page carries an invalid heading: ${headingText || '(empty)'}.`)
     }
 
     let titles       = 0,
@@ -719,11 +747,11 @@ export function assertMergePage(html) {
               content = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(Boolean) ?? '';
 
         if (key === 'og:title') {
-            const decoded = content.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+            const decoded = decodeEntities(content);
 
             titles++;
 
-            if (!content || /[\r\n]/.test(decoded) || ADDRESS_PATTERN.test(decoded)) {
+            if (!content || /[\r\n]/.test(decoded) || containsAddress(decoded)) {
                 throw new Error(`A merge page carries an invalid og:title: ${content || '(empty)'}.`)
             }
         }

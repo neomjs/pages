@@ -71,11 +71,14 @@ export function repoOf(merge) {
 
 /**
  * @summary GitHub's public record. Searches are spaced so that a run stays under the search limit.
- * @param {String} [token] Raises the rate limits; the record itself is public. `canWrite` needs one that may write to
- * this repository
- * @returns {Object} `{account, canWrite, mergedSince, mergesOf}`
+ * @param {String} [token] Raises the rate limits; the record itself is public. `canWrite` needs one that may read
+ * collaborator permissions on the target repository
+ * @param {Object} [options]
+ * @param {Function} [options.fetch=globalThis.fetch] Fetch implementation (overridable in unit tests)
+ * @param {Function} [options.warn=defaultWarn] Warning sink
+ * @returns {Object} `{account, canWrite, mergedSince, mergesOf, thread}`
  */
-function githubSource(token) {
+export function githubSource(token, {fetch: fetchImpl = globalThis.fetch, warn = defaultWarn} = {}) {
     const headers = {
         Accept                : 'application/vnd.github+json',
         'User-Agent'          : 'neomjs-contributor-badges',
@@ -88,7 +91,7 @@ function githubSource(token) {
           repoPermDenied = new Set();
 
     async function get(url) {
-        const response = await fetch(`https://api.github.com${url}`, {headers});
+        const response = await fetchImpl(`https://api.github.com${url}`, {headers});
 
         if (response.status === 404) {
             return null
@@ -196,27 +199,33 @@ function githubSource(token) {
 
     return {
         account    : id => get(`/user/${id}`),
-        // Who may write to a repository (defaults to this repository). Anything but a permission GitHub names ends the
-        // run, a 404 included: a team that cannot be told apart would be written as contributors. When a repo-scoped
-        // GITHUB_TOKEN receives 403 querying another repository in the organisation, fall back to this repository's
-        // collaborator permission (every org maintainer has write access here).
+        // Who may write to a repository (defaults to this repository for the team check). For the team check (repo
+        // omitted), anything other than a named permission ends the run so a team member is never written as an
+        // outside contributor. For a pull request's repository (repo supplied), write access must be proven on that
+        // exact repository — never substituted with neomjs/pages permissions on HTTP 403.
         canWrite   : async (login, repo = null) => {
-            const target = repo ? `${ORG}/${repo}` : REPOSITORY,
-                  lower  = target.toLowerCase();
-
-            if (repo && lower !== REPOSITORY.toLowerCase() && !repoPermDenied.has(lower)) {
-                try {
-                    return await checkPermission(target, login)
-                } catch (error) {
-                    if (error.status !== 403) {
-                        throw error
-                    }
-
-                    repoPermDenied.add(lower)
-                }
+            if (!repo) {
+                return checkPermission(REPOSITORY, login)
             }
 
-            return checkPermission(REPOSITORY, login)
+            const target = `${ORG}/${encodeURIComponent(repo)}`,
+                  lower  = `${ORG}/${repo}`.toLowerCase();
+
+            if (repoPermDenied.has(lower)) {
+                return false
+            }
+
+            try {
+                return await checkPermission(target, login)
+            } catch (error) {
+                if (error.status === 403) {
+                    repoPermDenied.add(lower);
+                    warn(`Cannot verify write access on ${ORG}/${repo} (HTTP 403): ignoring thread sentences for ${ORG}/${repo}.`);
+                    return false
+                }
+
+                throw error
+            }
         },
         mergedSince,
         // Every merge of one account, oldest first: an association belongs to the repository of a pull request, so
@@ -291,7 +300,7 @@ export function fixtureSource(accounts, {threads = {}, writers = [], writersByRe
 
         return [
             ...Array.from({length: account.merges.count}, (_, index) => makeItem(account, {
-                mergedAt: index ? account.merges.last : account.merges.first,
+                mergedAt: index === account.merges.count - 1 ? account.merges.last : account.merges.first,
                 number  : base + index + 1
             })),
             ...Array.from({length: account.merges.team ?? 0}, (_, index) => makeItem(account, {
@@ -355,17 +364,23 @@ export function fixtureSource(accounts, {threads = {}, writers = [], writersByRe
 }
 
 /**
- * @summary Resolves the latest valid `In plain words:` sentence from an account with write access to `repo`, across
- * submitted non-dismissed reviews and issue comments of a pull request. Ignores bots and accounts without write access;
- * refuses sentences containing addresses or placeholders.
+ * @summary Resolves the latest valid `In plain words:` sentence from an independent account with write access to
+ * `repo`, across submitted non-dismissed reviews and issue comments of a pull request. Ignores bots, accounts without
+ * a numeric id, the pull request author (matched by stable numeric account id even if they later gain write access),
+ * and accounts without write access to `repo`; refuses sentences containing addresses or placeholders.
  * @param {Object} options
+ * @param {Number} options.authorId Stable numeric GitHub account id of the pull request author
  * @param {String} options.repo Repository name within the organisation
  * @param {Number} options.number Pull request number
  * @param {Object} options.source Data source with `thread(repo, number)` and `canWrite(login, repo)`
  * @param {Function} [options.warn] Warning sink
  * @returns {Promise<String|null>}
  */
-export async function resolveThreadSentence({repo, number, source, warn = defaultWarn}) {
+export async function resolveThreadSentence({authorId, repo, number, source, warn = defaultWarn}) {
+    if (!Number.isSafeInteger(authorId) || authorId <= 0) {
+        throw new TypeError(`resolveThreadSentence requires a positive numeric authorId, got ${authorId}`)
+    }
+
     const {reviews = [], comments = []} = (await source.thread(repo, number)) ?? {},
           candidates                    = [];
 
@@ -393,9 +408,14 @@ export async function resolveThreadSentence({repo, number, source, warn = defaul
 
     for (let index = candidates.length - 1; index >= 0; index--) {
         const candidate = candidates[index],
-              login     = candidate.user?.login;
+              login     = candidate.user?.login,
+              userId    = candidate.user?.id;
 
         if (!login || login === 'ghost' || candidate.user?.type === 'Bot') {
+            continue
+        }
+
+        if (!Number.isSafeInteger(userId) || userId <= 0 || userId === authorId) {
             continue
         }
 
@@ -586,7 +606,7 @@ export async function run(options = {}) {
           optout = admitOptout(() => fixture ? fixture.optout : JSON.parse(fs.readFileSync(path.join(here, 'optout.json'), 'utf8'))),
           source = options.source ?? (fixture
               ? fixtureSource(fixture.accounts, {threads: fixture.threads, writers: fixture.writers, writersByRepo: fixture.writersByRepo})
-              : githubSource(process.env.GITHUB_TOKEN)),
+              : githubSource(process.env.GITHUB_TOKEN, {warn})),
           now    = stamp(fixture?.now ?? Date.now()),
           nowMs  = Date.parse(now),
           byId   = new Map(sealed ? ledger.accounts.map(account => [account.id, account]) : []),
@@ -616,7 +636,8 @@ export async function run(options = {}) {
         ledger.cursor = null
     }
 
-    const from = stamp(Math.max(Date.parse(since), ledger.cursor ? Date.parse(ledger.cursor) - OVERLAP_MS : 0));
+    const prevCursor = ledger.cursor,
+          from       = stamp(Math.max(Date.parse(since), ledger.cursor ? Date.parse(ledger.cursor) - OVERLAP_MS : 0));
 
     // 1. Who merged since the last run. An account enters the ledger only here, so only after the launch.
     for (const merge of await source.mergedSince(from, now)) {
@@ -667,8 +688,7 @@ export async function run(options = {}) {
                   String(a.pull_request?.merged_at || '').localeCompare(String(b.pull_request?.merged_at || '')) ||
                   String(repoOf(a) || '').toLowerCase().localeCompare(String(repoOf(b) || '').toLowerCase()) ||
                   (Number(a.number) || 0) - (Number(b.number) || 0)
-              ),
-              first   = ordered[0]?.pull_request?.merged_at;
+              );
 
         account.logins = [...account.logins.filter(login => login.toLowerCase() !== user.login.toLowerCase()), user.login];
 
@@ -685,43 +705,86 @@ export async function run(options = {}) {
             continue
         }
 
-        if (outside.length < (account.count ?? 0)) {
-            // Search sometimes answers low for a while; a count that is right never goes down by itself
-            warn(`${user.login} has ${outside.length} outside merges on record, fewer than the ${account.count} counted before: the count stays.`)
+        const existing     = new Map((account.merges ?? []).map(row => [`${row.repo.toLowerCase()}#${row.number}`, row])),
+              orderedKeys  = new Set(ordered.map(merge => `${String(repoOf(merge) || '').toLowerCase()}#${Number(merge.number)}`)),
+              missingKnown = (account.merges ?? []).filter(row => !orderedKeys.has(`${row.repo.toLowerCase()}#${row.number}`)),
+              reconciled   = [
+                  ...ordered.map(merge => ({
+                      merge,
+                      mergedAt: merge.pull_request?.merged_at || '',
+                      number  : Number(merge.number) || 0,
+                      repo    : repoOf(merge) || ''
+                  })),
+                  ...missingKnown.map(row => ({
+                      merge   : null,
+                      mergedAt: row.mergedAt,
+                      number  : row.number,
+                      repo    : row.repo
+                  }))
+              ].sort((a, b) =>
+                  String(a.mergedAt).localeCompare(String(b.mergedAt)) ||
+                  String(a.repo).toLowerCase().localeCompare(String(b.repo).toLowerCase()) ||
+                  a.number - b.number
+              ),
+              priorCount   = account.count ?? 0;
+
+        if (missingKnown.length > 0) {
+            warn(`${user.login} search omitted ${missingKnown.length} recorded merge(s); reconciled from ledger.`)
         }
 
-        account.count      = Math.max(account.count ?? 0, outside.length);
-        account.firstMerge = [account.firstMerge, first].filter(Boolean).sort()[0];
+        if (reconciled.length < priorCount) {
+            // Search sometimes answers low for a while; a count that is right never goes down by itself
+            warn(`${user.login} has ${reconciled.length} outside merges on record, fewer than the ${priorCount} counted before: the count stays.`)
+        }
+
+        const firstMissing    = Boolean(account.firstMerge) && (!reconciled[0]?.mergedAt || reconciled[0].mergedAt > account.firstMerge),
+              priorIncomplete = reconciled.length < priorCount ||
+                  firstMissing ||
+                  (missingKnown.length > 0 && priorCount > existing.size) ||
+                  (priorCount > 0 && Boolean(prevCursor) && reconciled.filter(entry => entry.mergedAt <= prevCursor).length < priorCount);
+
+        account.count      = Math.max(priorCount, reconciled.length);
+        account.firstMerge = [account.firstMerge, reconciled[0]?.mergedAt].filter(Boolean).sort()[0];
         delete account.team;
 
         // 2a. Record newly seen post-cutover merges with frozen rung and day. Existing rows keep their frozen rung/day.
+        // If search omitted unrecorded prior history, defer first attribution of new merges rather than sealing a wrong rung.
         if (mergePagesSince !== null) {
-            const existing = new Map((account.merges ?? []).map(row => [`${row.repo.toLowerCase()}#${row.number}`, row]));
+            let deferred = 0;
 
-            for (let index = 0; index < ordered.length; index++) {
-                const merge    = ordered[index],
-                      mergedAt = merge.pull_request?.merged_at;
+            for (let index = 0; index < reconciled.length; index++) {
+                const entry    = reconciled[index],
+                      mergedAt = entry.mergedAt;
 
-                if (!hasMergePage(mergedAt, mergePagesSince)) {
+                if (!entry.merge || !hasMergePage(mergedAt, mergePagesSince)) {
                     continue
                 }
 
-                const repo   = repoOf(merge),
-                      number = Number(merge.number);
+                const repo   = entry.repo,
+                      number = entry.number;
 
                 if (!mergeFolderOf(user.login, id, repo, number)) {
-                    warn(`Merge ${repo ?? '(unknown)'}#${Number.isSafeInteger(number) ? number : '?'} for account ${id} has no merge page folder: skipped.`);
+                    warn(`Merge ${repo || '(unknown)'}#${Number.isSafeInteger(number) && number > 0 ? number : '?'} for account ${id} has no merge page folder: skipped.`);
                     continue
                 }
 
                 const key = `${repo.toLowerCase()}#${number}`;
 
                 if (!existing.has(key)) {
-                    const countAtMerge = Math.max(1, account.count - (ordered.length - 1 - index)),
+                    if (priorIncomplete) {
+                        deferred++;
+                        continue
+                    }
+
+                    const countAtMerge = Math.max(1, account.count - (reconciled.length - 1 - index)),
                           {rung}       = standing(countAtMerge);
 
                     existing.set(key, tidyMerge({repo, number, mergedAt, rung: rung.slug, sentence: null, sealed: false}))
                 }
+            }
+
+            if (deferred > 0) {
+                warn(`${user.login} has an incomplete merge history from search: deferred ${deferred} new merge page(s) until a complete recount.`)
             }
 
             if (existing.size > 0) {
@@ -730,18 +793,29 @@ export async function run(options = {}) {
         }
     }
 
-    // 2b. Refresh sentences for unsealed merge rows inside the window and seal rows once the window closes.
-    // Sealed rows are never read from GitHub again, even on a --full run.
-    for (const account of byId.values()) {
-        for (const row of account.merges ?? []) {
-            if (row.sealed) {
-                continue
-            }
+    // 2b. Refresh sentences for eligible unsealed merge rows strictly inside the open window, and seal once expired.
+    // Expired, sealed, or cutover-ineligible rows are never read from GitHub, even on first sight after expiry or --full.
+    if (mergePagesSince !== null) {
+        for (const account of byId.values()) {
+            for (const row of account.merges ?? []) {
+                if (row.sealed || !hasMergePage(row.mergedAt, mergePagesSince)) {
+                    continue
+                }
 
-            row.sentence = await resolveThreadSentence({repo: row.repo, number: row.number, source, warn});
+                const mergedMs = Date.parse(row.mergedAt);
 
-            if (nowMs >= Date.parse(row.mergedAt) + sentenceWindowMs) {
-                row.sealed = true
+                if (!Number.isFinite(mergedMs) || nowMs >= mergedMs + sentenceWindowMs) {
+                    row.sealed = true;
+                    continue
+                }
+
+                row.sentence = await resolveThreadSentence({
+                    authorId: account.id,
+                    number  : row.number,
+                    repo    : row.repo,
+                    source,
+                    warn
+                })
             }
         }
     }
@@ -778,36 +852,42 @@ export async function run(options = {}) {
                     ...account, folder: current, formerLogin: folder === current ? null : name, lines, login, next, remaining, rung
                 })]]);
 
-                for (const row of account.merges ?? []) {
-                    const mergeRung = RUNGS.find(entry => entry.slug === row.rung);
+                if (mergePagesSince !== null) {
+                    for (const row of account.merges ?? []) {
+                        if (!hasMergePage(row.mergedAt, mergePagesSince)) {
+                            continue
+                        }
 
-                    if (!mergeRung) {
-                        throw new Error(`The rung "${row.rung}" has no entry in RUNGS.`)
+                        const mergeRung = RUNGS.find(entry => entry.slug === row.rung);
+
+                        if (!mergeRung) {
+                            throw new Error(`The rung "${row.rung}" has no entry in RUNGS.`)
+                        }
+
+                        const mergeFolder = mergeFolderOf(name, account.id, row.repo, row.number);
+
+                        if (!mergeFolder) {
+                            warn(`Merge ${row.repo}#${row.number} for account ${account.id} has no merge page folder: skipped.`);
+                            continue
+                        }
+
+                        const subFolder = mergeFolder.slice(folder.length + 1),
+                              address   = mergePageUrl(login, account.id, row.repo, row.number);
+
+                        files[`${subFolder}/index.html`] = renderMergePage({
+                            address,
+                            formerLogin: folder === current ? null : name,
+                            id         : account.id,
+                            login,
+                            mergedAt   : row.mergedAt,
+                            number     : row.number,
+                            recordAddress,
+                            repo       : row.repo,
+                            rung       : mergeRung,
+                            sentence   : row.sentence
+                        });
+                        mergePages++
                     }
-
-                    const mergeFolder = mergeFolderOf(name, account.id, row.repo, row.number);
-
-                    if (!mergeFolder) {
-                        warn(`Merge ${row.repo}#${row.number} for account ${account.id} has no merge page folder: skipped.`);
-                        continue
-                    }
-
-                    const subFolder = mergeFolder.slice(folder.length + 1),
-                          address   = mergePageUrl(login, account.id, row.repo, row.number);
-
-                    files[`${subFolder}/index.html`] = renderMergePage({
-                        address,
-                        formerLogin: folder === current ? null : name,
-                        id         : account.id,
-                        login,
-                        mergedAt   : row.mergedAt,
-                        number     : row.number,
-                        recordAddress,
-                        repo       : row.repo,
-                        rung       : mergeRung,
-                        sentence   : row.sentence
-                    });
-                    mergePages++
                 }
 
                 folders.set(folder, files)
