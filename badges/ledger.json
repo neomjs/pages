@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-12T15:19:35Z",
+  "cursor": "2026-12-12T23:22:23Z",
   "accounts": [
     {
       "id": 6301,
@@ -470,7 +470,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 10,
+      "count": 13,
       "firstMerge": "2026-12-10T17:34:02Z"
     },
     {
@@ -526,7 +526,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 10,
+      "count": 11,
       "firstMerge": "2026-12-03T01:09:59Z"
     },
     {
@@ -726,7 +726,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 5,
+      "count": 7,
       "firstMerge": "2026-12-06T17:26:47Z"
     },
     {
@@ -846,7 +846,7 @@
       "logins": [
         "andrewcb22"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-10T14:24:33Z"
     },
     {
@@ -1275,6 +1275,14 @@
       "firstMerge": "2026-12-02T10:03:10Z"
     },
     {
+      "id": 190635834,
+      "logins": [
+        "Puneet-S16"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-12T18:14:13Z"
+    },
+    {
       "id": 191272644,
       "logins": [
         "02Aditya2323"
@@ -1587,6 +1595,14 @@
       "firstMerge": "2026-12-12T03:30:40Z"
     },
     {
+      "id": 244954025,
+      "logins": [
+        "tunnabri-ops"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-12T20:49:10Z"
+    },
+    {
       "id": 246818579,
       "logins": [
         "Rewaskc02-lang"
@@ -1763,5 +1779,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "ad094495cffa64af6f4f457c536f56f7d9508ce81da6bfd05014094cd6031310"
+  "digest": "b1d90fbd0e238e37ae78de60312f9f5acbb191f5d2ad35798778e52331c6b874"
 }
