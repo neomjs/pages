@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-14T16:10:54Z",
+  "cursor": "2026-12-14T19:47:29Z",
   "accounts": [
     {
       "id": 6301,
@@ -366,7 +366,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -381,6 +381,14 @@
           "repo": "neo",
           "number": 24278,
           "mergedAt": "2026-12-14T13:44:16Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24295,
+          "mergedAt": "2026-12-14T19:25:22Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -1367,8 +1375,26 @@
       "logins": [
         "iruzen-dono"
       ],
-      "count": 7,
-      "firstMerge": "2026-11-12T19:02:10Z"
+      "count": 9,
+      "firstMerge": "2026-11-12T19:02:10Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24303,
+          "mergedAt": "2026-12-14T19:43:31Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24301,
+          "mergedAt": "2026-12-14T19:47:29Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 188414140,
@@ -1927,5 +1953,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "6810d5faf1512e6c757aa1bc5d16f082ba3d0fe3d1202224231d7586022942b0"
+  "digest": "1a3e7c87d933d75f4cedc1018bb0707006cf06832e669c09efa49098f2a1a533"
 }
