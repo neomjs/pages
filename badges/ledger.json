@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-13T16:53:28Z",
+  "cursor": "2026-12-14T02:13:27Z",
   "accounts": [
     {
       "id": 6301,
@@ -362,6 +362,14 @@
       "firstMerge": "2020-06-03T09:08:14Z"
     },
     {
+      "id": 49409904,
+      "logins": [
+        "tadatrolai"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-13T22:28:38Z"
+    },
+    {
       "id": 53912633,
       "logins": [
         "Krytechs"
@@ -400,6 +408,14 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-06T05:04:42Z"
+    },
+    {
+      "id": 60192455,
+      "logins": [
+        "flaviomartil"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-13T20:23:54Z"
     },
     {
       "id": 60441195,
@@ -470,8 +486,26 @@
       "logins": [
         "oakawol"
       ],
-      "count": 15,
-      "firstMerge": "2026-12-10T17:34:02Z"
+      "count": 17,
+      "firstMerge": "2026-12-10T17:34:02Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24235,
+          "mergedAt": "2026-12-14T01:24:45Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24272,
+          "mergedAt": "2026-12-14T01:32:50Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 69825646,
@@ -608,6 +642,14 @@
       ],
       "count": 7,
       "firstMerge": "2025-10-11T08:40:34Z"
+    },
+    {
+      "id": 96623463,
+      "logins": [
+        "Sergey-Bar"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-13T18:25:59Z"
     },
     {
       "id": 96925769,
@@ -911,7 +953,7 @@
       "logins": [
         "ktwu1997"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-13T04:24:57Z"
     },
     {
@@ -967,8 +1009,16 @@
       "logins": [
         "xandev641"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-11T22:56:21Z"
+    },
+    {
+      "id": 145018989,
+      "logins": [
+        "MentalOfCrow"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-13T18:47:42Z"
     },
     {
       "id": 146186034,
@@ -1073,6 +1123,14 @@
       ],
       "count": 2,
       "firstMerge": "2026-11-10T14:08:44Z"
+    },
+    {
+      "id": 167460620,
+      "logins": [
+        "Mustikx"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-13T19:31:15Z"
     },
     {
       "id": 167665311,
@@ -1471,8 +1529,18 @@
       "logins": [
         "ZYZ666-RGB"
       ],
-      "count": 1,
-      "firstMerge": "2026-12-01T15:25:34Z"
+      "count": 2,
+      "firstMerge": "2026-12-01T15:25:34Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24206,
+          "mergedAt": "2026-12-14T02:13:27Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 220005294,
@@ -1803,5 +1871,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "18b5bdde49a0c1b68b7e224d2e356bd294f29db7594be40b1f16554a6e301e93"
+  "digest": "60936fad1ae9a1cfe1addde6233119322f6e82a6b5e5474e4756f5c85e60b71f"
 }
