@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-14T02:13:27Z",
+  "cursor": "2026-12-14T16:10:54Z",
   "accounts": [
     {
       "id": 6301,
@@ -366,8 +366,26 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 1,
-      "firstMerge": "2026-12-13T22:28:38Z"
+      "count": 3,
+      "firstMerge": "2026-12-13T22:28:38Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24287,
+          "mergedAt": "2026-12-14T07:39:13Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24278,
+          "mergedAt": "2026-12-14T13:44:16Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 53912633,
@@ -896,8 +914,18 @@
       "logins": [
         "andrewcb22"
       ],
-      "count": 3,
-      "firstMerge": "2026-12-10T14:24:33Z"
+      "count": 4,
+      "firstMerge": "2026-12-10T14:24:33Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24291,
+          "mergedAt": "2026-12-14T11:35:57Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 133532046,
@@ -1009,8 +1037,18 @@
       "logins": [
         "xandev641"
       ],
-      "count": 5,
-      "firstMerge": "2026-12-11T22:56:21Z"
+      "count": 6,
+      "firstMerge": "2026-12-11T22:56:21Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24293,
+          "mergedAt": "2026-12-14T12:37:39Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 145018989,
@@ -1477,6 +1515,24 @@
       "firstMerge": "2026-10-24T22:44:08Z"
     },
     {
+      "id": 215857376,
+      "logins": [
+        "stack-rishi"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-14T16:10:54Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24298,
+          "mergedAt": "2026-12-14T16:10:54Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 216996778,
       "logins": [
         "goat3101"
@@ -1871,5 +1927,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "60936fad1ae9a1cfe1addde6233119322f6e82a6b5e5474e4756f5c85e60b71f"
+  "digest": "6810d5faf1512e6c757aa1bc5d16f082ba3d0fe3d1202224231d7586022942b0"
 }
