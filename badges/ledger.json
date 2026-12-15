@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-14T19:47:29Z",
+  "cursor": "2026-12-15T00:33:28Z",
   "accounts": [
     {
       "id": 6301,
@@ -521,7 +521,7 @@
           "mergedAt": "2026-12-14T01:24:45Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -529,7 +529,7 @@
           "mergedAt": "2026-12-14T01:32:50Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -586,8 +586,18 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 12,
-      "firstMerge": "2026-12-03T01:09:59Z"
+      "count": 13,
+      "firstMerge": "2026-12-03T01:09:59Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24286,
+          "mergedAt": "2026-12-15T00:33:28Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 79481594,
@@ -1620,7 +1630,7 @@
           "mergedAt": "2026-12-14T02:13:27Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1953,5 +1963,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "1a3e7c87d933d75f4cedc1018bb0707006cf06832e669c09efa49098f2a1a533"
+  "digest": "644fbe740172cd9d66154a015a3479e17cdcdfabb1b71abd60bde65b1ed56014"
 }
