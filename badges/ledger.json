@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-15T13:05:20Z",
+  "cursor": "2026-12-15T22:27:17Z",
   "accounts": [
     {
       "id": 6301,
@@ -391,7 +391,7 @@
           "mergedAt": "2026-12-14T19:25:22Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -512,7 +512,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 17,
+      "count": 18,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -530,6 +530,14 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24294,
+          "mergedAt": "2026-12-15T17:28:19Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -684,8 +692,18 @@
       "logins": [
         "Sergey-Bar"
       ],
-      "count": 1,
-      "firstMerge": "2026-12-13T18:25:59Z"
+      "count": 2,
+      "firstMerge": "2026-12-13T18:25:59Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24318,
+          "mergedAt": "2026-12-15T17:57:24Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 96925769,
@@ -792,6 +810,24 @@
       "firstMerge": "2026-11-11T15:13:13Z"
     },
     {
+      "id": 115067155,
+      "logins": [
+        "asadalpha"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-15T18:59:57Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24321,
+          "mergedAt": "2026-12-15T18:59:57Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 115358213,
       "logins": [
         "DeviousCardi"
@@ -876,8 +912,18 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 5,
-      "firstMerge": "2026-12-03T17:44:56Z"
+      "count": 6,
+      "firstMerge": "2026-12-03T17:44:56Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24062,
+          "mergedAt": "2026-12-15T20:44:03Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 126165171,
@@ -1063,7 +1109,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1073,6 +1119,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24317,
+          "mergedAt": "2026-12-15T21:33:43Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1165,6 +1219,24 @@
       "firstMerge": "2026-11-17T17:36:26Z"
     },
     {
+      "id": 157954803,
+      "logins": [
+        "RiyanshJaiswal"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-15T22:27:17Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24316,
+          "mergedAt": "2026-12-15T22:27:17Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 159096229,
       "logins": [
         "Apocalypse10110"
@@ -1235,6 +1307,32 @@
       ],
       "count": 2,
       "firstMerge": "2026-07-13T01:20:15Z"
+    },
+    {
+      "id": 170126707,
+      "logins": [
+        "yash12991"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-15T21:33:07Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24330,
+          "mergedAt": "2026-12-15T21:33:07Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24327,
+          "mergedAt": "2026-12-15T21:54:44Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 170848582,
@@ -1402,7 +1500,7 @@
           "mergedAt": "2026-12-14T19:43:31Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1410,7 +1508,7 @@
           "mergedAt": "2026-12-14T19:47:29Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1955,6 +2053,24 @@
       "firstMerge": "2026-09-24T12:44:22Z"
     },
     {
+      "id": 342065326,
+      "logins": [
+        "lumpen-mya"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-15T21:49:19Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24333,
+          "mergedAt": "2026-12-15T21:49:19Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 342769388,
       "logins": [
         "guitarmanchan911-byte"
@@ -1971,5 +2087,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "98b375dd93593855655eac5c7976be0aafd8f14c0cac4ebf07e0eae2c255a13f"
+  "digest": "ad3c48319f6ea8954203eadd476b3acf19efab388726f719c411b34223bffe4f"
 }
