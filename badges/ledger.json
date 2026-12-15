@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-15T00:33:28Z",
+  "cursor": "2026-12-15T13:05:20Z",
   "accounts": [
     {
       "id": 6301,
@@ -375,7 +375,7 @@
           "mergedAt": "2026-12-14T07:39:13Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -383,7 +383,7 @@
           "mergedAt": "2026-12-14T13:44:16Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -932,7 +932,7 @@
       "logins": [
         "andrewcb22"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-10T14:24:33Z",
       "merges": [
         {
@@ -940,6 +940,14 @@
           "number": 24291,
           "mergedAt": "2026-12-14T11:35:57Z",
           "rung": "contributor",
+          "sentence": null,
+          "sealed": true
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 2441,
+          "mergedAt": "2026-12-15T13:05:20Z",
+          "rung": "returning",
           "sentence": null,
           "sealed": false
         }
@@ -1064,7 +1072,7 @@
           "mergedAt": "2026-12-14T12:37:39Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1564,7 +1572,7 @@
           "mergedAt": "2026-12-14T16:10:54Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1963,5 +1971,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "644fbe740172cd9d66154a015a3479e17cdcdfabb1b71abd60bde65b1ed56014"
+  "digest": "98b375dd93593855655eac5c7976be0aafd8f14c0cac4ebf07e0eae2c255a13f"
 }
