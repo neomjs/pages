@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-16T12:07:59Z",
+  "cursor": "2026-12-16T14:12:12Z",
   "accounts": [
     {
       "id": 6301,
@@ -366,7 +366,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -397,6 +397,14 @@
           "repo": "neo",
           "number": 24322,
           "mergedAt": "2026-12-16T04:30:00Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24338,
+          "mergedAt": "2026-12-16T14:12:12Z",
           "rung": "returning",
           "sentence": null,
           "sealed": false
@@ -520,7 +528,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 18,
+      "count": 19,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -543,6 +551,14 @@
           "repo": "neo",
           "number": 24294,
           "mergedAt": "2026-12-15T17:28:19Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24335,
+          "mergedAt": "2026-12-16T14:17:11Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1003,7 +1019,7 @@
           "mergedAt": "2026-12-15T13:05:20Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2121,5 +2137,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "7c66fa90dd6a5544aabb5efc6c9d7455cf6541509d92c6c6a5cfe8bb3b58d15d"
+  "digest": "3e1f3eaae6980c96028f558b9e95fd22c7fd8e8662970bdb4247978ee89834f7"
 }
