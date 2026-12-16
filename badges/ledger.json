@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-16T14:17:11Z",
+  "cursor": "2026-12-16T19:39:22Z",
   "accounts": [
     {
       "id": 6301,
@@ -945,7 +945,7 @@
           "mergedAt": "2026-12-15T20:44:03Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1168,7 +1168,7 @@
           "mergedAt": "2026-12-15T21:33:43Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1185,8 +1185,18 @@
       "logins": [
         "MentalOfCrow"
       ],
-      "count": 1,
-      "firstMerge": "2026-12-13T18:47:42Z"
+      "count": 2,
+      "firstMerge": "2026-12-13T18:47:42Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24344,
+          "mergedAt": "2026-12-16T19:39:22Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 146186034,
@@ -1372,7 +1382,7 @@
           "mergedAt": "2026-12-15T21:33:07Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2137,5 +2147,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "add5fdc97cb6a77cb209b3a6016878db0232f7891df13de290517871bf67f84f"
+  "digest": "4f6788092696c9c75dfcfc718b8bf851c4d2beae9d97566b9e6314581dbe2be1"
 }
