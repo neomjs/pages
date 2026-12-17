@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T14:19:40Z",
+  "cursor": "2026-12-17T16:25:23Z",
   "accounts": [
     {
       "id": 6301,
@@ -916,8 +916,18 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 7,
-      "firstMerge": "2026-12-06T17:26:47Z"
+      "count": 8,
+      "firstMerge": "2026-12-06T17:26:47Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24359,
+          "mergedAt": "2026-12-17T16:25:23Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 117378960,
@@ -980,7 +990,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-03T17:44:56Z",
       "merges": [
         {
@@ -990,6 +1000,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24346,
+          "mergedAt": "2026-12-17T16:10:06Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2207,5 +2225,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "a52bafc6e9484f83a2f121ce6f677a7e6e7e934a8b84e4848863f8e30a065e6b"
+  "digest": "b79ee4ae3c44eb7c39ae2d67a32b684723c81b2adab81aadce489ea3022b2097"
 }
