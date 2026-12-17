@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T09:08:16Z",
+  "cursor": "2026-12-17T10:04:29Z",
   "accounts": [
     {
       "id": 6301,
@@ -784,6 +784,24 @@
       ],
       "count": 4,
       "firstMerge": "2025-10-05T17:49:22Z"
+    },
+    {
+      "id": 108982468,
+      "logins": [
+        "KokosP"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-17T10:04:29Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24273,
+          "mergedAt": "2026-12-17T10:04:29Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 109413784,
@@ -2155,5 +2173,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "fe34cf8a2325dccf908794255e04fb5864bd5e21f6d3b15fa10f5576f44a2dea"
+  "digest": "d95bbfe42d53c7cb4e0c2437314ff787f21230850d56213121399986db0cd259"
 }
