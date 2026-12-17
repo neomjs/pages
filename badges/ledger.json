@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T16:25:23Z",
+  "cursor": "2026-12-17T17:21:31Z",
   "accounts": [
     {
       "id": 6301,
@@ -916,13 +916,21 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 8,
+      "count": 9,
       "firstMerge": "2026-12-06T17:26:47Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24359,
           "mergedAt": "2026-12-17T16:25:23Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24360,
+          "mergedAt": "2026-12-17T17:21:31Z",
           "rung": "returning",
           "sentence": null,
           "sealed": false
@@ -1272,7 +1280,7 @@
           "mergedAt": "2026-12-16T19:39:22Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2225,5 +2233,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "b79ee4ae3c44eb7c39ae2d67a32b684723c81b2adab81aadce489ea3022b2097"
+  "digest": "64c7d070263241df7da5b336349ef0096d283a8c6e03881560f317699faca0f1"
 }
