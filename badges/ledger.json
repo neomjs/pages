@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T17:21:31Z",
+  "cursor": "2026-12-17T23:05:57Z",
   "accounts": [
     {
       "id": 6301,
@@ -216,6 +216,24 @@
       ],
       "count": 2,
       "firstMerge": "2026-12-10T22:23:24Z"
+    },
+    {
+      "id": 26078616,
+      "logins": [
+        "jaikishan1234"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-17T21:52:11Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24132,
+          "mergedAt": "2026-12-17T21:52:11Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 26696359,
@@ -528,7 +546,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 20,
+      "count": 21,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -567,6 +585,14 @@
           "repo": "neo",
           "number": 24292,
           "mergedAt": "2026-12-17T09:08:16Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24376,
+          "mergedAt": "2026-12-17T23:05:57Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -808,13 +834,21 @@
       "logins": [
         "KokosP"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-17T10:04:29Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24273,
           "mergedAt": "2026-12-17T10:04:29Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24368,
+          "mergedAt": "2026-12-17T22:08:12Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -1221,7 +1255,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 10,
+      "count": 12,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1260,6 +1294,22 @@
           "repo": "neo",
           "number": 24362,
           "mergedAt": "2026-12-17T14:19:40Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24369,
+          "mergedAt": "2026-12-17T21:37:40Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24370,
+          "mergedAt": "2026-12-17T21:52:38Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -2233,5 +2283,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "64c7d070263241df7da5b336349ef0096d283a8c6e03881560f317699faca0f1"
+  "digest": "f92d03a8d4b2de4a60e70d8e5e21a90dda77f96e281cafbe3fb5934c8a3edb94"
 }
