@@ -1292,7 +1292,7 @@
           "mergedAt": "2026-12-15T22:27:17Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1390,7 +1390,7 @@
           "mergedAt": "2026-12-15T21:54:44Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2126,7 +2126,7 @@
           "mergedAt": "2026-12-15T21:49:19Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2147,5 +2147,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "4f6788092696c9c75dfcfc718b8bf851c4d2beae9d97566b9e6314581dbe2be1"
+  "digest": "c94438e4df2ec26eaf9817d6fd5ed9e61832d6d0d5d7b03bd637c30a37c87155"
 }
