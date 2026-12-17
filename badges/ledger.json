@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-16T19:39:22Z",
+  "cursor": "2026-12-17T09:08:16Z",
   "accounts": [
     {
       "id": 6301,
@@ -528,7 +528,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 19,
+      "count": 20,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -559,6 +559,14 @@
           "repo": "neo",
           "number": 24335,
           "mergedAt": "2026-12-16T14:17:11Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24292,
+          "mergedAt": "2026-12-17T09:08:16Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -2147,5 +2155,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "7da31c1bdfadd614ca2d84e56eed93ee899d0fac6641956084d9c421da69d2f0"
+  "digest": "fe34cf8a2325dccf908794255e04fb5864bd5e21f6d3b15fa10f5576f44a2dea"
 }
