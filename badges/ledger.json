@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T10:04:29Z",
+  "cursor": "2026-12-17T14:19:40Z",
   "accounts": [
     {
       "id": 6301,
@@ -407,7 +407,7 @@
           "mergedAt": "2026-12-16T14:12:12Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -561,7 +561,7 @@
           "mergedAt": "2026-12-16T14:17:11Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -662,6 +662,24 @@
       ],
       "count": 2,
       "firstMerge": "2026-12-13T04:26:32Z"
+    },
+    {
+      "id": 86405982,
+      "logins": [
+        "Abdullahahmad666"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-17T13:13:57Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24358,
+          "mergedAt": "2026-12-17T13:13:57Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 87243489,
@@ -1128,7 +1146,7 @@
           "mergedAt": "2026-12-16T12:07:59Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1177,7 +1195,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 8,
+      "count": 10,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1201,6 +1219,22 @@
           "number": 24342,
           "mergedAt": "2026-12-16T11:27:00Z",
           "rung": "returning",
+          "sentence": null,
+          "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24361,
+          "mergedAt": "2026-12-17T13:23:23Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24362,
+          "mergedAt": "2026-12-17T14:19:40Z",
+          "rung": "bronze",
           "sentence": null,
           "sealed": false
         }
@@ -2173,5 +2207,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "d95bbfe42d53c7cb4e0c2437314ff787f21230850d56213121399986db0cd259"
+  "digest": "a52bafc6e9484f83a2f121ce6f677a7e6e7e934a8b84e4848863f8e30a065e6b"
 }
