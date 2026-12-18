@@ -1296,7 +1296,7 @@
           "mergedAt": "2026-12-17T14:19:40Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2301,5 +2301,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "903b15ba0ea5e69bc3f1c7fa1cc87b4415890ab6f01c43d7fee9d28673546b42"
+  "digest": "7355b301d224e3cb83bec7984d9f28ef4b8b65028599413414edfa06da0d0d4f"
 }
