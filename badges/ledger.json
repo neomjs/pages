@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-17T23:05:57Z",
+  "cursor": "2026-12-18T13:24:48Z",
   "accounts": [
     {
       "id": 6301,
@@ -703,7 +703,7 @@
           "mergedAt": "2026-12-17T13:13:57Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -843,7 +843,7 @@
           "mergedAt": "2026-12-17T10:04:29Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1288,7 +1288,7 @@
           "mergedAt": "2026-12-17T13:23:23Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1311,6 +1311,24 @@
           "number": 24370,
           "mergedAt": "2026-12-17T21:52:38Z",
           "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "id": 144173923,
+      "logins": [
+        "DannyHasen"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-18T13:24:48Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24385,
+          "mergedAt": "2026-12-18T13:24:48Z",
+          "rung": "contributor",
           "sentence": null,
           "sealed": false
         }
@@ -2283,5 +2301,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "44d120df26a14b209f02b4b0455b154c41b110288667cf01312a48c90fa27fbe"
+  "digest": "903b15ba0ea5e69bc3f1c7fa1cc87b4415890ab6f01c43d7fee9d28673546b42"
 }
