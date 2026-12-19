@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-19T00:04:45Z",
+  "cursor": "2026-12-19T16:56:16Z",
   "accounts": [
     {
       "id": 6301,
@@ -1040,7 +1040,7 @@
       "logins": [
         "rodrigoDearo"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-03T17:44:56Z",
       "merges": [
         {
@@ -1058,6 +1058,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24393,
+          "mergedAt": "2026-12-19T16:56:16Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2309,5 +2317,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "b5302db3bef6546d97429201cf9af3dec8ef3439388b26289c7319fc23a715b9"
+  "digest": "f7f894dc9f344e3fd59303738a6e848b209380a1e24c2e0bb3bb7afd7f5d19dd"
 }
