@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-18T13:24:48Z",
+  "cursor": "2026-12-19T00:04:45Z",
   "accounts": [
     {
       "id": 6301,
@@ -595,7 +595,7 @@
           "mergedAt": "2026-12-17T23:05:57Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -834,7 +834,7 @@
       "logins": [
         "KokosP"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-17T10:04:29Z",
       "merges": [
         {
@@ -852,6 +852,14 @@
           "rung": "contributor",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24389,
+          "mergedAt": "2026-12-19T00:04:45Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2301,5 +2309,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "d8f1c8e8e6d014f4a8373a1dd98d3cf1b7bae5ee976d97ab5162c6b84f7aeba0"
+  "digest": "65151ec6a52dce2a81d6b429a5a6eda4ff1ca0e1f5a313ed47a147f409a0ec8f"
 }
