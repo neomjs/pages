@@ -1338,7 +1338,7 @@
           "mergedAt": "2026-12-18T13:24:48Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2309,5 +2309,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "65151ec6a52dce2a81d6b429a5a6eda4ff1ca0e1f5a313ed47a147f409a0ec8f"
+  "digest": "b5302db3bef6546d97429201cf9af3dec8ef3439388b26289c7319fc23a715b9"
 }
