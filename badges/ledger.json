@@ -859,7 +859,7 @@
           "mergedAt": "2026-12-19T00:04:45Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2317,5 +2317,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "f7f894dc9f344e3fd59303738a6e848b209380a1e24c2e0bb3bb7afd7f5d19dd"
+  "digest": "23f40be6f24d905470dbdb078325e2aa3ef71c06fe728fd44e8160225fe58c20"
 }
