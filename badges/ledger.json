@@ -1065,7 +1065,7 @@
           "mergedAt": "2026-12-19T16:56:16Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2325,5 +2325,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "23f7ed4cb338fe4eb7a5295b244a1b2597399d4b85f32f42e3ec8c0ae8cd6921"
+  "digest": "29a3979201ff57c0b97ef79fb0b759b96db3578823dbe13a224142afc32e1ae2"
 }
