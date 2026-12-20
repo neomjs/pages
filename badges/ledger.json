@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-19T16:56:16Z",
+  "cursor": "2026-12-20T10:10:54Z",
   "accounts": [
     {
       "id": 6301,
@@ -1271,7 +1271,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 12,
+      "count": 13,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1329,6 +1329,14 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24396,
+          "mergedAt": "2026-12-20T10:10:54Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2317,5 +2325,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "23f40be6f24d905470dbdb078325e2aa3ef71c06fe728fd44e8160225fe58c20"
+  "digest": "23f7ed4cb338fe4eb7a5295b244a1b2597399d4b85f32f42e3ec8c0ae8cd6921"
 }
