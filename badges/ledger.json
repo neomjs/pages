@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-21T10:59:03Z",
+  "cursor": "2026-12-21T21:11:59Z",
   "accounts": [
     {
       "id": 6301,
@@ -1947,6 +1947,24 @@
       "firstMerge": "2026-12-12T15:19:35Z"
     },
     {
+      "id": 217475286,
+      "logins": [
+        "byteofhoney"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-21T21:11:59Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24231,
+          "mergedAt": "2026-12-21T21:11:59Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 217783361,
       "logins": [
         "PrakhyaDas"
@@ -2351,5 +2369,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "889948525992edaa272af97fd502fd2c89249d358508e5706ce0b10333bdd38d"
+  "digest": "3f5a67d7122c8e5d8dc90904ee5ef4f9c735c557cf7173fa6ad300075197135c"
 }
