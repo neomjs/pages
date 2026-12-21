@@ -1336,7 +1336,7 @@
           "mergedAt": "2026-12-20T10:10:54Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2343,5 +2343,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "e4b04895d4235b58fb747a332eb28804e221946cfcd1aa1d5d125c5c6c4a7ffa"
+  "digest": "e39c776c6088ff45cf3d867b42150a4ba80711c6a3faee2a19ec6e8ae687c477"
 }
