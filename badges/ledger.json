@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-21T02:17:31Z",
+  "cursor": "2026-12-21T10:59:03Z",
   "accounts": [
     {
       "id": 6301,
@@ -384,7 +384,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -426,6 +426,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24398,
+          "mergedAt": "2026-12-21T10:59:03Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2343,5 +2351,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "e39c776c6088ff45cf3d867b42150a4ba80711c6a3faee2a19ec6e8ae687c477"
+  "digest": "889948525992edaa272af97fd502fd2c89249d358508e5706ce0b10333bdd38d"
 }
