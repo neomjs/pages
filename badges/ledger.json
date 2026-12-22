@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T03:17:24Z",
+  "cursor": "2026-12-22T06:25:40Z",
   "accounts": [
     {
       "id": 6301,
@@ -572,7 +572,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 23,
+      "count": 24,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -635,6 +635,14 @@
           "repo": "neo",
           "number": 24475,
           "mergedAt": "2026-12-22T03:17:24Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24508,
+          "mergedAt": "2026-12-22T06:22:38Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1911,8 +1919,18 @@
       "logins": [
         "chaitanya-y20"
       ],
-      "count": 4,
-      "firstMerge": "2026-11-10T13:30:02Z"
+      "count": 5,
+      "firstMerge": "2026-11-10T13:30:02Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24492,
+          "mergedAt": "2026-12-22T04:48:41Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 200719166,
@@ -1929,6 +1947,40 @@
       ],
       "count": 1,
       "firstMerge": "2026-10-20T12:53:30Z"
+    },
+    {
+      "id": 201503093,
+      "logins": [
+        "Krshs90"
+      ],
+      "count": 3,
+      "firstMerge": "2026-12-22T04:48:08Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24489,
+          "mergedAt": "2026-12-22T04:48:08Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24500,
+          "mergedAt": "2026-12-22T06:22:15Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 2500,
+          "mergedAt": "2026-12-22T06:25:40Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 209233348,
@@ -2449,5 +2501,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "a594a19865f0ba2d1c1e9fc2e91561b1859443c09c65a9a24b809493c4f2ea4a"
+  "digest": "e921dc37d2faeabd6675ca580394568718245a8833df827f91b5e230614c8799"
 }
