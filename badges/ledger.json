@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-21T21:11:59Z",
+  "cursor": "2026-12-22T01:14:44Z",
   "accounts": [
     {
       "id": 6301,
@@ -534,6 +534,24 @@
       "firstMerge": "2026-12-12T03:51:06Z"
     },
     {
+      "id": 65104100,
+      "logins": [
+        "iambeingsane"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-21T23:55:09Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24429,
+          "mergedAt": "2026-12-21T23:55:09Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 68153692,
       "logins": [
         "nabeel001"
@@ -554,7 +572,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 21,
+      "count": 22,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -604,6 +622,14 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24443,
+          "mergedAt": "2026-12-22T00:29:20Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -2203,8 +2229,36 @@
       "logins": [
         "xsalaices"
       ],
-      "count": 4,
-      "firstMerge": "2026-12-10T13:47:16Z"
+      "count": 5,
+      "firstMerge": "2026-12-10T13:47:16Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24434,
+          "mergedAt": "2026-12-21T23:46:43Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "id": 252640096,
+      "logins": [
+        "elmehdibajji45-lang"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T01:14:44Z",
+      "merges": [
+        {
+          "repo": "create-app",
+          "number": 118,
+          "mergedAt": "2026-12-22T01:14:44Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 252762175,
@@ -2311,6 +2365,24 @@
       "firstMerge": "2026-11-13T14:48:01Z"
     },
     {
+      "id": 315737484,
+      "logins": [
+        "AhmadBilalDSA"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T00:57:38Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24448,
+          "mergedAt": "2026-12-22T00:57:38Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 321728774,
       "logins": [
         "litoxe"
@@ -2369,5 +2441,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "3f5a67d7122c8e5d8dc90904ee5ef4f9c735c557cf7173fa6ad300075197135c"
+  "digest": "80db23ee103c82e6e33640a94e18c49067d53f0d3dfbd49a6686cc4dc2ef84ee"
 }
