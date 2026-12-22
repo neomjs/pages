@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T12:01:18Z",
+  "cursor": "2026-12-22T16:48:11Z",
   "accounts": [
     {
       "id": 6301,
@@ -260,6 +260,24 @@
       "firstMerge": "2026-12-08T06:55:05Z"
     },
     {
+      "id": 31724055,
+      "logins": [
+        "imssurya"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T16:47:29Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24585,
+          "mergedAt": "2026-12-22T16:47:29Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 32009847,
       "logins": [
         "RagedPanda"
@@ -384,7 +402,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -434,6 +452,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24397,
+          "mergedAt": "2026-12-22T14:01:05Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -812,6 +838,24 @@
       ],
       "count": 7,
       "firstMerge": "2025-10-11T08:40:34Z"
+    },
+    {
+      "id": 96345105,
+      "logins": [
+        "AnkitPorwal04"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T16:48:11Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24576,
+          "mergedAt": "2026-12-22T16:48:11Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 96623463,
@@ -1557,6 +1601,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-10-06T13:39:37Z"
+    },
+    {
+      "id": 164556119,
+      "logins": [
+        "Torch4084"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T12:15:17Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24525,
+          "mergedAt": "2026-12-22T12:15:17Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 166217882,
@@ -2527,5 +2589,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "8466c64cd9239ca828e7a5e556a7695bfbf39b835c3fb0a68de829db38309054"
+  "digest": "fb998429e907b4410bd7cdb5403608035b0755a084430e226604cca1a64470ab"
 }
