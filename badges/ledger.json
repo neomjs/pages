@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T18:54:20Z",
+  "cursor": "2026-12-22T20:27:21Z",
   "accounts": [
     {
       "id": 6301,
@@ -402,7 +402,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 8,
+      "count": 9,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -457,6 +457,14 @@
           "repo": "neo",
           "number": 24397,
           "mergedAt": "2026-12-22T14:01:05Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24554,
+          "mergedAt": "2026-12-22T20:27:21Z",
           "rung": "returning",
           "sentence": null,
           "sealed": false
@@ -598,7 +606,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 24,
+      "count": 25,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -670,6 +678,14 @@
           "number": 24508,
           "mergedAt": "2026-12-22T06:22:38Z",
           "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24596,
+          "mergedAt": "2026-12-22T19:58:18Z",
+          "rung": "silver",
           "sentence": null,
           "sealed": false
         }
@@ -1365,7 +1381,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 13,
+      "count": 14,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1431,6 +1447,14 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24600,
+          "mergedAt": "2026-12-22T20:00:14Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1601,6 +1625,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-10-06T13:39:37Z"
+    },
+    {
+      "id": 161140865,
+      "logins": [
+        "rojhaturek"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T20:22:40Z",
+      "merges": [
+        {
+          "repo": "neo-agent-brain",
+          "number": 2523,
+          "mergedAt": "2026-12-22T20:22:40Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 164556119,
@@ -2049,7 +2091,7 @@
       "logins": [
         "Krshs90"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-22T04:48:08Z",
       "merges": [
         {
@@ -2072,6 +2114,14 @@
           "repo": "neo-agent-brain",
           "number": 2500,
           "mergedAt": "2026-12-22T06:25:40Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24599,
+          "mergedAt": "2026-12-22T19:59:36Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -2142,7 +2192,7 @@
           "mergedAt": "2026-12-21T21:11:59Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2597,5 +2647,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "aaaab7823a59aaa361bf11010f40e1271e110d7e02ce4e1750257db1620d3394"
+  "digest": "ebf31f5ce2ba95f92b0a1f3ec6e69615506bd8a989c76f0b641c25b9b89a3cfc"
 }
