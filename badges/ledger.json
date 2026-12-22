@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T06:25:40Z",
+  "cursor": "2026-12-22T09:58:33Z",
   "accounts": [
     {
       "id": 6301,
@@ -1941,6 +1941,24 @@
       "firstMerge": "2026-10-01T09:46:01Z"
     },
     {
+      "id": 201200642,
+      "logins": [
+        "Maobuchiyugutou"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-22T09:58:33Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24532,
+          "mergedAt": "2026-12-22T09:58:33Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 201251215,
       "logins": [
         "sunred-liu"
@@ -2501,5 +2519,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "e921dc37d2faeabd6675ca580394568718245a8833df827f91b5e230614c8799"
+  "digest": "205c126bc69b125a5c3435147dec9ce4063733ece892439420325041fc11e572"
 }
