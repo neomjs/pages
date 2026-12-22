@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T16:48:11Z",
+  "cursor": "2026-12-22T18:54:20Z",
   "accounts": [
     {
       "id": 6301,
@@ -2007,7 +2007,7 @@
       "logins": [
         "Maobuchiyugutou"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-22T09:58:33Z",
       "merges": [
         {
@@ -2022,6 +2022,14 @@
           "repo": "neo",
           "number": 24552,
           "mergedAt": "2026-12-22T12:01:18Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24597,
+          "mergedAt": "2026-12-22T18:54:20Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -2589,5 +2597,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "fb998429e907b4410bd7cdb5403608035b0755a084430e226604cca1a64470ab"
+  "digest": "aaaab7823a59aaa361bf11010f40e1271e110d7e02ce4e1750257db1620d3394"
 }
