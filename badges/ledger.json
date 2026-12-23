@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-23T07:41:22Z",
+  "cursor": "2026-12-23T13:23:41Z",
   "accounts": [
     {
       "id": 6301,
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 9,
+      "count": 11,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -477,13 +477,29 @@
           "mergedAt": "2026-12-22T14:01:05Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
           "number": 24554,
           "mergedAt": "2026-12-22T20:27:21Z",
           "rung": "returning",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24625,
+          "mergedAt": "2026-12-23T13:21:27Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24632,
+          "mergedAt": "2026-12-23T13:22:28Z",
+          "rung": "bronze",
           "sentence": null,
           "sealed": false
         }
@@ -1104,7 +1120,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 9,
+      "count": 10,
       "firstMerge": "2026-12-06T17:26:47Z",
       "merges": [
         {
@@ -1122,6 +1138,14 @@
           "rung": "returning",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24587,
+          "mergedAt": "2026-12-23T13:20:36Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1417,7 +1441,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 14,
+      "count": 15,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1488,6 +1512,14 @@
           "repo": "neo",
           "number": 24600,
           "mergedAt": "2026-12-22T20:00:14Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24601,
+          "mergedAt": "2026-12-23T13:21:01Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1694,7 +1726,7 @@
           "mergedAt": "2026-12-22T12:15:17Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2085,7 +2117,7 @@
       "logins": [
         "Maobuchiyugutou"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-22T09:58:33Z",
       "merges": [
         {
@@ -2102,12 +2134,20 @@
           "mergedAt": "2026-12-22T12:01:18Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
           "number": 24597,
           "mergedAt": "2026-12-22T18:54:20Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24629,
+          "mergedAt": "2026-12-23T13:21:50Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -2319,13 +2359,21 @@
       "logins": [
         "provop"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-23T07:41:22Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24628,
           "mergedAt": "2026-12-23T07:41:22Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24640,
+          "mergedAt": "2026-12-23T13:23:41Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -2701,5 +2749,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "21ef68a942e484c76c78d124b440a4b9468eb24f0f16df3ab7d2af663ba43169"
+  "digest": "bca9db210be0d6349899cb1ccb532a3560508b28f6d5adaae8fdf6437189465b"
 }
