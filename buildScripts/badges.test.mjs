@@ -667,6 +667,56 @@ test('existing CLI dry-run fixtures badges/fixture.json and badges/fixture-edite
     });
 });
 
+test('#80 AC-2: team-only fixture leaves the stored cursor unchanged', async () => {
+    const fixtureFile = path.join(ROOT, 'badges/fixture-team-only.json'),
+          fixture     = JSON.parse(fs.readFileSync(fixtureFile, 'utf8'));
+
+    await withTempDir(async out => {
+        const stdout = execFileSync(process.execPath, [
+            path.join(ROOT, 'badges/generate.mjs'), '--neo', NEO_ROOT, '--dry', '--fixture', fixtureFile, '--out', out
+        ], {encoding: 'utf8'});
+
+        assert.match(stdout, /0 merge pages/);
+
+        const written = JSON.parse(fs.readFileSync(path.join(out, 'ledger.json'), 'utf8'));
+
+        assert.equal(written.cursor, fixture.ledger.cursor);
+        assert.deepEqual(written.accounts, fixture.ledger.accounts);
+        assert.ok(!fs.existsSync(path.join(out, 'fixture-team-writer-990000102')));
+    });
+});
+
+test('#80 AC-1: a run whose window holds only a team account merge writes a byte-identical ledger', async () => {
+    const raw      = fs.readFileSync(path.join(ROOT, 'badges/ledger.json'), 'utf8').replace(/\r\n/g, '\n'),
+          stored   = JSON.parse(raw),
+          cursorMs = Date.parse(stored.cursor),
+          mergeAt  = `${new Date(cursorMs + 5 * 60 * 1000).toISOString().slice(0, 19)}Z`,
+          now      = `${new Date(cursorMs + 10 * 60 * 1000).toISOString().slice(0, 19)}Z`;
+
+    await withTempDir(async out => {
+        const result = await run({
+            dry     : true,
+            fixture : {
+                now            : now,
+                badgesSince    : '2019-11-01T00:00:00Z',
+                mergePagesSince: null,
+                optout         : [],
+                ledger         : stored,
+                accounts       : [
+                    {id: 990000103, login: 'fixture-team-only', writer: true, merges: {count: 1, first: mergeAt, last: mergeAt}}
+                ]
+            },
+            log  : () => {},
+            neo  : NEO_ROOT,
+            out,
+            warn : () => {}
+        });
+
+        assert.equal(result.ledger.cursor, stored.cursor);
+        assert.equal(fs.readFileSync(path.join(out, 'ledger.json'), 'utf8'), raw);
+    });
+});
+
 test('renderMergePage refuses an unknown rung slug', () => {
     assert.throws(() => renderMergePage({
         address      : 'https://neomjs.com/badges/a-1/neo-1/',

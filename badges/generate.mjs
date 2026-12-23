@@ -637,9 +637,11 @@ export async function run(options = {}) {
     }
 
     const prevCursor = ledger.cursor,
-          from       = stamp(Math.max(Date.parse(since), ledger.cursor ? Date.parse(ledger.cursor) - OVERLAP_MS : 0));
+          from       = stamp(Math.max(Date.parse(since), ledger.cursor ? Date.parse(ledger.cursor) - OVERLAP_MS : 0)),
+          lastMerge  = new Map();
 
-    // 1. Who merged since the last run. An account enters the ledger only here, so only after the launch.
+    // 1. Who merged since the last run. An account enters the ledger only here, so only after the launch. The
+    // cursor is not moved yet: step 2 decides which of these accounts stay outside the team.
     for (const merge of await source.mergedSince(from, now)) {
         const {id} = merge.user;
 
@@ -647,8 +649,10 @@ export async function run(options = {}) {
             byId.has(id) || byId.set(id, tidy({id}));
             due.add(id);
 
-            if (!ledger.cursor || merge.pull_request.merged_at > ledger.cursor) {
-                ledger.cursor = merge.pull_request.merged_at
+            const mergedAt = merge.pull_request.merged_at;
+
+            if (!lastMerge.has(id) || mergedAt > lastMerge.get(id)) {
+                lastMerge.set(id, mergedAt)
             }
         }
     }
@@ -790,6 +794,16 @@ export async function run(options = {}) {
             if (existing.size > 0) {
                 account.merges = sortMerges([...existing.values()])
             }
+        }
+    }
+
+    // Only a merge whose account the run kept outside the team moves the cursor. A team account's merge reads as a
+    // contributor's to the run's token, so it is only known after step 2.
+    for (const [id, mergedAt] of lastMerge) {
+        const account = byId.get(id);
+
+        if (account && !account.team && (!ledger.cursor || mergedAt > ledger.cursor)) {
+            ledger.cursor = mergedAt
         }
     }
 
