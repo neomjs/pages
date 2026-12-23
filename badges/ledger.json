@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-23T18:11:25Z",
+  "cursor": "2026-12-23T22:11:00Z",
   "accounts": [
     {
       "id": 6301,
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 12,
+      "count": 14,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -485,7 +485,7 @@
           "mergedAt": "2026-12-22T20:27:21Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -507,6 +507,22 @@
           "repo": "neo",
           "number": 24656,
           "mergedAt": "2026-12-23T18:11:25Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24650,
+          "mergedAt": "2026-12-23T21:23:12Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24667,
+          "mergedAt": "2026-12-23T22:11:00Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1078,13 +1094,21 @@
       "logins": [
         "Nano001n"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-23T07:39:48Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24616,
           "mergedAt": "2026-12-23T07:39:48Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-skills",
+          "number": 596,
+          "mergedAt": "2026-12-23T20:53:01Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -1742,7 +1766,7 @@
           "mergedAt": "2026-12-22T20:22:40Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2783,5 +2807,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "50a36be104cbafafbc50bf3e772a35d71e235182425e38b2fa39e5941b26ff0b"
+  "digest": "cd10c7993c1e697098b7816d0396841e754fb146af6a607e17e5048e6be1cacb"
 }
