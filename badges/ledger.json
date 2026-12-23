@@ -2094,7 +2094,7 @@
           "mergedAt": "2026-12-22T09:58:33Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2701,5 +2701,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "ce3dbfa2a287150fac76dd95cb599a8f9d5294d2a017f6e8689e56d1beff1b1f"
+  "digest": "21ef68a942e484c76c78d124b440a4b9468eb24f0f16df3ab7d2af663ba43169"
 }
