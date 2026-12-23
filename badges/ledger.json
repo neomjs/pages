@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-23T13:23:41Z",
+  "cursor": "2026-12-23T18:11:25Z",
   "accounts": [
     {
       "id": 6301,
@@ -291,7 +291,7 @@
           "mergedAt": "2026-12-22T16:47:29Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 11,
+      "count": 12,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -500,6 +500,32 @@
           "number": 24632,
           "mergedAt": "2026-12-23T13:22:28Z",
           "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24656,
+          "mergedAt": "2026-12-23T18:11:25Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "id": 51832944,
+      "logins": [
+        "rajumuke-dev"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-23T14:52:15Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24569,
+          "mergedAt": "2026-12-23T14:52:15Z",
+          "rung": "contributor",
           "sentence": null,
           "sealed": false
         }
@@ -903,7 +929,7 @@
           "mergedAt": "2026-12-22T16:48:11Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1441,7 +1467,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 15,
+      "count": 16,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1520,6 +1546,14 @@
           "repo": "neo",
           "number": 24601,
           "mergedAt": "2026-12-23T13:21:01Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24644,
+          "mergedAt": "2026-12-23T14:26:49Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -2142,7 +2176,7 @@
           "mergedAt": "2026-12-22T18:54:20Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2749,5 +2783,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "bca9db210be0d6349899cb1ccb532a3560508b28f6d5adaae8fdf6437189465b"
+  "digest": "2f9b593052330e1c61a007f5a25328a51242150b4f94c7872726d0c9d9797b1e"
 }
