@@ -671,7 +671,7 @@
           "mergedAt": "2026-12-22T03:17:24Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -679,7 +679,7 @@
           "mergedAt": "2026-12-22T06:22:38Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2032,7 +2032,7 @@
           "mergedAt": "2026-12-22T04:48:41Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2100,7 +2100,7 @@
           "mergedAt": "2026-12-22T04:48:08Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2108,7 +2108,7 @@
           "mergedAt": "2026-12-22T06:22:15Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-brain",
@@ -2116,7 +2116,7 @@
           "mergedAt": "2026-12-22T06:25:40Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2647,5 +2647,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "65904a7d8f67de89e843a7e0f0818f360ffe1d2ee2377c33e3ceb35172bc9470"
+  "digest": "fda66f86babf4e307d7026ef2445b5c3ef19ee8f544b6c6b3e84c09f0dc5907e"
 }
