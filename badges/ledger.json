@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-22T20:27:21Z",
+  "cursor": "2026-12-23T07:41:22Z",
   "accounts": [
     {
       "id": 6301,
@@ -242,6 +242,24 @@
       ],
       "count": 3,
       "firstMerge": "2025-08-16T20:15:28Z"
+    },
+    {
+      "id": 27456325,
+      "logins": [
+        "bgongre"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-23T07:40:32Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24622,
+          "mergedAt": "2026-12-23T07:40:32Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 28709176,
@@ -1012,6 +1030,24 @@
       ],
       "count": 2,
       "firstMerge": "2026-11-16T14:07:22Z"
+    },
+    {
+      "id": 111990242,
+      "logins": [
+        "Nano001n"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-23T07:39:48Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24616,
+          "mergedAt": "2026-12-23T07:39:48Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 112932824,
@@ -2279,6 +2315,24 @@
       "firstMerge": "2026-12-04T21:36:31Z"
     },
     {
+      "id": 222076890,
+      "logins": [
+        "provop"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-23T07:41:22Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24628,
+          "mergedAt": "2026-12-23T07:41:22Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 222207901,
       "logins": [
         "shivakumar777-web"
@@ -2647,5 +2701,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "fda66f86babf4e307d7026ef2445b5c3ef19ee8f544b6c6b3e84c09f0dc5907e"
+  "digest": "ce3dbfa2a287150fac76dd95cb599a8f9d5294d2a017f6e8689e56d1beff1b1f"
 }
