@@ -663,7 +663,7 @@
           "mergedAt": "2026-12-22T00:29:20Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2462,7 +2462,7 @@
           "mergedAt": "2026-12-22T01:14:44Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2584,7 +2584,7 @@
           "mergedAt": "2026-12-22T00:57:38Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2647,5 +2647,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "a89302996a78d26cf6ad9eb2d694ec7da4be84dd7b7824976aa83059870e3ff6"
+  "digest": "65904a7d8f67de89e843a7e0f0818f360ffe1d2ee2377c33e3ceb35172bc9470"
 }
