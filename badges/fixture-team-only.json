@@ -1,0 +1,16 @@
+{
+  "now": "2026-11-21T12:00:00Z",
+  "badgesSince": "2026-11-01T00:00:00Z",
+  "mergePagesSince": null,
+  "optout": [],
+  "ledger": {
+    "cursor": "2026-11-20T10:00:00Z",
+    "accounts": [
+      {"id": 990000101, "logins": ["fixture-existing"], "count": 3, "firstMerge": "2026-10-01T10:00:00Z"}
+    ]
+  },
+  "accounts": [
+    {"id": 990000101, "login": "fixture-existing", "merges": {"count": 3, "first": "2026-10-01T10:00:00Z", "last": "2026-11-18T10:00:00Z"}},
+    {"id": 990000102, "login": "fixture-team-writer", "writer": true, "merges": {"count": 8, "first": "2026-09-01T10:00:00Z", "last": "2026-11-21T09:00:00Z"}}
+  ]
+}
