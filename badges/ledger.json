@@ -591,7 +591,7 @@
           "mergedAt": "2026-12-23T14:52:15Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1636,7 +1636,7 @@
           "mergedAt": "2026-12-23T14:26:49Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2881,5 +2881,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "ef5ddfd039e95ab65dbc77afc2de8459364e207a141a7fb5cd6138b5c9dbff1a"
+  "digest": "99ba86656800669e133b89b2f0874e672f1bb19415bdf7349797b63d17540fa6"
 }
