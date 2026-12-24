@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-24T08:50:13Z",
+  "cursor": "2026-12-24T11:40:57Z",
   "accounts": [
     {
       "id": 6301,
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 18,
+      "count": 20,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -493,7 +493,7 @@
           "mergedAt": "2026-12-23T13:21:27Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -501,7 +501,7 @@
           "mergedAt": "2026-12-23T13:22:28Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -555,6 +555,22 @@
           "repo": "neo",
           "number": 24688,
           "mergedAt": "2026-12-24T08:50:13Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24690,
+          "mergedAt": "2026-12-24T11:03:11Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24692,
+          "mergedAt": "2026-12-24T11:40:57Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1126,7 +1142,7 @@
       "logins": [
         "Nano001n"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-23T07:39:48Z",
       "merges": [
         {
@@ -1143,6 +1159,14 @@
           "mergedAt": "2026-12-23T20:53:01Z",
           "rung": "contributor",
           "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "pages",
+          "number": 292,
+          "mergedAt": "2026-12-24T11:14:34Z",
+          "rung": "contributor",
+          "sentence": "Contributor badge updates now stay quiet when only team changes land, avoiding unnecessary site rebuilds.",
           "sealed": false
         }
       ]
@@ -1227,7 +1251,7 @@
           "mergedAt": "2026-12-23T13:20:36Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1604,7 +1628,7 @@
           "mergedAt": "2026-12-23T13:21:01Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2258,7 +2282,7 @@
           "mergedAt": "2026-12-23T13:21:50Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2484,7 +2508,7 @@
           "mergedAt": "2026-12-23T13:23:41Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2857,5 +2881,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "b766d18336db89282d9b86f9ab879617bfb4f7c1aeb1fc562394186b6d88e9de"
+  "digest": "ef5ddfd039e95ab65dbc77afc2de8459364e207a141a7fb5cd6138b5c9dbff1a"
 }
