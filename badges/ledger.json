@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-23T22:11:00Z",
+  "cursor": "2026-12-24T03:30:41Z",
   "accounts": [
     {
       "id": 6301,
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 14,
+      "count": 16,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -523,6 +523,22 @@
           "repo": "neo",
           "number": 24667,
           "mergedAt": "2026-12-23T22:11:00Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24673,
+          "mergedAt": "2026-12-24T02:06:40Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24680,
+          "mergedAt": "2026-12-24T03:30:41Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -1999,6 +2015,24 @@
       "firstMerge": "2026-12-07T17:13:01Z"
     },
     {
+      "id": 183569012,
+      "logins": [
+        "Gauravchaudhary76"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-24T02:06:00Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24664,
+          "mergedAt": "2026-12-24T02:06:00Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 183808659,
       "logins": [
         "yashh1323"
@@ -2807,5 +2841,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "cd10c7993c1e697098b7816d0396841e754fb146af6a607e17e5048e6be1cacb"
+  "digest": "c7e968d9887471d481a39a74e87f576a31ed77bb83d0b075c608ee16556cf0a3"
 }
