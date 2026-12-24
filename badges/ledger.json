@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-24T11:40:57Z",
+  "cursor": "2026-12-24T18:51:16Z",
   "accounts": [
     {
       "id": 6301,
@@ -420,7 +420,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 20,
+      "count": 22,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -509,7 +509,7 @@
           "mergedAt": "2026-12-23T18:11:25Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -571,6 +571,22 @@
           "repo": "neo",
           "number": 24692,
           "mergedAt": "2026-12-24T11:40:57Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24699,
+          "mergedAt": "2026-12-24T18:45:36Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24700,
+          "mergedAt": "2026-12-24T18:45:55Z",
           "rung": "bronze",
           "sentence": null,
           "sealed": false
@@ -730,7 +746,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 25,
+      "count": 26,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -812,6 +828,14 @@
           "rung": "silver",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24620,
+          "mergedAt": "2026-12-24T18:45:10Z",
+          "rung": "silver",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -868,7 +892,7 @@
       "logins": [
         "radouane-tamouss"
       ],
-      "count": 13,
+      "count": 15,
       "firstMerge": "2026-12-03T01:09:59Z",
       "merges": [
         {
@@ -878,6 +902,22 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24701,
+          "mergedAt": "2026-12-24T17:12:43Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24702,
+          "mergedAt": "2026-12-24T17:13:04Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1142,7 +1182,7 @@
       "logins": [
         "Nano001n"
       ],
-      "count": 3,
+      "count": 5,
       "firstMerge": "2026-12-23T07:39:48Z",
       "merges": [
         {
@@ -1167,6 +1207,22 @@
           "mergedAt": "2026-12-24T11:14:34Z",
           "rung": "contributor",
           "sentence": "Contributor badge updates now stay quiet when only team changes land, avoiding unnecessary site rebuilds.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24706,
+          "mergedAt": "2026-12-24T18:46:15Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-skills",
+          "number": 599,
+          "mergedAt": "2026-12-24T18:51:16Z",
+          "rung": "returning",
+          "sentence": null,
           "sealed": false
         }
       ]
@@ -2881,5 +2937,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "99ba86656800669e133b89b2f0874e672f1bb19415bdf7349797b63d17540fa6"
+  "digest": "44479c2ec4058ba226583528ee6fc636e7211f9b3af52a1396ecfe955451af01"
 }
