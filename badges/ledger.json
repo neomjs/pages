@@ -257,7 +257,7 @@
           "mergedAt": "2026-12-23T07:40:32Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1119,7 +1119,7 @@
           "mergedAt": "2026-12-23T07:39:48Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-skills",
@@ -2460,7 +2460,7 @@
           "mergedAt": "2026-12-23T07:41:22Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2841,5 +2841,5 @@
       "firstMerge": "2026-12-02T08:55:40Z"
     }
   ],
-  "digest": "c7e968d9887471d481a39a74e87f576a31ed77bb83d0b075c608ee16556cf0a3"
+  "digest": "b7e98a73b3cb880a007e0f4e399366152fa5cd8850c8e4f391981f789d12c96c"
 }
