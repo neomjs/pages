@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T10:16:21Z",
+  "cursor": "2026-12-25T14:46:51Z",
   "accounts": [
     {
       "id": 6301,
@@ -344,6 +344,24 @@
       "firstMerge": "2025-10-20T14:45:21Z"
     },
     {
+      "id": 35663834,
+      "logins": [
+        "musaaak"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T11:01:25Z",
+      "merges": [
+        {
+          "repo": "neo-agent-brain",
+          "number": 2572,
+          "mergedAt": "2026-12-25T11:01:25Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 39011904,
       "logins": [
         "Goldloli"
@@ -420,7 +438,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 25,
+      "count": 27,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -565,7 +583,7 @@
           "mergedAt": "2026-12-24T11:03:11Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -573,7 +591,7 @@
           "mergedAt": "2026-12-24T11:40:57Z",
           "rung": "bronze",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -611,6 +629,22 @@
           "repo": "neo",
           "number": 24728,
           "mergedAt": "2026-12-25T10:16:21Z",
+          "rung": "silver",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24763,
+          "mergedAt": "2026-12-25T14:19:15Z",
+          "rung": "silver",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24764,
+          "mergedAt": "2026-12-25T14:46:51Z",
           "rung": "silver",
           "sentence": null,
           "sealed": false
@@ -1020,6 +1054,24 @@
       "firstMerge": "2025-10-05T18:30:31Z"
     },
     {
+      "id": 93763718,
+      "logins": [
+        "TuanChill"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T13:51:24Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24782,
+          "mergedAt": "2026-12-25T13:51:24Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 94641613,
       "logins": [
         "RClaudiuM"
@@ -1086,6 +1138,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-12T01:43:37Z"
+    },
+    {
+      "id": 96981290,
+      "logins": [
+        "muhammadsubhan1212"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T13:50:25Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24788,
+          "mergedAt": "2026-12-25T13:50:25Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 97548378,
@@ -1231,7 +1301,7 @@
           "mergedAt": "2026-12-24T11:14:34Z",
           "rung": "contributor",
           "sentence": "Contributor badge updates now stay quiet when only team changes land, avoiding unnecessary site rebuilds.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1300,6 +1370,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-21T13:23:46Z"
+    },
+    {
+      "id": 116236972,
+      "logins": [
+        "Lazorisnotgood"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T13:50:45Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24794,
+          "mergedAt": "2026-12-25T13:50:45Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 116796824,
@@ -1627,7 +1715,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 16,
+      "count": 17,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1717,6 +1805,14 @@
           "rung": "bronze",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24765,
+          "mergedAt": "2026-12-25T12:27:00Z",
+          "rung": "bronze",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1779,6 +1875,32 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-08T13:09:24Z"
+    },
+    {
+      "id": 148608449,
+      "logins": [
+        "dearlyzin"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-25T14:18:01Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24796,
+          "mergedAt": "2026-12-25T14:18:01Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24801,
+          "mergedAt": "2026-12-25T14:18:49Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 150282703,
@@ -2657,6 +2779,24 @@
       "firstMerge": "2026-11-20T18:18:31Z"
     },
     {
+      "id": 231431996,
+      "logins": [
+        "ze913"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T13:51:04Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24787,
+          "mergedAt": "2026-12-25T13:51:04Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 231433611,
       "logins": [
         "Raghav-dot113"
@@ -2679,6 +2819,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-19T20:36:37Z"
+    },
+    {
+      "id": 234291787,
+      "logins": [
+        "JBQ-FBL"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T13:04:58Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24768,
+          "mergedAt": "2026-12-25T13:04:58Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 234582933,
@@ -2959,7 +3117,25 @@
       ],
       "count": 4,
       "firstMerge": "2026-12-02T08:55:40Z"
+    },
+    {
+      "id": 364624632,
+      "logins": [
+        "moamen-altanahy"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T14:45:29Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24805,
+          "mergedAt": "2026-12-25T14:45:29Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     }
   ],
-  "digest": "b361c9a938d72737ad4adb1f8638cb34c8386d6af826196524ada9491803c856"
+  "digest": "ede3742beb08cfa9e54f6b7437e2ff6ae34de03572cde64831084e53d26f5994"
 }
