@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T18:24:06Z",
+  "cursor": "2026-12-25T19:28:03Z",
   "accounts": [
     {
       "id": 6301,
@@ -348,7 +348,7 @@
       "logins": [
         "musaaak"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T11:01:25Z",
       "merges": [
         {
@@ -357,6 +357,14 @@
           "mergedAt": "2026-12-25T11:01:25Z",
           "rung": "contributor",
           "sentence": "Removed an obsolete tracking token that nothing sends anymore from the session-presence hooks, service API, and shutdown checks, shrinking the tool schema and…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24868,
+          "mergedAt": "2026-12-25T19:28:03Z",
+          "rung": "contributor",
+          "sentence": "If you double-click an event in the calendar on a slow connection and switch to another view before the form is there, the form now stays away, instead of…",
           "sealed": false
         }
       ]
@@ -438,7 +446,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 30,
+      "count": 31,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -599,7 +607,7 @@
           "mergedAt": "2026-12-24T18:45:36Z",
           "rung": "bronze",
           "sentence": "Every class in the `covid` and `sharedcovid` demo apps now opens with an accurate one-line `@summary` description, clearing all 59 remaining JSDoc baseline…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -607,7 +615,7 @@
           "mergedAt": "2026-12-24T18:45:55Z",
           "rung": "bronze",
           "sentence": "anyone who opens the API reference for the \"shared dialogs\" demo now reads in one sentence what each of its five classes does, for example that a dialog can…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -671,6 +679,14 @@
           "mergedAt": "2026-12-25T18:24:06Z",
           "rung": "silver",
           "sentence": "Destroying a mounted toolbar with keyboard navigation enabled now unsubscribes it from the main-thread Navigator instead of leaking its observer and DOM…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24888,
+          "mergedAt": "2026-12-25T18:55:08Z",
+          "rung": "silver",
+          "sentence": "Searching a collection or store across nested properties like `user.name` now matches records in plain collections and Turbo Mode stores just like flat fields.",
           "sealed": false
         }
       ]
@@ -838,7 +854,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -847,6 +863,14 @@
           "mergedAt": "2026-12-25T17:54:23Z",
           "rung": "contributor",
           "sentence": "Calling `select`, `isSelected`, `deselect`, or `toggleSelection` on a Gallery with a record object or a primary key now works reliably instead of failing or…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24897,
+          "mergedAt": "2026-12-25T19:21:58Z",
+          "rung": "contributor",
+          "sentence": "Releasing a calendar event's bottom resize handle before crossing a 15-minute boundary — or dragging an event that starts at the top of the day view — no…",
           "sealed": false
         }
       ]
@@ -953,7 +977,7 @@
           "mergedAt": "2026-12-24T18:45:10Z",
           "rung": "silver",
           "sentence": "Clicking a table row or moving between rows with the arrow keys now notifies your table once with the selected row's data, instead of firing twice.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1332,6 +1356,24 @@
       "firstMerge": "2026-11-11T13:48:07Z"
     },
     {
+      "id": 110662505,
+      "logins": [
+        "Bashamega"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T18:53:47Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24893,
+          "mergedAt": "2026-12-25T18:53:47Z",
+          "rung": "contributor",
+          "sentence": "Resetting a time field — either directly or through a parent form — now applies the new value cleanly, clears dirty/error state, and handles 12-hour strings…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 111210939,
       "logins": [
         "dchaudhari7177"
@@ -1393,7 +1435,7 @@
           "mergedAt": "2026-12-24T18:46:15Z",
           "rung": "contributor",
           "sentence": "Contributors on fresh clones (including macOS, Linux, and Windows) can now run the shorthand commit guard without hitting the missing `ai/` directory error or…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-skills",
@@ -1401,7 +1443,7 @@
           "mergedAt": "2026-12-24T18:51:16Z",
           "rung": "returning",
           "sentence": "When two outside contributors open pull requests for the same curated Engine issue, maintainers now have a clear step-by-step rule for naming one coordinator,…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3245,6 +3287,24 @@
       "firstMerge": "2026-12-08T00:38:57Z"
     },
     {
+      "id": 301678182,
+      "logins": [
+        "aaqilmohamedkt"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T19:22:35Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24860,
+          "mergedAt": "2026-12-25T19:22:35Z",
+          "rung": "contributor",
+          "sentence": "When a calendar's week starts on Monday or Saturday, opening it on an earlier day of the week like Sunday now stays on the current week instead of jumping…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 310428477,
       "logins": [
         "caseylee-TC"
@@ -3355,5 +3415,5 @@
       ]
     }
   ],
-  "digest": "a9bf0acba058bee7fdff67dfb34cb22bd6719b712453948450d1e79e62f7311d"
+  "digest": "9d4d3f6d5a04da4ddbd5de67b56bd63a51321951178dac878f0195054b634aac"
 }
