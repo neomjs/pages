@@ -1,5 +1,6 @@
 {
-  "cursor": "2026-12-25T16:48:37Z",
+  "cursor": "2026-12-25T18:24:06Z",
+  "sentenceRepair": "2026-12-25T18:42:22Z",
   "accounts": [
     {
       "id": 6301,
@@ -230,7 +231,7 @@
           "number": 24132,
           "mergedAt": "2026-12-17T21:52:11Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The Planned box in the Middle Watch example now shows each plan in full, in all three themes and at both the desktop and the small-laptop size, instead of…",
           "sealed": true
         }
       ]
@@ -256,7 +257,7 @@
           "number": 24622,
           "mergedAt": "2026-12-23T07:40:32Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Navigating in-app to an unknown Learn, Release, Blog, Ticket, Discussion, or Pull Request route now clears the sidebar highlight and hides the bottom Next…",
           "sealed": true
         }
       ]
@@ -290,7 +291,7 @@
           "number": 24585,
           "mergedAt": "2026-12-22T16:47:29Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When a Mermaid diagram renders in a workspace that has not built the optional Mermaid bundle yet, the diagram box now clearly shows the URL it tried to load…",
           "sealed": true
         }
       ]
@@ -356,7 +357,7 @@
           "number": 2572,
           "mergedAt": "2026-12-25T11:01:25Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Removed an obsolete tracking token that nothing sends anymore from the session-presence hooks, service API, and shutdown checks, shrinking the tool schema and…",
           "sealed": false
         }
       ]
@@ -438,7 +439,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 29,
+      "count": 30,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -446,7 +447,7 @@
           "number": 24287,
           "mergedAt": "2026-12-14T07:39:13Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Developers creating a new custom theme can now follow one clean command to generate a single-file colour palette with automatic contrast checks, and know…",
           "sealed": true
         },
         {
@@ -454,7 +455,7 @@
           "number": 24278,
           "mergedAt": "2026-12-14T13:44:16Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Developers reading the events and UI guides now see working examples of how click and typing handlers read custom button data and text input values, and a…",
           "sealed": true
         },
         {
@@ -462,7 +463,7 @@
           "number": 24295,
           "mergedAt": "2026-12-14T19:25:22Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Developers now have a clear, accurate guide explaining how to declare backend RPC methods and WebSocket streams in `remotes-api.json` so Neo handles…",
           "sealed": true
         },
         {
@@ -470,7 +471,7 @@
           "number": 24322,
           "mergedAt": "2026-12-16T04:30:00Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Readers can now choose how to send a request from their app and know what to expect when a server sends back an empty response or an error.",
           "sealed": true
         },
         {
@@ -478,7 +479,7 @@
           "number": 24338,
           "mergedAt": "2026-12-16T14:12:12Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "You can now follow the link from the DockLayouts guide to the explanation of which styling rules win, and the bold side note makes it easier to spot when to…",
           "sealed": true
         },
         {
@@ -486,7 +487,7 @@
           "number": 24398,
           "mergedAt": "2026-12-21T10:59:03Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "the Portal's phone-width examples test now waits for every element it measures, and if one is missing it says which, instead of failing with an anonymous error.",
           "sealed": true
         },
         {
@@ -494,7 +495,7 @@
           "number": 24397,
           "mergedAt": "2026-12-22T14:01:05Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Integer record fields now truncate very large or very small JavaScript numbers (like `1e21` or `5e-7`) to their actual integer part instead of silently…",
           "sealed": true
         },
         {
@@ -502,7 +503,7 @@
           "number": 24554,
           "mergedAt": "2026-12-22T20:27:21Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Opening the calendar event editor for an early, late, or overnight event outside the calendar's visible hours now offers the event's own start and end times…",
           "sealed": true
         },
         {
@@ -510,7 +511,7 @@
           "number": 24625,
           "mergedAt": "2026-12-23T13:21:27Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "The button and list examples no longer offer five settings that had no effect when visitors changed them.",
           "sealed": true
         },
         {
@@ -518,7 +519,7 @@
           "number": 24632,
           "mergedAt": "2026-12-23T13:22:28Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "When a component is removed from the page while one of its updates is still in flight, Neo.mjs no longer stores that outdated snapshot on the removed…",
           "sealed": true
         },
         {
@@ -526,7 +527,7 @@
           "number": 24656,
           "mergedAt": "2026-12-23T18:11:25Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "When a tab's title, icon, badge, or close button changes after the tab bar is already drawn, the bar immediately re-measures it and moves overflowing tabs…",
           "sealed": true
         },
         {
@@ -534,7 +535,7 @@
           "number": 24650,
           "mergedAt": "2026-12-23T21:23:12Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Every Neo.mjs API class page in the Portal Docs is now tested across two balanced Playwright suites with worker-error detection active on all 588 classes,…",
           "sealed": true
         },
         {
@@ -542,7 +543,7 @@
           "number": 24667,
           "mergedAt": "2026-12-23T22:11:00Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Anyone writing or debugging browser tests for Neo now has a clear guide explaining how background-thread errors are caught automatically, how to expect an…",
           "sealed": true
         },
         {
@@ -550,7 +551,7 @@
           "number": 24673,
           "mergedAt": "2026-12-24T02:06:40Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "When a Workstation tab bar narrows while an active tab label widens, the E2E test now waits until the tab bar finishes resizing and recalculating its layout…",
           "sealed": true
         },
         {
@@ -558,7 +559,7 @@
           "number": 24680,
           "mergedAt": "2026-12-24T03:30:41Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Windows developers can now compare the file names on both sides of the error message directly with the paths they see on GitHub.",
           "sealed": true
         },
         {
@@ -566,7 +567,7 @@
           "number": 24685,
           "mergedAt": "2026-12-24T08:49:47Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Visitors to the Neo.mjs website can now browse and play the seven newest Neo Stage short films directly in the News Videos list on both desktop and phone…",
           "sealed": true
         },
         {
@@ -574,7 +575,7 @@
           "number": 24688,
           "mergedAt": "2026-12-24T08:50:13Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "When generating the API reference docs fails the size limit or a file write fails, the build now cleans up cleanly without leaving background file writes…",
           "sealed": true
         },
         {
@@ -582,7 +583,7 @@
           "number": 24690,
           "mergedAt": "2026-12-24T11:03:11Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Every core engine class in the generated API reference now opens with a concise one-line description instead of leaving its overview blank.",
           "sealed": true
         },
         {
@@ -590,7 +591,7 @@
           "number": 24692,
           "mergedAt": "2026-12-24T11:40:57Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Eight demo app classes now show a clear one-line description in the API Reference instead of an empty summary, with no change to how any app runs.",
           "sealed": true
         },
         {
@@ -598,7 +599,7 @@
           "number": 24699,
           "mergedAt": "2026-12-24T18:45:36Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Every class in the `covid` and `sharedcovid` demo apps now opens with an accurate one-line `@summary` description, clearing all 59 remaining JSDoc baseline…",
           "sealed": false
         },
         {
@@ -606,7 +607,7 @@
           "number": 24700,
           "mergedAt": "2026-12-24T18:45:55Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "anyone who opens the API reference for the \"shared dialogs\" demo now reads in one sentence what each of its five classes does, for example that a dialog can…",
           "sealed": false
         },
         {
@@ -614,7 +615,7 @@
           "number": 24731,
           "mergedAt": "2026-12-25T07:18:59Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "buttons inside left- or right-docked toolbars now stretch vertically to fit their rotated text and icons instead of spilling out over neighbouring labels.",
           "sealed": false
         },
         {
@@ -622,7 +623,7 @@
           "number": 24732,
           "mergedAt": "2026-12-25T08:06:32Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "If a file takes a method out of its own class and passes it around as a loose function, the check now names that function and its line. Whoever writes their…",
           "sealed": false
         },
         {
@@ -630,7 +631,7 @@
           "number": 24728,
           "mergedAt": "2026-12-25T10:16:21Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "Anyone navigating a Neo.mjs split layout with a keyboard can now Tab straight onto a splitter handle, hear it announced as a resize handle with its current…",
           "sealed": false
         },
         {
@@ -638,7 +639,7 @@
           "number": 24763,
           "mergedAt": "2026-12-25T14:19:15Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "Updating a filter's custom `filterBy` function after creating it now re-filters the collection automatically, and `isDefined`/`isUndefined` filters now work…",
           "sealed": false
         },
         {
@@ -646,7 +647,7 @@
           "number": 24764,
           "mergedAt": "2026-12-25T14:46:51Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "When an app changes the step size of a number field, a value that already fits now stays as it is. Before, 0.6 could turn into 0.5. A value that doesn't fit…",
           "sealed": false
         },
         {
@@ -654,7 +655,7 @@
           "number": 24811,
           "mergedAt": "2026-12-25T15:01:53Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "Clearing or replacing a component's keyboard shortcuts now detaches the old key handler instead of leaving a broken listener behind, and shortcuts whose…",
           "sealed": false
         },
         {
@@ -662,7 +663,15 @@
           "number": 24838,
           "mergedAt": "2026-12-25T16:48:37Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "creating a `Neo.menu.Panel` without `listConfig` no longer crashes, and `items` or `subMenuGap` supplied inside `listConfig` are no longer wiped out during…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24874,
+          "mergedAt": "2026-12-25T18:24:06Z",
+          "rung": "silver",
+          "sentence": "Destroying a mounted toolbar with keyboard navigation enabled now unsubscribes it from the main-thread Navigator instead of leaking its observer and DOM…",
           "sealed": false
         }
       ]
@@ -680,7 +689,7 @@
           "number": 24569,
           "mergedAt": "2026-12-23T14:52:15Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a number on a tab, such as \"3\" for three waiting messages, now stands right beside the tab's name instead of floating above it.",
           "sealed": true
         }
       ]
@@ -812,7 +821,7 @@
           "number": 24812,
           "mergedAt": "2026-12-25T14:57:49Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Contributors running the unit test suite on Windows will now see the workbench examples check pass instead of failing on backslash file paths or Windows…",
           "sealed": false
         }
       ]
@@ -824,6 +833,24 @@
       ],
       "count": 4,
       "firstMerge": "2025-10-08T11:53:38Z"
+    },
+    {
+      "id": 68538240,
+      "logins": [
+        "saaranshgarg1"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T17:54:23Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24851,
+          "mergedAt": "2026-12-25T17:54:23Z",
+          "rung": "contributor",
+          "sentence": "Calling `select`, `isSelected`, `deselect`, or `toggleSelection` on a Gallery with a record object or a primary key now works reliably instead of failing or…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 68702059,
@@ -846,7 +873,7 @@
           "number": 24235,
           "mergedAt": "2026-12-14T01:24:45Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "The examples pages keep featured demos at the top and show recent additions ahead of older ones.",
           "sealed": true
         },
         {
@@ -854,7 +881,7 @@
           "number": 24272,
           "mergedAt": "2026-12-14T01:32:50Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "removing the last open tab no longer throws an error, and switching tabs twice in quick succession no longer makes the highlight under the active tab…",
           "sealed": true
         },
         {
@@ -862,7 +889,7 @@
           "number": 24294,
           "mergedAt": "2026-12-15T17:28:19Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "A rapid second click keeps its own ripple, and a toolbar can disappear without the old animation trying to draw into it.",
           "sealed": true
         },
         {
@@ -870,7 +897,7 @@
           "number": 24335,
           "mergedAt": "2026-12-16T14:17:11Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "You can now tell which fruit the form will submit after you type a partial name, enter an unfamiliar one or clear the field.",
           "sealed": true
         },
         {
@@ -878,7 +905,7 @@
           "number": 24292,
           "mergedAt": "2026-12-17T09:08:16Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Developers now have a dedicated Calendar guide in the Neo.mjs Learn section showing how to wire stores, views, drag/edit settings, and responsive layouts with…",
           "sealed": true
         },
         {
@@ -886,7 +913,7 @@
           "number": 24376,
           "mergedAt": "2026-12-17T23:05:57Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "The Scheduler guide's test no longer fails at random when a bar is caught between two renders; it waits for the bar to be there before measuring it.",
           "sealed": true
         },
         {
@@ -894,7 +921,7 @@
           "number": 24443,
           "mergedAt": "2026-12-22T00:29:20Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "in the Tidewatch planning example, a visit's bar now shows its name, \"North Jetty\", as soon as the name fits, and a single letter only on narrow screens.",
           "sealed": true
         },
         {
@@ -902,7 +929,7 @@
           "number": 24475,
           "mergedAt": "2026-12-22T03:17:24Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "You can type into a search field inside a toolbar, step out of it with the keyboard, and come back to it with Tab; until now only a mouse click brought you…",
           "sealed": true
         },
         {
@@ -910,7 +937,7 @@
           "number": 24508,
           "mergedAt": "2026-12-22T06:22:38Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "the check behind the Tidewatch example now gives the same answer on fast and slow computers, so a failure means that the example is broken and not that the…",
           "sealed": true
         },
         {
@@ -918,7 +945,7 @@
           "number": 24596,
           "mergedAt": "2026-12-22T19:58:18Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "When a browser reloads or closes a page before the local dev server finishes looking up a file, the server now skips opening that file instead of leaking open…",
           "sealed": true
         },
         {
@@ -926,7 +953,7 @@
           "number": 24620,
           "mergedAt": "2026-12-24T18:45:10Z",
           "rung": "silver",
-          "sentence": null,
+          "sentence": "Clicking a table row or moving between rows with the arrow keys now notifies your table once with the selected row's data, instead of firing twice.",
           "sealed": false
         }
       ]
@@ -992,7 +1019,7 @@
           "number": 24286,
           "mergedAt": "2026-12-15T00:33:28Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Developers building a new Neo.mjs app can now follow one guide to build a responsive desktop-and-phone app shell with a left rail on wide screens, a bottom…",
           "sealed": true
         },
         {
@@ -1000,16 +1027,16 @@
           "number": 24701,
           "mergedAt": "2026-12-24T17:12:43Z",
           "rung": "bronze",
-          "sentence": null,
-          "sealed": false
+          "sentence": "Engine behavior stays unchanged across calendar, dialog, drag-and-drop, mixins, and utilities, while bringing 39 methods in line with the project's single…",
+          "sealed": true
         },
         {
           "repo": "neo",
           "number": 24702,
           "mergedAt": "2026-12-24T17:13:04Z",
           "rung": "bronze",
-          "sentence": null,
-          "sealed": false
+          "sentence": "Anyone browsing the API reference or source for the RealWorld demo apps now gets a concise one-line summary at the top of every class explaining what it does,…",
+          "sealed": true
         }
       ]
     },
@@ -1050,7 +1077,7 @@
           "number": 24358,
           "mergedAt": "2026-12-17T13:13:57Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Scrolling or pinching to zoom the OpenStreetMaps example now keeps the toolbar zoom box valid without showing a red step-size error, and no longer snaps…",
           "sealed": true
         }
       ]
@@ -1092,7 +1119,7 @@
       "logins": [
         "TuanChill"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T13:51:24Z",
       "merges": [
         {
@@ -1100,7 +1127,7 @@
           "number": 24782,
           "mergedAt": "2026-12-25T13:51:24Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Trees backed by stores with a custom record ID field now render nested folders, update items on record edits, collapse, expand, and filter cleanly, and store…",
           "sealed": false
         },
         {
@@ -1108,7 +1135,15 @@
           "number": 24825,
           "mergedAt": "2026-12-25T15:46:13Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Debounced methods now coalesce rapid calls and clean up their timers properly in Node.js runtimes instead of firing on every call and leaking timers past…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24861,
+          "mergedAt": "2026-12-25T18:00:13Z",
+          "rung": "contributor",
+          "sentence": "Turning off `resizable` on a grid column header button now removes any active resize handle, cancels an in-progress column resize, and stops further resizing…",
           "sealed": false
         }
       ]
@@ -1150,7 +1185,7 @@
           "number": 24576,
           "mergedAt": "2026-12-22T16:48:11Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When you configure an accordion tree to read item titles, descriptions, or icon classes from custom data field names, leaf icons now appear on initial load…",
           "sealed": true
         }
       ]
@@ -1168,7 +1203,7 @@
           "number": 24318,
           "mergedAt": "2026-12-15T17:57:24Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The instructions now tell readers which script must be installed before they copy the five Kimi hooks, and link directly to the example.",
           "sealed": true
         }
       ]
@@ -1194,7 +1229,7 @@
           "number": 24788,
           "mergedAt": "2026-12-25T13:50:25Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Disabling table cell editing now closes any open cell editor cleanly, removing a row while editing it no longer corrupts the table structure, and destroying…",
           "sealed": false
         },
         {
@@ -1202,7 +1237,7 @@
           "number": 24831,
           "mergedAt": "2026-12-25T16:17:40Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "scrolling the wheel over either plate in the Moduli Space example now smoothly rotates the geodesic aim arrow, and holding Ctrl or Cmd while scrolling zooms…",
           "sealed": false
         }
       ]
@@ -1260,7 +1295,7 @@
           "number": 24273,
           "mergedAt": "2026-12-17T10:04:29Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Opening the examples catalog on a phone now shows the phone-ready examples right away instead of briefly flashing desktop-only controls first, even when a…",
           "sealed": true
         },
         {
@@ -1268,7 +1303,7 @@
           "number": 24368,
           "mergedAt": "2026-12-17T22:08:12Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Examples in the Grid showcase now keep their row-building and formatting helpers cleanly inside their Neo classes instead of floating module functions, while…",
           "sealed": true
         },
         {
@@ -1276,7 +1311,7 @@
           "number": 24389,
           "mergedAt": "2026-12-19T00:04:45Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "the up and down buttons of a number field can no longer set a value that the same field then marks as invalid.",
           "sealed": true
         }
       ]
@@ -1334,7 +1369,7 @@
           "number": 24616,
           "mergedAt": "2026-12-23T07:39:48Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When a map, a chart or a diagram can't load its library, the app now hears about it at once, can say so, and the next try works again.",
           "sealed": true
         },
         {
@@ -1342,7 +1377,7 @@
           "number": 596,
           "mergedAt": "2026-12-23T20:53:01Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Running placement checks while writing tickets, epics, or code reviews now prints only the folder being worked on instead of dumping the entire repository…",
           "sealed": true
         },
         {
@@ -1358,7 +1393,7 @@
           "number": 24706,
           "mergedAt": "2026-12-24T18:46:15Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Contributors on fresh clones (including macOS, Linux, and Windows) can now run the shorthand commit guard without hitting the missing `ai/` directory error or…",
           "sealed": false
         },
         {
@@ -1366,7 +1401,7 @@
           "number": 599,
           "mergedAt": "2026-12-24T18:51:16Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "When two outside contributors open pull requests for the same curated Engine issue, maintainers now have a clear step-by-step rule for naming one coordinator,…",
           "sealed": false
         }
       ]
@@ -1400,7 +1435,7 @@
           "number": 24321,
           "mergedAt": "2026-12-15T18:59:57Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Contributors and CI runners in any timezone can now run the EventEditor localization test suite reliably without false failures caused by their machine's…",
           "sealed": true
         }
       ]
@@ -1434,7 +1469,7 @@
           "number": 24794,
           "mergedAt": "2026-12-25T13:50:45Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "After typing to search and picking an option in a multi-select chip field backed by a shared store, the dropdown now shows all options again instead of…",
           "sealed": false
         }
       ]
@@ -1452,7 +1487,7 @@
           "number": 24359,
           "mergedAt": "2026-12-17T16:25:23Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Double-clicking from one editable table cell to another cell in the same row now reliably closes the first editor and opens the second instead of leaving no…",
           "sealed": true
         },
         {
@@ -1460,7 +1495,7 @@
           "number": 24360,
           "mergedAt": "2026-12-17T17:21:31Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Quick clicks-and-drops and single fast pointer jumps in sortable lists now reorder reliably without throwing errors or leaving a stuck drag copy behind.",
           "sealed": true
         },
         {
@@ -1468,7 +1503,7 @@
           "number": 24587,
           "mergedAt": "2026-12-23T13:20:36Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "on a board with 40 cards, Tab used to stop at the button of every single card. Now it stops at the active card and its button, and at the few buttons of the…",
           "sealed": true
         }
       ]
@@ -1542,7 +1577,7 @@
           "number": 24062,
           "mergedAt": "2026-12-15T20:44:03Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "You can now filter the list to a button style, scroll, and copy the variable you see. If the browser denies clipboard access, the page tells you which copy…",
           "sealed": true
         },
         {
@@ -1550,7 +1585,7 @@
           "number": 24346,
           "mergedAt": "2026-12-17T16:10:06Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Typing a zoom level above 18 into the OpenStreetMaps example now settles back to 18 instead of leaving a mismatched number in the box, while lowering the zoom…",
           "sealed": true
         },
         {
@@ -1558,7 +1593,7 @@
           "number": 24393,
           "mergedAt": "2026-12-19T16:56:16Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "The automatic check of the examples page no longer fails now and then because it counted the cards before they were on screen.",
           "sealed": true
         }
       ]
@@ -1624,7 +1659,7 @@
           "number": 24291,
           "mergedAt": "2026-12-14T11:35:57Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Developers can now test every button status color (`danger`, `warning`, `success`, `info`, or none) live in the Button and Split Button examples and look up…",
           "sealed": true
         },
         {
@@ -1632,7 +1667,7 @@
           "number": 2441,
           "mergedAt": "2026-12-15T13:05:20Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Pull requests whose `Authored by` line wraps the author's name or handle in Markdown formatting (such as backticks, bold, or italics) are now matched to the…",
           "sealed": true
         }
       ]
@@ -1715,7 +1750,7 @@
           "number": 24339,
           "mergedAt": "2026-12-16T12:07:59Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Pressing arrow keys on an empty table, or on a table whose selected row or column was just removed, now safely leaves the selection untouched or moves cleanly…",
           "sealed": true
         }
       ]
@@ -1773,7 +1808,7 @@
           "number": 24293,
           "mergedAt": "2026-12-14T12:37:39Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Gravity Desk simulations can now customize body capacity, tracer count, and trail length through a subclass without shader or buffer mismatches, and reading…",
           "sealed": true
         },
         {
@@ -1781,7 +1816,7 @@
           "number": 24317,
           "mergedAt": "2026-12-15T21:33:43Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "The guide now shows how to propose a booking change, check for overlaps, and let someone confirm or cancel before the room changes.",
           "sealed": true
         },
         {
@@ -1789,7 +1824,7 @@
           "number": 24342,
           "mergedAt": "2026-12-16T11:27:00Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Setting `minWidth: 0` on a Neo component now applies `min-width: 0px` so a flex item can shrink below its content width instead of silently ignoring zero.",
           "sealed": true
         },
         {
@@ -1797,7 +1832,7 @@
           "number": 24361,
           "mergedAt": "2026-12-17T13:23:23Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "When viewing any class in the Neo API Reference, you can now click directly to any ancestor class in its full inheritance chain and jump straight to an…",
           "sealed": true
         },
         {
@@ -1805,7 +1840,7 @@
           "number": 24362,
           "mergedAt": "2026-12-17T14:19:40Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "When reading any class page in the API docs, you can now type to narrow its configs, methods, events, and theme variables right on the page and click category…",
           "sealed": true
         },
         {
@@ -1813,7 +1848,7 @@
           "number": 24369,
           "mergedAt": "2026-12-17T21:37:40Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "The Gantt showcase examples now organize their schedule builders and date formatters cleanly on their Neo classes instead of floating module functions,…",
           "sealed": true
         },
         {
@@ -1821,7 +1856,7 @@
           "number": 24370,
           "mergedAt": "2026-12-17T21:52:38Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Example workbenches now use a registered Neo class (`ConfigFormatter`) instead of standalone helper functions to format live example source and share changed…",
           "sealed": true
         },
         {
@@ -1829,7 +1864,7 @@
           "number": 24396,
           "mergedAt": "2026-12-20T10:10:54Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Automated checks for the Vega button and text-field theme now wait for the field stylesheet to finish loading before measuring sizes, removing spurious test…",
           "sealed": true
         },
         {
@@ -1837,7 +1872,7 @@
           "number": 24600,
           "mergedAt": "2026-12-22T20:00:14Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "After the wind tunnel settles, tilting the wing at Cruise 4° now reports positive lift that rises at High-Lift 12°, and Deep Stall 22° holds a steady STALL…",
           "sealed": true
         },
         {
@@ -1845,7 +1880,7 @@
           "number": 24601,
           "mergedAt": "2026-12-23T13:21:01Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Reading a release, blog post, ticket, pull request, or discussion in the Neo Portal now keeps the \"On this page\" section highlight aligned with where you…",
           "sealed": true
         },
         {
@@ -1853,7 +1888,7 @@
           "number": 24644,
           "mergedAt": "2026-12-23T14:26:49Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "All 53 interactive settings at the top of the API reference class pages now explain what changing them does, including their units, limits, and special values.",
           "sealed": true
         },
         {
@@ -1861,7 +1896,7 @@
           "number": 24765,
           "mergedAt": "2026-12-25T12:27:00Z",
           "rung": "bronze",
-          "sentence": null,
+          "sentence": "Opening the API documentation for the Colors, Legit, or Route demo apps now shows a one-line overview at the top of all 33 class pages instead of a blank…",
           "sealed": false
         }
       ]
@@ -1879,7 +1914,7 @@
           "number": 24385,
           "mergedAt": "2026-12-18T13:24:48Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a number field can now stop at its highest and lowest value when someone clicks the arrows, instead of jumping to the other end.",
           "sealed": true
         }
       ]
@@ -1897,8 +1932,26 @@
           "number": 24344,
           "mergedAt": "2026-12-16T19:39:22Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The Meridian observatory demo behaves and looks the same as before, and anyone extending it can now override its night schedule and helper rules cleanly…",
           "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 145059286,
+      "logins": [
+        "KetanKeshava"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T17:21:18Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24853,
+          "mergedAt": "2026-12-25T17:21:18Z",
+          "rung": "contributor",
+          "sentence": "When a form updates a checkbox group from a list of values, checkboxes omitted from the new list are now unchecked instead of staying checked, while other…",
+          "sealed": false
         }
       ]
     },
@@ -1923,7 +1976,7 @@
           "number": 24826,
           "mergedAt": "2026-12-25T16:17:13Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Filtering or clearing filters on unsorted collections, stores, and tree stores now refreshes alternating value bands immediately so adjacent matching rows…",
           "sealed": false
         }
       ]
@@ -1957,7 +2010,7 @@
           "number": 24796,
           "mergedAt": "2026-12-25T14:18:01Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "An app can now clear a second list of selected items with one call, and toggling a record twice selects it and then deselects it.",
           "sealed": false
         },
         {
@@ -1965,7 +2018,7 @@
           "number": 24801,
           "mergedAt": "2026-12-25T14:18:49Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "In the calendar's year view, the buttons for the next and the previous year now also work when animations are switched off. Before, nothing happened. The page…",
           "sealed": false
         },
         {
@@ -1973,7 +2026,7 @@
           "number": 24804,
           "mergedAt": "2026-12-25T16:35:39Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "refused writes to nested record fields now keep their previous valid values instead of wiping them to `undefined`, and `String`/`Html` record fields now turn…",
           "sealed": false
         }
       ]
@@ -1991,7 +2044,7 @@
           "number": 24784,
           "mergedAt": "2026-12-25T16:35:27Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Updating sorter options like `sortBy`, `useTransformValue`, or `reapplyOnRecordChange` now actually takes effect and re-sorts collections and stores, passing…",
           "sealed": false
         }
       ]
@@ -2045,6 +2098,24 @@
       "firstMerge": "2026-12-09T07:05:11Z"
     },
     {
+      "id": 155525414,
+      "logins": [
+        "xiohoa"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T17:17:28Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24835,
+          "mergedAt": "2026-12-25T17:17:28Z",
+          "rung": "contributor",
+          "sentence": "One of our tests failed now and then on a busy machine, although nothing was broken. It now waits until the page stands still before it presses.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 155570569,
       "logins": [
         "paytida"
@@ -2065,7 +2136,7 @@
           "number": 24316,
           "mergedAt": "2026-12-15T22:27:17Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Currency columns in a data grid now immediately reformat visible rows whenever you change their currency or locale at runtime, and leave blank or invalid…",
           "sealed": true
         }
       ]
@@ -2091,7 +2162,7 @@
           "number": 24229,
           "mergedAt": "2026-12-21T02:17:31Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "You can move through a tree with the arrow keys. Opening a folder waits for its children to load, and a screen reader can tell whether the folder is open.",
           "sealed": true
         }
       ]
@@ -2117,7 +2188,7 @@
           "number": 2523,
           "mergedAt": "2026-12-22T20:22:40Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The background sync test no longer fails randomly on slow CI runners while still proving that an active sync renews its lock past the initial timeout and…",
           "sealed": true
         }
       ]
@@ -2135,7 +2206,7 @@
           "number": 24525,
           "mergedAt": "2026-12-22T12:15:17Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "In a Gantt chart you can now open a task's menu with the keyboard or the mouse, read every link this task has to other tasks, and select or remove exactly the…",
           "sealed": true
         }
       ]
@@ -2209,7 +2280,7 @@
           "number": 24330,
           "mergedAt": "2026-12-15T21:33:07Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The development server stays available on localhost when your machine can’t list its network addresses.",
           "sealed": true
         },
         {
@@ -2217,7 +2288,7 @@
           "number": 24327,
           "mergedAt": "2026-12-15T21:54:44Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Scrolling a nested panel still saves its position when an optional item before it is missing.",
           "sealed": true
         }
       ]
@@ -2363,7 +2434,7 @@
           "number": 24664,
           "mergedAt": "2026-12-24T02:06:00Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "A short tab can now show “New” beside an icon above or below the label without the badge hanging over the edge, even when the page reads right to left.",
           "sealed": true
         }
       ]
@@ -2405,7 +2476,7 @@
           "number": 24303,
           "mergedAt": "2026-12-14T19:43:31Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Markdown links whose URLs include a pair of parentheses (such as Wikipedia article links) now render as complete clickable links instead of cutting off early…",
           "sealed": true
         },
         {
@@ -2413,7 +2484,7 @@
           "number": 24301,
           "mergedAt": "2026-12-14T19:47:29Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Calling `shift()` on a Neo collection or data store now returns the removed first item as documented, instead of returning `undefined`.",
           "sealed": true
         }
       ]
@@ -2459,6 +2530,24 @@
       "firstMerge": "2026-10-02T16:55:39Z"
     },
     {
+      "id": 192698998,
+      "logins": [
+        "KangW1201"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T16:58:35Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24841,
+          "mergedAt": "2026-12-25T16:58:35Z",
+          "rung": "contributor",
+          "sentence": "When a GitHub users grid scrolls and reuses a row for someone without an avatar, full name, or username, those fields now clear cleanly instead of keeping the…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 193328253,
       "logins": [
         "Aadithya-kl"
@@ -2479,7 +2568,7 @@
           "number": 24822,
           "mergedAt": "2026-12-25T15:31:24Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Country lists no longer crash when an entry has no matching flag icon (such as England or custom entries) or when a record's display text is missing or…",
           "sealed": false
         }
       ]
@@ -2545,7 +2634,7 @@
           "number": 24492,
           "mergedAt": "2026-12-22T04:48:41Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "When someone follows an outdated or broken link to a Neo.mjs Learn guide or release note, they now see a clear \"Page not found\" message naming the missing…",
           "sealed": true
         }
       ]
@@ -2571,7 +2660,7 @@
           "number": 24532,
           "mergedAt": "2026-12-22T09:58:33Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a field whose label is hidden now still tells a screen reader its name, and the name stays right when the text changes or an app takes its own name back.…",
           "sealed": true
         },
         {
@@ -2579,7 +2668,7 @@
           "number": 24552,
           "mergedAt": "2026-12-22T12:01:18Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Dragging an appointment onto another day in the month calendar now keeps every event in chronological time order and leaves the calendar scrolled to the month…",
           "sealed": true
         },
         {
@@ -2587,7 +2676,7 @@
           "number": 24597,
           "mergedAt": "2026-12-22T18:54:20Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Someone using the calendar in week or day view can now grab an all-day or multi-day banner on any day it spans and drag it horizontally to another day — the…",
           "sealed": true
         },
         {
@@ -2595,7 +2684,7 @@
           "number": 24629,
           "mergedAt": "2026-12-23T13:21:50Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When you browse the Neo.mjs API Reference, every component and core class now lists all the events it fires—including colon-named drag events like…",
           "sealed": true
         }
       ]
@@ -2621,7 +2710,7 @@
           "number": 24489,
           "mergedAt": "2026-12-22T04:48:08Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a time field and a calendar week now clean up after themselves when they are closed, so an app that opens and closes them all day no longer collects invisible…",
           "sealed": true
         },
         {
@@ -2629,7 +2718,7 @@
           "number": 24500,
           "mergedAt": "2026-12-22T06:22:15Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a slider with a clear button now gets the slider's own height and width, instead of the look of a text field.",
           "sealed": true
         },
         {
@@ -2637,7 +2726,7 @@
           "number": 2500,
           "mergedAt": "2026-12-22T06:25:40Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Tools connected to a live Neo app can now fetch a data record using a numeric ID like `3` instead of failing when a store keeps numeric keys.",
           "sealed": true
         },
         {
@@ -2645,7 +2734,7 @@
           "number": 24599,
           "mergedAt": "2026-12-22T19:59:36Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "developers configuring an accordion tree can now override just one store field mapping (such as the icon field) without losing the default header and text…",
           "sealed": true
         }
       ]
@@ -2687,7 +2776,7 @@
           "number": 24298,
           "mergedAt": "2026-12-14T16:10:54Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Readers following the portfolio tutorial now get instructions that match the empty `projects: []` array created by `npx neo-app@latest --template portfolio`,…",
           "sealed": true
         }
       ]
@@ -2713,7 +2802,7 @@
           "number": 24231,
           "mergedAt": "2026-12-21T21:11:59Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "a clock in a space narrower than its size now stays round, and its hands shrink with it. On a phone the 500 px clock used to be an oval with the minute hand…",
           "sealed": true
         }
       ]
@@ -2771,7 +2860,7 @@
           "number": 24206,
           "mergedAt": "2026-12-14T02:13:27Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Turning off or removing a running Carousel now stops its slideshow timer right away, changing the interval replaces the old timer instead of stacking timers,…",
           "sealed": true
         }
       ]
@@ -2813,7 +2902,7 @@
           "number": 24628,
           "mergedAt": "2026-12-23T07:41:22Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "whoever looks up the segmented button or the value picker can now try it right on its page, by mouse or keyboard, instead of only reading about it.",
           "sealed": true
         },
         {
@@ -2821,7 +2910,7 @@
           "number": 24640,
           "mergedAt": "2026-12-23T13:23:41Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When a `Circle`, `Gallery`, or `Helix` component moves into a second browser window at a different URL path (and back again), its default portraits and…",
           "sealed": true
         }
       ]
@@ -2833,6 +2922,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-13T06:07:30Z"
+    },
+    {
+      "id": 223243138,
+      "logins": [
+        "preetipujari2025"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T17:22:07Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24854,
+          "mergedAt": "2026-12-25T17:22:07Z",
+          "rung": "contributor",
+          "sentence": "If you start the check for code alignment without saying what it should look at, it now tells you that it checked nothing and what to run instead. Before, it…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 223312605,
@@ -2903,7 +3010,7 @@
           "number": 24787,
           "mergedAt": "2026-12-25T13:51:04Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Adding or removing lazy tabs that don't have explicit IDs no longer drops new tabs or removes the wrong tab, and reordering tabs when none is selected no…",
           "sealed": false
         }
       ]
@@ -2945,7 +3052,7 @@
           "number": 24768,
           "mergedAt": "2026-12-25T13:04:58Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Time fields now accept upper bounds like `14:24` or `12:30 AM` without resetting to the end of the day, and changing the step size immediately updates the…",
           "sealed": false
         }
       ]
@@ -3027,7 +3134,7 @@
           "number": 24434,
           "mergedAt": "2026-12-21T23:46:43Z",
           "rung": "returning",
-          "sentence": null,
+          "sentence": "Running `create-app` or `create-app-minimal` with `--agent` now writes `\"useAiClient\": \"development\"` into the new app's `neo-config.json` so a second app…",
           "sealed": true
         }
       ]
@@ -3045,7 +3152,7 @@
           "number": 118,
           "mergedAt": "2026-12-22T01:14:44Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "someone who creates a first Neo.mjs app now finds the four questions the script really asks, the file they really have to open, and a Learn link that leads to…",
           "sealed": true
         }
       ]
@@ -3167,7 +3274,7 @@
           "number": 24448,
           "mergedAt": "2026-12-22T00:57:38Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "Opening the API reference class tree no longer shows a stray \"src\" root at the bottom—the top-level Neo class now sits as the first entry inside the Neo…",
           "sealed": true
         }
       ]
@@ -3209,7 +3316,7 @@
           "number": 24333,
           "mergedAt": "2026-12-15T21:49:19Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "The map tells you whether there were no earthquakes or the data failed to load. You can still move around the map either way.",
           "sealed": true
         }
       ]
@@ -3243,11 +3350,11 @@
           "number": 24805,
           "mergedAt": "2026-12-25T14:45:29Z",
           "rung": "contributor",
-          "sentence": null,
+          "sentence": "When a dropdown field displays options using a field name that happens to match an internal store property like `id` or `keyProperty`, opening the picker now…",
           "sealed": false
         }
       ]
     }
   ],
-  "digest": "f006cea5fb171fc526d47d88b0168a9fbc85b9057fde364816e60818ddc0117c"
+  "digest": "a9bf0acba058bee7fdff67dfb34cb22bd6719b712453948450d1e79e62f7311d"
 }
