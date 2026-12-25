@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T20:08:24Z",
+  "cursor": "2026-12-25T22:05:59Z",
   "accounts": [
     {
       "id": 6301,
@@ -348,7 +348,7 @@
       "logins": [
         "musaaak"
       ],
-      "count": 2,
+      "count": 4,
       "firstMerge": "2026-12-25T11:01:25Z",
       "merges": [
         {
@@ -365,6 +365,22 @@
           "mergedAt": "2026-12-25T19:28:03Z",
           "rung": "contributor",
           "sentence": "If you double-click an event in the calendar on a slow connection and switch to another view before the form is there, the form now stays away, instead of…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24953,
+          "mergedAt": "2026-12-25T21:54:19Z",
+          "rung": "contributor",
+          "sentence": "Make a locked column wider or narrower, and the cells in the middle of the grid stay under their headers. Until now they stood beside them by exactly the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24959,
+          "mergedAt": "2026-12-25T22:05:59Z",
+          "rung": "contributor",
+          "sentence": "If two parts of your app share one store and one of them is a breadcrumb, you can give the breadcrumb another store, or none, and the other part keeps its…",
           "sealed": false
         }
       ]
@@ -384,6 +400,24 @@
       ],
       "count": 1,
       "firstMerge": "2025-10-05T13:22:57Z"
+    },
+    {
+      "id": 40690044,
+      "logins": [
+        "vidit19sharma"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T20:53:38Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24940,
+          "mergedAt": "2026-12-25T20:53:38Z",
+          "rung": "contributor",
+          "sentence": "Replacing a component's keyboard shortcuts after it has been created now wires up the new shortcuts automatically, so closing an email compose dialog with…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 41153851,
@@ -446,7 +480,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 32,
+      "count": 33,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -696,6 +730,14 @@
           "rung": "silver",
           "sentence": "A list that shows only the rows where a field is filled in, or only the rows where it is empty, now gets every row back when that filter is cleared or…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24921,
+          "mergedAt": "2026-12-25T21:29:07Z",
+          "rung": "silver",
+          "sentence": "Code that asks for a handler which no parent has gets \"nobody has it\" as an answer now, instead of a crash in the middle of the search.",
+          "sealed": false
         }
       ]
     },
@@ -862,7 +904,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -879,6 +921,14 @@
           "mergedAt": "2026-12-25T19:21:58Z",
           "rung": "contributor",
           "sentence": "Releasing a calendar event's bottom resize handle before crossing a 15-minute boundary — or dragging an event that starts at the top of the day view — no…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24941,
+          "mergedAt": "2026-12-25T20:54:16Z",
+          "rung": "contributor",
+          "sentence": "Any new example page added to the repository now has to be registered in the Portal's examples catalogue (or explicitly explained in the unlisted baseline),…",
           "sealed": false
         }
       ]
@@ -1270,7 +1320,7 @@
       "logins": [
         "muhammadsubhan1212"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T13:50:25Z",
       "merges": [
         {
@@ -1287,6 +1337,14 @@
           "mergedAt": "2026-12-25T16:17:40Z",
           "rung": "contributor",
           "sentence": "scrolling the wheel over either plate in the Moduli Space example now smoothly rotates the geodesic aim arrow, and holding Ctrl or Cmd while scrolling zooms…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24916,
+          "mergedAt": "2026-12-25T20:53:12Z",
+          "rung": "contributor",
+          "sentence": "a range slider that is set to read-only no longer moves when someone presses the arrow keys, End, or clicks its track. Code can still set its value, and it…",
           "sealed": false
         }
       ]
@@ -1330,6 +1388,24 @@
       ],
       "count": 4,
       "firstMerge": "2025-10-05T17:49:22Z"
+    },
+    {
+      "id": 108483383,
+      "logins": [
+        "MFTTT11"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T21:06:14Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24931,
+          "mergedAt": "2026-12-25T21:06:14Z",
+          "rung": "contributor",
+          "sentence": "An AI agent can now look into a table with 100,000 rows while the app runs, and it gets the rows instead of an error.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 108982468,
@@ -1428,7 +1504,7 @@
       "logins": [
         "Nano001n"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-23T07:39:48Z",
       "merges": [
         {
@@ -1470,6 +1546,14 @@
           "rung": "returning",
           "sentence": "When two outside contributors open pull requests for the same curated Engine issue, maintainers now have a clear step-by-step rule for naming one coordinator,…",
           "sealed": true
+        },
+        {
+          "repo": "pages",
+          "number": 293,
+          "mergedAt": "2026-12-25T20:59:38Z",
+          "rung": "returning",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1867,7 +1951,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 17,
+      "count": 18,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -1964,6 +2048,14 @@
           "mergedAt": "2026-12-25T12:27:00Z",
           "rung": "bronze",
           "sentence": "Opening the API documentation for the Colors, Legit, or Route demo apps now shows a one-line overview at the top of all 33 class pages instead of a blank…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24943,
+          "mergedAt": "2026-12-25T20:54:43Z",
+          "rung": "bronze",
+          "sentence": "When a tree store has `singleExpand` enabled, opening one top-level branch now automatically closes any other open top-level branch, matching how nested…",
           "sealed": false
         }
       ]
@@ -3321,6 +3413,24 @@
       "firstMerge": "2026-11-13T13:55:44Z"
     },
     {
+      "id": 289488408,
+      "logins": [
+        "abhishekbhatt8077-ux"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T21:41:26Z",
+      "merges": [
+        {
+          "repo": "pages",
+          "number": 300,
+          "mergedAt": "2026-12-25T21:41:26Z",
+          "rung": "contributor",
+          "sentence": "Visitors who follow a newly posted contributor badge or merge link before the next scheduled build now see a branded Neo.mjs page explaining the short delay —…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 300829384,
       "logins": [
         "PloneMraz"
@@ -3457,5 +3567,5 @@
       ]
     }
   ],
-  "digest": "17496fdfe0e3d6e207864f898dbb71cc8282250c43fe4df04be188a2ccd2509e"
+  "digest": "3accdeee084ce103838b3c0a96acdf69eba413fdb341bf524a0630712dda00ca"
 }
