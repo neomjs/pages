@@ -366,6 +366,15 @@ if (seoProcess.status !== 0) {
 }
 console.log('Step 10: Completed');
 
+// 11. Verify the generated root page in WebKit, Chromium and Firefox before commit/push
+console.log('Step 11: Verifying the generated root page in WebKit, Chromium and Firefox...');
+const rootPageProcess = spawnSync(process.execPath, [resolve('buildScripts/verifyRootPage.mjs')], { stdio: 'inherit' });
+if (rootPageProcess.status !== 0) {
+    console.error(`'node buildScripts/verifyRootPage.mjs' failed with exit code ${rootPageProcess.status}; nothing was committed or pushed.`);
+    process.exit(1);
+}
+console.log('Step 11: Completed');
+
 console.log('Build process completed.');
 console.log("Please review the changes and then commit and push manually.");
 console.log("Run 'git status' to see the changes.");

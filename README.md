@@ -16,7 +16,7 @@ A deploy serves one `neo.mjs` release and one revision of the conversation corpu
    npm run update-neo-version
    ```
 
-   The script installs the latest `neo.mjs`, reads the conversations and the released notes from the pin, adds the notes that version's engine tag has not released yet, builds `neo.mjs` for GitHub Pages, stages `node_modules/neo.mjs` and prepares the root SEO files. Step 4.1 prints the pin's date, and the corpus head when the pin trails it.
+   The script installs the latest `neo.mjs`, reads the conversations and the released notes from the pin, adds the notes that version's engine tag has not released yet, builds `neo.mjs` for GitHub Pages, stages `node_modules/neo.mjs` and prepares the root SEO files. Step 4.1 prints the pin's date, and the corpus head when the pin trails it. Step 11 then serves the generated tree and loads the root page in WebKit (desktop and iPhone 15), Chromium and Firefox; each load must reach `.neo-viewport` with its loader requests under `/dist/production/`, or the build fails before any commit or push. Install the browser engines once with `npx playwright install chromium firefox webkit`.
 
    When the installed `neo.mjs` is already the latest release, the script stops at step 1 ("neo.mjs is up to date") and never reads the pin. To redeploy with only a moved pin, run `node buildScripts/updateNeoVersion.mjs --force`.
 

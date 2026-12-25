@@ -10,9 +10,10 @@
     "scripts": {
         "enhance-seo": "node buildScripts/enhanceSeo.mjs",
         "sync-learn-spokes": "node buildScripts/updateNeoVersion.mjs --spokes-only",
-        "test": "node --test buildScripts/*.test.mjs",
+        "test": "node --test --test-concurrency=1 buildScripts/*.test.mjs",
         "update-neo-version": "node buildScripts/updateNeoVersion.mjs",
-        "update-neo-version-force": "node buildScripts/updateNeoVersion.mjs --force"
+        "update-neo-version-force": "node buildScripts/updateNeoVersion.mjs --force",
+        "verify-root-page": "node buildScripts/verifyRootPage.mjs"
     },
     "keywords": [],
     "author": "Tobias Uhlig, Nils Dehl",
@@ -23,5 +24,8 @@
     "homepage": "https://neomjs.com/",
     "dependencies": {
         "neo.mjs": "14.2.0"
+    },
+    "devDependencies": {
+        "playwright": "1.65.1"
     }
 }
