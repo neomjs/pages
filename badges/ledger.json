@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T14:46:51Z",
+  "cursor": "2026-12-25T16:48:37Z",
   "accounts": [
     {
       "id": 6301,
@@ -438,7 +438,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 27,
+      "count": 29,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -648,6 +648,22 @@
           "rung": "silver",
           "sentence": null,
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24811,
+          "mergedAt": "2026-12-25T15:01:53Z",
+          "rung": "silver",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24838,
+          "mergedAt": "2026-12-25T16:48:37Z",
+          "rung": "silver",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -780,6 +796,24 @@
           "rung": "contributor",
           "sentence": null,
           "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 66988321,
+      "logins": [
+        "ThePeruCoder"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T14:57:49Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24812,
+          "mergedAt": "2026-12-25T14:57:49Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -1058,13 +1092,21 @@
       "logins": [
         "TuanChill"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T13:51:24Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24782,
           "mergedAt": "2026-12-25T13:51:24Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24825,
+          "mergedAt": "2026-12-25T15:46:13Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -1144,13 +1186,21 @@
       "logins": [
         "muhammadsubhan1212"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T13:50:25Z",
       "merges": [
         {
           "repo": "neo",
           "number": 24788,
           "mergedAt": "2026-12-25T13:50:25Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24831,
+          "mergedAt": "2026-12-25T16:17:40Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -1861,6 +1911,24 @@
       "firstMerge": "2026-12-06T03:27:28Z"
     },
     {
+      "id": 147264942,
+      "logins": [
+        "yashhbeladiya"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T16:17:13Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24826,
+          "mergedAt": "2026-12-25T16:17:13Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 147291273,
       "logins": [
         "srikanth-s2003"
@@ -1881,7 +1949,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -1896,6 +1964,32 @@
           "repo": "neo",
           "number": 24801,
           "mergedAt": "2026-12-25T14:18:49Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24804,
+          "mergedAt": "2026-12-25T16:35:39Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "id": 148764141,
+      "logins": [
+        "sarthakdev143"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T16:35:27Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24784,
+          "mergedAt": "2026-12-25T16:35:27Z",
           "rung": "contributor",
           "sentence": null,
           "sealed": false
@@ -2371,6 +2465,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-28T12:03:24Z"
+    },
+    {
+      "id": 193348165,
+      "logins": [
+        "OussamaBouali88"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T15:31:24Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24822,
+          "mergedAt": "2026-12-25T15:31:24Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 193638771,
@@ -3137,5 +3249,5 @@
       ]
     }
   ],
-  "digest": "ede3742beb08cfa9e54f6b7437e2ff6ae34de03572cde64831084e53d26f5994"
+  "digest": "f006cea5fb171fc526d47d88b0168a9fbc85b9057fde364816e60818ddc0117c"
 }
