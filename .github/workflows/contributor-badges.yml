@@ -19,10 +19,15 @@ on:
         description: Recount every account, not only those with a new merge
         type: boolean
         default: false
+      dry:
+        description: Read and log only, with nothing committed and no site build
+        type: boolean
+        default: false
 
 permissions:
-  contents: write  # the commit under badges/
-  pages: write     # the build request, when the push started no build
+  contents: write       # the commit under badges/
+  pull-requests: read   # the reviews of an outside merge in this repository
+  pages: write          # the build request, when the push started no build
 
 concurrency:
   group: contributor-badges
@@ -59,12 +64,14 @@ jobs:
       - name: Write the folders
         working-directory: site
         env:
+          DRY: ${{ inputs.dry == true }}
           FULL: ${{ inputs.full == true || github.event.schedule == '17 3 * * *' }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node badges/generate.mjs --neo ../neo $([ "$FULL" = true ] && echo --full)
+        run: node badges/generate.mjs --neo ../neo $([ "$FULL" = true ] && echo --full) $([ "$DRY" = true ] && echo --dry)
 
       - name: Commit what changed
         id: commit
+        if: inputs.dry != true
         working-directory: site
         run: |
           git add --all

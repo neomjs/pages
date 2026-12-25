@@ -10,8 +10,8 @@
  * so it reads a member's pull request as a contributor's.
  *
  *     node badges/generate.mjs --neo <engine checkout> [--full]
- *         The scheduled run. It reads GitHub (GITHUB_TOKEN raises the limits) and rewrites every folder under
- *         badges/ and the ledger. --full recounts every account, not only those with a new merge.
+ *         The scheduled run. It reads GitHub (GITHUB_TOKEN raises the limits and is needed to read reviews) and rewrites
+ *         every folder under badges/ and the ledger. --full recounts every account, not only those with a new merge.
  *
  *     node badges/generate.mjs --neo <engine checkout> --dry --fixture badges/fixture.json [--out <dir>] [--sheet]
  *         Renders a fixture without the network into <dir>, a temporary folder by default. badges/ is not touched.
@@ -51,6 +51,20 @@ const here          = path.dirname(fileURLToPath(import.meta.url)),
       OVERLAP_MS    = 3600000,  // search indexes a merge late, so a run re-reads the hour before the newest it knows
       FOLDER        = /^[a-z\d][a-z\d-]{0,38}-\d+$/,
       MERGE_FOLDER  = /^[a-z\d][a-z\d-]{0,38}-\d+\/[a-z\d](?:[a-z\d._-]*[a-z\d])?-[1-9]\d*$/,
+      // GraphQL, unlike REST, says whether a review's author can push to the repository
+      REVIEWS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
+          repository(owner: $owner, name: $name) {
+              pullRequest(number: $number) {
+                  reviews(first: 100, after: $cursor) {
+                      pageInfo {hasNextPage endCursor}
+                      nodes {
+                          state body submittedAt createdAt authorCanPushToRepository
+                          author {__typename login ... on User {databaseId} ... on Bot {databaseId}}
+                      }
+                  }
+              }
+          }
+      }`,
       stamp         = time => `${new Date(time).toISOString().slice(0, 19)}Z`,
       defaultWarn   = text => console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: '}${text}`);
 
@@ -71,8 +85,8 @@ export function repoOf(merge) {
 
 /**
  * @summary GitHub's public record. Searches are spaced so that a run stays under the search limit.
- * @param {String} [token] Raises the rate limits; the record itself is public. `canWrite` needs one that may read
- * collaborator permissions on the target repository
+ * @param {String} [token] Raises the rate limits, and reading a thread's reviews needs one. `canWrite` needs one that
+ * may read collaborator permissions on the target repository
  * @param {Object} [options]
  * @param {Function} [options.fetch=globalThis.fetch] Fetch implementation (overridable in unit tests)
  * @param {Function} [options.warn=defaultWarn] Warning sink
@@ -121,6 +135,57 @@ export function githubSource(token, {fetch: fetchImpl = globalThis.fetch, warn =
                 return items
             }
         }
+    }
+
+    /**
+     * @summary Every review of one pull request in the shape of a REST review, plus `canPush`. An incomplete answer ends
+     * the run: a thread read as empty would seal a page without its sentence.
+     * @param {String} repo Repository name within the organisation
+     * @param {Number} number Pull request number
+     * @returns {Promise<Object[]>}
+     */
+    async function reviewsOf(repo, number) {
+        const reviews = [];
+        let   cursor  = null;
+
+        do {
+            const response = await fetchImpl('https://api.github.com/graphql', {
+                body   : JSON.stringify({query: REVIEWS_QUERY, variables: {owner: ORG, name: repo, number, cursor}}),
+                headers: {...headers, 'Content-Type': 'application/json'},
+                method : 'POST'
+            });
+
+            if (!response.ok) {
+                throw Object.assign(new Error(`GitHub answered ${response.status} to /graphql`), {status: response.status})
+            }
+
+            const {data, errors} = await response.json(),
+                  connection     = data?.repository?.pullRequest?.reviews;
+
+            // A pull request that no longer answers has no thread, as REST's 404 says for its comments
+            if (!connection && errors?.length > 0 && errors.every(error => error.type === 'NOT_FOUND')) {
+                return []
+            }
+
+            if (errors || !connection) {
+                throw new Error(`GitHub listed no reviews of ${ORG}/${repo}#${number} (${errors?.[0]?.message ?? 'no data'}): nothing is written.`)
+            }
+
+            for (const {state, body, submittedAt, createdAt, author, authorCanPushToRepository} of connection.nodes) {
+                reviews.push({
+                    state,
+                    body,
+                    submitted_at: submittedAt,
+                    created_at  : createdAt,
+                    user        : author && {login: author.login, id: author.databaseId, type: author.__typename},
+                    canPush     : authorCanPushToRepository
+                })
+            }
+
+            cursor = connection.pageInfo.hasNextPage ? connection.pageInfo.endCursor : null
+        } while (cursor);
+
+        return reviews
     }
 
     async function checkPermission(fullName, login) {
@@ -247,19 +312,20 @@ export function githubSource(token, {fetch: fetchImpl = globalThis.fetch, warn =
                 throw error
             }
         },
-        // Reviews and issue comments of one pull request, used only for unsealed merge rows inside the sentence window.
+        // Reviews and issue comments of one pull request, read for merge rows inside the sentence window and once by the
+        // sentence repair.
         thread     : async (repo, number) => {
-            const encoded  = encodeURIComponent(repo),
-                  reviews  = await paginate(`/repos/${ORG}/${encoded}/pulls/${number}/reviews`),
-                  comments = await paginate(`/repos/${ORG}/${encoded}/issues/${number}/comments`);
+            const reviews  = await reviewsOf(repo, number),
+                  comments = await paginate(`/repos/${ORG}/${encodeURIComponent(repo)}/issues/${number}/comments`);
 
-            return {reviews: reviews ?? [], comments: comments ?? []}
+            return {reviews, comments: comments ?? []}
         }
     }
 }
 
 /**
- * @summary The same reads from a fixture object, for a run without the network.
+ * @summary The same reads from a fixture object, for a run without the network. A review that states no `canPush` gets
+ * it from the writer lists, and `stats` counts the thread and per-repository permission requests.
  * @param {Object[]} accounts `{id, login, type, association, unsearchable, writer, merges}` where `merges` is either
  * `{count, first, last, team}` or an explicit list of `{repo, number, mergedAt, association, title, body, reviews, comments}`
  * @param {Object} [extra]
@@ -269,10 +335,23 @@ export function githubSource(token, {fetch: fetchImpl = globalThis.fetch, warn =
  * @returns {Object} `{account, canWrite, mergedSince, mergesOf, stats, thread}`
  */
 export function fixtureSource(accounts, {threads = {}, writers = [], writersByRepo = {}} = {}) {
-    const stats         = {threadRequests: 0},
+    const stats         = {permissionRequests: 0, threadRequests: 0},
           globalWriters = new Set(writers.map(login => login.toLowerCase())),
           repoWriters   = new Map(Object.entries(writersByRepo).map(([repo, list]) => [repo.toLowerCase(), new Set(list.map(login => login.toLowerCase()))])),
           threadLookup  = new Map(Object.entries(threads).map(([key, value]) => [key.toLowerCase(), value]));
+
+    /**
+     * @summary Whether the writer lists grant `login` write access to `repo` (any repository without one).
+     */
+    const mayWrite = (login, repo) => {
+        const lower = String(login || '').toLowerCase();
+
+        if (repo && repoWriters.has(repo.toLowerCase())) {
+            return repoWriters.get(repo.toLowerCase()).has(lower)
+        }
+
+        return globalWriters.has(lower) || Boolean(accounts.find(candidate => candidate.login.toLowerCase() === lower)?.writer)
+    };
 
     const makeItem = (account, {repo = 'neo', number, mergedAt, association = account.association ?? 'CONTRIBUTOR', title = '', body = ''}) => ({
         author_association: association,
@@ -326,13 +405,9 @@ export function fixtureSource(accounts, {threads = {}, writers = [], writersByRe
     return {
         account : async id => accounts.find(account => account.id === id) ?? null,
         canWrite: async (login, repo = null) => {
-            const lower = String(login || '').toLowerCase();
+            repo && stats.permissionRequests++;
 
-            if (repo && repoWriters.has(repo.toLowerCase())) {
-                return repoWriters.get(repo.toLowerCase()).has(lower)
-            }
-
-            return globalWriters.has(lower) || Boolean(accounts.find(candidate => candidate.login.toLowerCase() === lower)?.writer)
+            return mayWrite(login, repo)
         },
         mergedSince: async (from, to) => accounts.flatMap(account => {
             if (Array.isArray(account.merges)) {
@@ -356,9 +431,10 @@ export function fixtureSource(accounts, {threads = {}, writers = [], writersByRe
         thread     : async (repo, number) => {
             stats.threadRequests++;
 
-            const entry = threadLookup.get(`${String(repo).toLowerCase()}#${number}`);
+            const entry   = threadLookup.get(`${String(repo).toLowerCase()}#${number}`),
+                  reviews = (entry?.reviews ?? []).map(review => ({canPush: mayWrite(review.user?.login, repo), ...review}));
 
-            return {reviews: entry?.reviews ?? [], comments: entry?.comments ?? []}
+            return {reviews, comments: entry?.comments ?? []}
         }
     }
 }
@@ -367,7 +443,9 @@ export function fixtureSource(accounts, {threads = {}, writers = [], writersByRe
  * @summary Resolves the latest valid `In plain words:` sentence from an independent account with write access to
  * `repo`, across submitted non-dismissed reviews and issue comments of a pull request. Ignores bots, accounts without
  * a numeric id, the pull request author (matched by stable numeric account id even if they later gain write access),
- * and accounts without write access to `repo`; refuses sentences containing addresses or placeholders.
+ * and accounts without write access to `repo`; refuses sentences containing addresses or placeholders. A review's
+ * `canPush` settles that access, one that is `true` also settles it for its author's comments, and
+ * `source.canWrite` answers the rest.
  * @param {Object} options
  * @param {Number} options.authorId Stable numeric GitHub account id of the pull request author
  * @param {String} options.repo Repository name within the organisation
@@ -382,6 +460,7 @@ export async function resolveThreadSentence({authorId, repo, number, source, war
     }
 
     const {reviews = [], comments = []} = (await source.thread(repo, number)) ?? {},
+          pushers                       = new Set(reviews.filter(review => review?.canPush === true).map(review => review.user?.id)),
           candidates                    = [];
 
     for (const [order, review] of reviews.entries()) {
@@ -392,7 +471,7 @@ export async function resolveThreadSentence({authorId, repo, number, source, war
         const raw = extractPlainWords(review?.body);
 
         if (raw !== null) {
-            candidates.push({kind: 0, order, raw, time: review.submitted_at || review.created_at || '', user: review.user})
+            candidates.push({kind: 0, order, raw, time: review.submitted_at || review.created_at || '', user: review.user, canPush: review.canPush})
         }
     }
 
@@ -400,7 +479,7 @@ export async function resolveThreadSentence({authorId, repo, number, source, war
         const raw = extractPlainWords(comment?.body);
 
         if (raw !== null) {
-            candidates.push({kind: 1, order, raw, time: comment.created_at || comment.updated_at || '', user: comment.user})
+            candidates.push({kind: 1, order, raw, time: comment.created_at || comment.updated_at || '', user: comment.user, canPush: pushers.has(comment.user?.id) || undefined})
         }
     }
 
@@ -419,7 +498,7 @@ export async function resolveThreadSentence({authorId, repo, number, source, war
             continue
         }
 
-        if (!await source.canWrite(login, repo)) {
+        if (!(candidate.canPush ?? await source.canWrite(login, repo))) {
             continue
         }
 
@@ -451,11 +530,11 @@ export {seal};
 
 /**
  * @summary Brings a ledger into its written shape: accounts by id, merge rows chronologically, fields in one order.
- * @param {Object} ledger `{cursor, accounts}`
+ * @param {Object} ledger `{cursor, sentenceRepair, accounts}`
  * @returns {Object}
  */
-export function shape({cursor = null, accounts = []}) {
-    return {cursor, accounts: [...accounts].map(tidy).sort((a, b) => a.id - b.id)}
+export function shape({cursor = null, sentenceRepair = null, accounts = []}) {
+    return {cursor, ...(sentenceRepair && {sentenceRepair}), accounts: [...accounts].map(tidy).sort((a, b) => a.id - b.id)}
 }
 
 /**
@@ -603,6 +682,8 @@ export async function run(options = {}) {
           // again. What GitHub cannot give back goes with it: an earlier login, and the standing an account held
           // before it joined the team. A fixture is sealed unless it says `sealed: false`.
           sealed = fixture ? fixture.sealed !== false : stored.digest === seal(ledger),
+          // A ledger without sentenceRepair owes one read of every row without a sentence; a fixture says so with null
+          repair = fixture ? stored.sentenceRepair === null : !stored.sentenceRepair,
           optout = admitOptout(() => fixture ? fixture.optout : JSON.parse(fs.readFileSync(path.join(here, 'optout.json'), 'utf8'))),
           source = options.source ?? (fixture
               ? fixtureSource(fixture.accounts, {threads: fixture.threads, writers: fixture.writers, writersByRepo: fixture.writersByRepo})
@@ -808,29 +889,42 @@ export async function run(options = {}) {
     }
 
     // 2b. Refresh sentences for eligible unsealed merge rows strictly inside the open window, and seal once expired.
-    // Expired, sealed, or cutover-ineligible rows are never read from GitHub, even on first sight after expiry or --full.
+    // Cutover-ineligible rows are never read from GitHub; expired and sealed ones only by the sentence repair, which
+    // reads each eligible row without a sentence once.
     if (mergePagesSince !== null) {
         for (const account of byId.values()) {
             for (const row of account.merges ?? []) {
-                if (row.sealed || !hasMergePage(row.mergedAt, mergePagesSince)) {
+                const repairing = repair && row.sentence === null;
+
+                if ((row.sealed && !repairing) || !hasMergePage(row.mergedAt, mergePagesSince)) {
                     continue
                 }
 
-                const mergedMs = Date.parse(row.mergedAt);
+                const mergedMs = Date.parse(row.mergedAt),
+                      expired  = !Number.isFinite(mergedMs) || nowMs >= mergedMs + sentenceWindowMs;
 
-                if (!Number.isFinite(mergedMs) || nowMs >= mergedMs + sentenceWindowMs) {
-                    row.sealed = true;
-                    continue
+                if (!expired || repairing) {
+                    const sentence = await resolveThreadSentence({
+                        authorId: account.id,
+                        number  : row.number,
+                        repo    : row.repo,
+                        source,
+                        warn
+                    });
+
+                    if (sentence && sentence !== row.sentence) {
+                        log(`Merge ${row.repo}#${row.number}: ${sentence}`)
+                    }
+
+                    row.sentence = sentence
                 }
 
-                row.sentence = await resolveThreadSentence({
-                    authorId: account.id,
-                    number  : row.number,
-                    repo    : row.repo,
-                    source,
-                    warn
-                })
+                row.sealed ||= expired
             }
+        }
+
+        if (repair) {
+            ledger.sentenceRepair = now
         }
     }
 
@@ -909,7 +1003,7 @@ export async function run(options = {}) {
         }
     }
 
-    const written = shape({accounts: [...byId.values()], cursor: ledger.cursor}),
+    const written = shape({accounts: [...byId.values()], cursor: ledger.cursor, sentenceRepair: ledger.sentenceRepair}),
           root    = !dry ? here : options.out ? path.resolve(options.out) : fs.mkdtempSync(path.join(os.tmpdir(), 'neo-badges-'));
 
     if (dry) {
@@ -944,7 +1038,10 @@ export async function run(options = {}) {
         fs.writeFileSync(path.join(root, 'sheet.html'), renderSheet([...folders.keys()]))
     }
 
-    log(`${folders.size} folders (${mergePages} merge pages) for ${written.accounts.length} accounts in the ledger, ${due.size} recounted, merges read from ${from}${dry ? `\n${root}` : ''}`);
+    const rows    = written.accounts.flatMap(account => account.merges ?? []),
+          carried = rows.filter(row => row.sentence).length;
+
+    log(`${folders.size} folders (${mergePages} merge pages) for ${written.accounts.length} accounts in the ledger, ${due.size} recounted, merges read from ${from}, ${carried} of ${rows.length} merge rows carry a sentence${dry ? `\n${root}` : ''}`);
 
     return {folders: folders.size, ledger: sealedLedger, mergePages, root, source, warnings}
 }

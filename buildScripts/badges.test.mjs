@@ -55,6 +55,34 @@ function withTempDir(fn) {
         .finally(() => fs.rmSync(dir, {force: true, recursive: true}))
 }
 
+/**
+ * @summary A `fetch` response as `githubSource` reads one.
+ */
+function jsonResponse(status, data) {
+    return {ok: status >= 200 && status < 300, status, json: async () => data}
+}
+
+/**
+ * @summary One page of GitHub's GraphQL answer for the reviews of a pull request.
+ */
+function reviewPage(nodes, {endCursor = null, hasNextPage = false} = {}) {
+    return jsonResponse(200, {data: {repository: {pullRequest: {reviews: {pageInfo: {endCursor, hasNextPage}, nodes}}}}})
+}
+
+/**
+ * @summary One review node of that answer; `user` null stands for a deleted account.
+ */
+function reviewNode(user, body, canPush) {
+    return {
+        state                    : 'APPROVED',
+        body,
+        submittedAt              : '2026-11-26T09:50:00Z',
+        createdAt                : '2026-11-26T09:45:00Z',
+        authorCanPushToRepository: canPush,
+        author                   : user && {__typename: user.type, databaseId: user.id, login: user.login}
+    }
+}
+
 test('existing badges/ledger.json stays validly sealed after adding optional merges support', () => {
     const stored = JSON.parse(fs.readFileSync(path.join(ROOT, 'badges/ledger.json'), 'utf8'));
 
@@ -787,13 +815,8 @@ test('opted-out account gets no merge page and triggers zero thread requests; ma
 });
 
 test('RA-1: githubSource requires PR-repository write proof (never substitutes Pages on 403) and excludes PR author by stable id even when now a writer', async () => {
-    const jsonResponse = (status, data) => ({
-        ok  : status >= 200 && status < 300,
-        status,
-        json: async () => data
-    });
-
-    // 1. Production githubSource: target-repo 403 must NOT fall back to neomjs/pages write grant
+    // 1. Production githubSource: target-repo 403 must NOT fall back to neomjs/pages write grant. A comment with no
+    // review to vouch for its author still takes the permission read
     const calls403 = [],
           warns403 = [];
 
@@ -804,12 +827,12 @@ test('RA-1: githubSource requires PR-repository write proof (never substitutes P
 
             calls403.push(pathname);
 
-            if (pathname === '/repos/neomjs/neo/pulls/801/reviews') {
-                return jsonResponse(200, [{state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, body: 'In plain words: Should not publish on 403.'}])
+            if (pathname === '/graphql') {
+                return reviewPage([])
             }
 
             if (pathname === '/repos/neomjs/neo/issues/801/comments') {
-                return jsonResponse(200, [])
+                return jsonResponse(200, [{created_at: '2026-11-26T09:50:00Z', user: WRITER_1, body: 'In plain words: Should not publish on 403.'}])
             }
 
             if (pathname === '/repos/neomjs/neo/collaborators/neo-opus-grace/permission') {
@@ -827,6 +850,7 @@ test('RA-1: githubSource requires PR-repository write proof (never substitutes P
     const sentence403 = await resolveThreadSentence({authorId: 906, number: 801, repo: 'neo', source: source403, warn: text => warns403.push(text)});
 
     assert.equal(sentence403, null);
+    assert.ok(calls403.includes('/repos/neomjs/neo/collaborators/neo-opus-grace/permission'));
     assert.ok(!calls403.some(pathname => pathname.startsWith('/repos/neomjs/pages/')), `must not query Pages permissions on target-repo 403: ${calls403.join(', ')}`);
     assert.ok(warns403.some(line => line.includes('neomjs/neo') && line.includes('403')));
 
@@ -842,9 +866,10 @@ test('RA-1: githubSource requires PR-repository write proof (never substitutes P
         fetch: async url => {
             const pathname = new URL(url).pathname;
 
-            if (pathname === '/repos/neomjs/neo/pulls/802/reviews') {
-                return jsonResponse(200, [
-                    {state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, body: 'In plain words: Independent writer sentence wins.'}
+            if (pathname === '/graphql') {
+                return reviewPage([
+                    reviewNode(WRITER_1, 'In plain words: Independent writer sentence wins.', true),
+                    reviewNode({id: 906, login: 'author-now-writer', type: 'User'}, 'In plain words: Author review attempt.', true)
                 ])
             }
 
@@ -1179,4 +1204,233 @@ test('RA-4: incomplete search omitting an earlier merge reconciles known rows or
         assert.equal(b3.ledger.accounts[0].merges[0].rung, 'returning');
         assert.equal(metaContent(htmlB3, 'og:image'), 'https://neomjs.com/badges/share-returning.png');
     });
+});
+
+test('#294 AC-2: a review states whether its author can push, so neither answer costs a permission request', async () => {
+    await withTempDir(async out => {
+        const merge   = (number, user, canPush, text) => ({
+                  repo    : 'neo',
+                  number,
+                  mergedAt: '2026-11-26T10:00:00Z',
+                  reviews : [{state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user, canPush, body: `In plain words: ${text}`}]
+              }),
+              account = {id: 910, login: 'ivy', merges: [merge(1, WRITER_1, true, 'The flag alone proves access.'), merge(2, WRITER_2, false, 'A reviewer who cannot push.')]},
+              // The writer list says the opposite of both flags, so only the flags explain the pages
+              source  = fixtureSource([account], {writers: ['neo-gpt-emmy']});
+
+        await run({
+            dry    : true,
+            log    : () => {},
+            neo    : NEO_ROOT,
+            out,
+            source,
+            warn   : () => {},
+            fixture: {
+                now            : '2026-11-26T12:00:00Z',
+                badgesSince    : '2026-11-01T00:00:00Z',
+                mergePagesSince: '2026-11-25T00:00:00Z',
+                optout         : [],
+                ledger         : {cursor: null, accounts: []},
+                accounts       : [account]
+            }
+        });
+
+        assert.equal(headingText(fs.readFileSync(path.join(out, 'ivy-910/neo-1/index.html'), 'utf8')), 'The flag alone proves access.');
+        assert.equal(headingText(fs.readFileSync(path.join(out, 'ivy-910/neo-2/index.html'), 'utf8')), neutralMergeTitle('neo', 2));
+        assert.equal(source.stats.permissionRequests, 0);
+    });
+
+    // A source that states no flag is asked for the permission
+    let asked = 0;
+
+    const unflagged = {
+        canWrite: async () => { asked++; return true },
+        thread  : async () => ({reviews: [{state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, body: 'In plain words: Asked for.'}]})
+    };
+
+    assert.equal(await resolveThreadSentence({authorId: 910, number: 3, repo: 'neo', source: unflagged}), 'Asked for.');
+    assert.equal(asked, 1);
+});
+
+test('#294 AC-3: a comment counts on its author\'s flagged review alone; a 403 refuses any other account\'s line', async () => {
+    const calls    = [],
+          warns    = [],
+          comments = {
+              804: [{created_at: '2026-11-26T10:00:00Z', user: WRITER_1, body: 'In plain words: The later comment wins.'}],
+              805: [{created_at: '2026-11-26T10:00:00Z', user: WRITER_2, body: 'In plain words: Not provably a writer.'}]
+          },
+          source = githubSource('test-token', {
+              warn : text => warns.push(text),
+              fetch: async url => {
+                  const pathname = new URL(url).pathname,
+                        number   = pathname.match(/^\/repos\/neomjs\/neo\/issues\/(\d+)\/comments$/)?.[1];
+
+                  calls.push(pathname);
+
+                  if (pathname === '/graphql') {
+                      return reviewPage([reviewNode(WRITER_1, 'In plain words: From the review.', true)])
+                  }
+
+                  if (number) {
+                      return jsonResponse(200, comments[number])
+                  }
+
+                  if (pathname === '/repos/neomjs/neo/collaborators/neo-gpt-emmy/permission') {
+                      return jsonResponse(403, {message: 'Must have push access to view repository collaborators.'})
+                  }
+
+                  if (pathname === '/repos/neomjs/pages/collaborators/neo-gpt-emmy/permission') {
+                      return jsonResponse(200, {permission: 'write'})
+                  }
+
+                  throw new Error(`Unexpected URL: ${pathname}`)
+              }
+          });
+
+    assert.equal(await resolveThreadSentence({authorId: 911, number: 804, repo: 'neo', source}), 'The later comment wins.');
+    assert.ok(!calls.some(pathname => pathname.includes('/collaborators/')), `expected no permission request: ${calls.join(', ')}`);
+
+    // The other account's later line is refused, which leaves the reviewer's own
+    assert.equal(await resolveThreadSentence({authorId: 911, number: 805, repo: 'neo', source}), 'From the review.');
+    assert.ok(calls.includes('/repos/neomjs/neo/collaborators/neo-gpt-emmy/permission'));
+    assert.ok(!calls.some(pathname => pathname.startsWith('/repos/neomjs/pages/')), `must not query Pages permissions on target-repo 403: ${calls.join(', ')}`);
+    assert.ok(warns.some(line => line.includes('neomjs/neo') && line.includes('403')));
+});
+
+test('#294 AC-4: the pull request author stays excluded by numeric id although the author can push', async () => {
+    const author = {id: 912, login: 'author', type: 'User'},
+          source = {
+              canWrite: async () => true,
+              thread  : async () => ({
+                  reviews : [
+                      {state: 'APPROVED',  submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, canPush: true, body: 'In plain words: Independent line.'},
+                      {state: 'COMMENTED', submitted_at: '2026-11-26T10:00:00Z', user: author,   canPush: true, body: 'In plain words: Author review.'}
+                  ],
+                  comments: [{created_at: '2026-11-26T10:05:00Z', user: author, body: 'In plain words: Author comment.'}]
+              })
+          };
+
+    assert.equal(await resolveThreadSentence({authorId: 912, number: 1, repo: 'neo', source}), 'Independent line.');
+});
+
+test('#294 AC-5: the repair reads each sealed row without a sentence once, and never a row that has one', async () => {
+    await withTempDir(async base => {
+        const line    = text => [{state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, canPush: true, body: `In plain words: ${text}`}],
+              merge   = (number, reviews) => ({repo: 'neo', number, mergedAt: '2026-11-26T10:00:00Z', reviews}),
+              row     = (number, sentence, sealed) => ({repo: 'neo', number, mergedAt: '2026-11-26T10:00:00Z', rung: 'contributor', sentence, sealed}),
+              account = {
+                  id    : 913,
+                  login : 'jade',
+                  merges: [merge(1, line('Found by the repair.')), merge(2, line('Must not be read.')), merge(3), merge(4, line('Expired before its first read.'))]
+              },
+              ledger  = {
+                  cursor        : '2026-11-26T10:00:00Z',
+                  sentenceRepair: null,
+                  accounts      : [{
+                      id        : 913,
+                      logins    : ['jade'],
+                      count     : 4,
+                      firstMerge: '2026-11-26T10:00:00Z',
+                      merges    : [row(1, null, true), row(2, 'Kept as issued.', true), row(3, null, true), row(4, null, false)]
+                  }]
+              },
+              pass    = async (stored, now, out, mergePagesSince = '2026-11-25T00:00:00Z') => {
+                  const source = fixtureSource([account]),
+                        thread = source.thread,
+                        reads  = [],
+                        lines  = [];
+
+                  source.thread = (repo, number) => { reads.push(number); return thread(repo, number) };
+
+                  const result = await run({
+                      dry    : true,
+                      log    : text => lines.push(text),
+                      neo    : NEO_ROOT,
+                      out    : path.join(base, out),
+                      source,
+                      warn   : () => {},
+                      fixture: {now, badgesSince: '2026-11-01T00:00:00Z', mergePagesSince, optout: [], ledger: stored, accounts: [account]}
+                  });
+
+                  return {ledger: result.ledger, lines, reads, rows: result.ledger.accounts[0].merges}
+              };
+
+        // With merge pages off nothing is read, so the repair is still owed
+        const off = await pass(ledger, '2026-11-30T12:00:00Z', 'off', null);
+
+        assert.deepEqual(off.reads, []);
+        assert.equal(off.ledger.sentenceRepair, undefined);
+
+        const first = await pass(ledger, '2026-11-30T12:00:00Z', 'r1');
+
+        assert.deepEqual(first.reads, [1, 3, 4]);
+        assert.deepEqual(first.rows.map(entry => entry.sentence), ['Found by the repair.', 'Kept as issued.', null, 'Expired before its first read.']);
+        assert.ok(first.rows.every(entry => entry.sealed));
+        assert.equal(first.ledger.sentenceRepair, '2026-11-30T12:00:00Z');
+        assert.equal(first.ledger.digest, seal(shape(first.ledger)));
+        assert.equal(headingText(fs.readFileSync(path.join(base, 'r1/jade-913/neo-1/index.html'), 'utf8')), 'Found by the repair.');
+        assert.ok(first.lines.includes('Merge neo#1: Found by the repair.'));
+        assert.ok(first.lines.includes('Merge neo#4: Expired before its first read.'));
+        assert.match(first.lines.at(-1), /, 3 of 4 merge rows carry a sentence/);
+
+        const second = await pass(first.ledger, '2026-11-30T13:00:00Z', 'r2');
+
+        assert.deepEqual(second.reads, []);
+        assert.deepEqual(second.rows, first.rows);
+        assert.equal(second.ledger.sentenceRepair, '2026-11-30T12:00:00Z');
+    });
+});
+
+test('githubSource maps a two-page GraphQL review list and ends the run on an incomplete answer', async () => {
+    const requests = [],
+          bot      = {id: 49699333, login: 'dependabot', type: 'Bot'},
+          review   = (user, body, canPush) => ({state: 'APPROVED', body, submitted_at: '2026-11-26T09:50:00Z', created_at: '2026-11-26T09:45:00Z', user, canPush}),
+          source   = githubSource('test-token', {
+              fetch: async (url, options) => {
+                  if (new URL(url).pathname !== '/graphql') {
+                      return jsonResponse(200, [])
+                  }
+
+                  const {variables} = JSON.parse(options.body);
+
+                  requests.push([options.method, variables]);
+
+                  return variables.cursor === null
+                      ? reviewPage([reviewNode(WRITER_1, 'First.', true), reviewNode(null, 'Deleted account.', false)], {endCursor: 'page-2', hasNextPage: true})
+                      : reviewPage([reviewNode(bot, 'Second page.', false)])
+              }
+          });
+
+    assert.deepEqual(await source.thread('neo', 806), {
+        comments: [],
+        reviews : [review(WRITER_1, 'First.', true), review(null, 'Deleted account.', false), review(bot, 'Second page.', false)]
+    });
+    assert.deepEqual(requests, [
+        ['POST', {cursor: null,     name: 'neo', number: 806, owner: 'neomjs'}],
+        ['POST', {cursor: 'page-2', name: 'neo', number: 806, owner: 'neomjs'}]
+    ]);
+
+    for (const answer of [
+        {data: {repository: {pullRequest: {reviews: {pageInfo: {hasNextPage: false}, nodes: []}}}}, errors: [{message: 'Resource not accessible by integration'}]},
+        {data: {repository: {pullRequest: null}}},
+        {data: null}
+    ]) {
+        const failing = githubSource('test-token', {fetch: async () => jsonResponse(200, answer)});
+
+        await assert.rejects(() => failing.thread('neo', 806), /nothing is written/);
+    }
+
+    await assert.rejects(() => githubSource(null, {fetch: async () => jsonResponse(401, {})}).thread('neo', 806), error => error.status === 401);
+
+    // A pull request or repository that no longer answers reads as an empty thread, as a 404 does for the comments
+    for (const answer of [
+        {data: {repository: {pullRequest: null}}, errors: [{type: 'NOT_FOUND', path: ['repository', 'pullRequest']}]},
+        {data: {repository: null}, errors: [{type: 'NOT_FOUND', path: ['repository']}]}
+    ]) {
+        const gone = githubSource('test-token', {
+            fetch: async url => new URL(url).pathname === '/graphql' ? jsonResponse(200, answer) : jsonResponse(404, {})
+        });
+
+        assert.deepEqual(await gone.thread('neo', 806), {comments: [], reviews: []})
+    }
 });
