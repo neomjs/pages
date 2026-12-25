@@ -1313,71 +1313,40 @@ test('#294 AC-4: the pull request author stays excluded by numeric id although t
     assert.equal(await resolveThreadSentence({authorId: 912, number: 1, repo: 'neo', source}), 'Independent line.');
 });
 
-test('#294 AC-5: the repair reads each sealed row without a sentence once, and never a row that has one', async () => {
-    await withTempDir(async base => {
-        const line    = text => [{state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, canPush: true, body: `In plain words: ${text}`}],
-              merge   = (number, reviews) => ({repo: 'neo', number, mergedAt: '2026-11-26T10:00:00Z', reviews}),
-              row     = (number, sentence, sealed) => ({repo: 'neo', number, mergedAt: '2026-11-26T10:00:00Z', rung: 'contributor', sentence, sealed}),
-              account = {
-                  id    : 913,
-                  login : 'jade',
-                  merges: [merge(1, line('Found by the repair.')), merge(2, line('Must not be read.')), merge(3), merge(4, line('Expired before its first read.'))]
-              },
-              ledger  = {
-                  cursor        : '2026-11-26T10:00:00Z',
-                  sentenceRepair: null,
-                  accounts      : [{
-                      id        : 913,
-                      logins    : ['jade'],
-                      count     : 4,
-                      firstMerge: '2026-11-26T10:00:00Z',
-                      merges    : [row(1, null, true), row(2, 'Kept as issued.', true), row(3, null, true), row(4, null, false)]
-                  }]
-              },
-              pass    = async (stored, now, out, mergePagesSince = '2026-11-25T00:00:00Z') => {
-                  const source = fixtureSource([account]),
-                        thread = source.thread,
-                        reads  = [],
-                        lines  = [];
+test('#296 AC-3: a ledger that still carries sentenceRepair is written without it, and its sealed row is not read', async () => {
+    await withTempDir(async out => {
+        const mergedAt = '2026-11-26T10:00:00Z',
+              review   = {state: 'APPROVED', submitted_at: '2026-11-26T09:50:00Z', user: WRITER_1, canPush: true, body: 'In plain words: Must not be read.'},
+              account  = {id: 913, login: 'jade', merges: [{repo: 'neo', number: 1, mergedAt, reviews: [review]}]},
+              row      = {repo: 'neo', number: 1, mergedAt, rung: 'contributor', sentence: null, sealed: true},
+              source   = fixtureSource([account]);
 
-                  source.thread = (repo, number) => { reads.push(number); return thread(repo, number) };
+        await run({
+            dry    : true,
+            log    : () => {},
+            neo    : NEO_ROOT,
+            out,
+            source,
+            warn   : () => {},
+            fixture: {
+                now            : '2026-11-30T12:00:00Z',
+                badgesSince    : '2026-11-01T00:00:00Z',
+                mergePagesSince: '2026-11-25T00:00:00Z',
+                optout         : [],
+                ledger         : {
+                    cursor        : mergedAt,
+                    sentenceRepair: '2026-11-27T00:00:00Z',
+                    accounts      : [{id: 913, logins: ['jade'], count: 1, firstMerge: mergedAt, merges: [row]}]
+                },
+                accounts       : [account]
+            }
+        });
 
-                  const result = await run({
-                      dry    : true,
-                      log    : text => lines.push(text),
-                      neo    : NEO_ROOT,
-                      out    : path.join(base, out),
-                      source,
-                      warn   : () => {},
-                      fixture: {now, badgesSince: '2026-11-01T00:00:00Z', mergePagesSince, optout: [], ledger: stored, accounts: [account]}
-                  });
+        const written = JSON.parse(fs.readFileSync(path.join(out, 'ledger.json'), 'utf8'));
 
-                  return {ledger: result.ledger, lines, reads, rows: result.ledger.accounts[0].merges}
-              };
-
-        // With merge pages off nothing is read, so the repair is still owed
-        const off = await pass(ledger, '2026-11-30T12:00:00Z', 'off', null);
-
-        assert.deepEqual(off.reads, []);
-        assert.equal(off.ledger.sentenceRepair, undefined);
-
-        const first = await pass(ledger, '2026-11-30T12:00:00Z', 'r1');
-
-        assert.deepEqual(first.reads, [1, 3, 4]);
-        assert.deepEqual(first.rows.map(entry => entry.sentence), ['Found by the repair.', 'Kept as issued.', null, 'Expired before its first read.']);
-        assert.ok(first.rows.every(entry => entry.sealed));
-        assert.equal(first.ledger.sentenceRepair, '2026-11-30T12:00:00Z');
-        assert.equal(first.ledger.digest, seal(shape(first.ledger)));
-        assert.equal(headingText(fs.readFileSync(path.join(base, 'r1/jade-913/neo-1/index.html'), 'utf8')), 'Found by the repair.');
-        assert.ok(first.lines.includes('Merge neo#1: Found by the repair.'));
-        assert.ok(first.lines.includes('Merge neo#4: Expired before its first read.'));
-        assert.match(first.lines.at(-1), /, 3 of 4 merge rows carry a sentence/);
-
-        const second = await pass(first.ledger, '2026-11-30T13:00:00Z', 'r2');
-
-        assert.deepEqual(second.reads, []);
-        assert.deepEqual(second.rows, first.rows);
-        assert.equal(second.ledger.sentenceRepair, '2026-11-30T12:00:00Z');
+        assert.ok(!('sentenceRepair' in written));
+        assert.equal(written.accounts[0].merges[0].sentence, null);
+        assert.equal(source.stats.threadRequests, 0);
     });
 });
 

@@ -312,8 +312,7 @@ export function githubSource(token, {fetch: fetchImpl = globalThis.fetch, warn =
                 throw error
             }
         },
-        // Reviews and issue comments of one pull request, read for merge rows inside the sentence window and once by the
-        // sentence repair.
+        // Reviews and issue comments of one pull request, used only for unsealed merge rows inside the sentence window.
         thread     : async (repo, number) => {
             const reviews  = await reviewsOf(repo, number),
                   comments = await paginate(`/repos/${ORG}/${encodeURIComponent(repo)}/issues/${number}/comments`);
@@ -530,11 +529,11 @@ export {seal};
 
 /**
  * @summary Brings a ledger into its written shape: accounts by id, merge rows chronologically, fields in one order.
- * @param {Object} ledger `{cursor, sentenceRepair, accounts}`
+ * @param {Object} ledger `{cursor, accounts}`
  * @returns {Object}
  */
-export function shape({cursor = null, sentenceRepair = null, accounts = []}) {
-    return {cursor, ...(sentenceRepair && {sentenceRepair}), accounts: [...accounts].map(tidy).sort((a, b) => a.id - b.id)}
+export function shape({cursor = null, accounts = []}) {
+    return {cursor, accounts: [...accounts].map(tidy).sort((a, b) => a.id - b.id)}
 }
 
 /**
@@ -682,8 +681,6 @@ export async function run(options = {}) {
           // again. What GitHub cannot give back goes with it: an earlier login, and the standing an account held
           // before it joined the team. A fixture is sealed unless it says `sealed: false`.
           sealed = fixture ? fixture.sealed !== false : stored.digest === seal(ledger),
-          // A ledger without sentenceRepair owes one read of every row without a sentence; a fixture says so with null
-          repair = fixture ? stored.sentenceRepair === null : !stored.sentenceRepair,
           optout = admitOptout(() => fixture ? fixture.optout : JSON.parse(fs.readFileSync(path.join(here, 'optout.json'), 'utf8'))),
           source = options.source ?? (fixture
               ? fixtureSource(fixture.accounts, {threads: fixture.threads, writers: fixture.writers, writersByRepo: fixture.writersByRepo})
@@ -889,42 +886,35 @@ export async function run(options = {}) {
     }
 
     // 2b. Refresh sentences for eligible unsealed merge rows strictly inside the open window, and seal once expired.
-    // Cutover-ineligible rows are never read from GitHub; expired and sealed ones only by the sentence repair, which
-    // reads each eligible row without a sentence once.
+    // Expired, sealed, or cutover-ineligible rows are never read from GitHub, even on first sight after expiry or --full.
     if (mergePagesSince !== null) {
         for (const account of byId.values()) {
             for (const row of account.merges ?? []) {
-                const repairing = repair && row.sentence === null;
-
-                if ((row.sealed && !repairing) || !hasMergePage(row.mergedAt, mergePagesSince)) {
+                if (row.sealed || !hasMergePage(row.mergedAt, mergePagesSince)) {
                     continue
                 }
 
-                const mergedMs = Date.parse(row.mergedAt),
-                      expired  = !Number.isFinite(mergedMs) || nowMs >= mergedMs + sentenceWindowMs;
+                const mergedMs = Date.parse(row.mergedAt);
 
-                if (!expired || repairing) {
-                    const sentence = await resolveThreadSentence({
-                        authorId: account.id,
-                        number  : row.number,
-                        repo    : row.repo,
-                        source,
-                        warn
-                    });
-
-                    if (sentence && sentence !== row.sentence) {
-                        log(`Merge ${row.repo}#${row.number}: ${sentence}`)
-                    }
-
-                    row.sentence = sentence
+                if (!Number.isFinite(mergedMs) || nowMs >= mergedMs + sentenceWindowMs) {
+                    row.sealed = true;
+                    continue
                 }
 
-                row.sealed ||= expired
-            }
-        }
+                const sentence = await resolveThreadSentence({
+                    authorId: account.id,
+                    number  : row.number,
+                    repo    : row.repo,
+                    source,
+                    warn
+                });
 
-        if (repair) {
-            ledger.sentenceRepair = now
+                if (sentence && sentence !== row.sentence) {
+                    log(`Merge ${row.repo}#${row.number}: ${sentence}`)
+                }
+
+                row.sentence = sentence
+            }
         }
     }
 
@@ -1003,7 +993,7 @@ export async function run(options = {}) {
         }
     }
 
-    const written = shape({accounts: [...byId.values()], cursor: ledger.cursor, sentenceRepair: ledger.sentenceRepair}),
+    const written = shape({accounts: [...byId.values()], cursor: ledger.cursor}),
           root    = !dry ? here : options.out ? path.resolve(options.out) : fs.mkdtempSync(path.join(os.tmpdir(), 'neo-badges-'));
 
     if (dry) {
