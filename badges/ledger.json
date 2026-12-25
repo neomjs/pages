@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T19:28:03Z",
+  "cursor": "2026-12-25T20:08:24Z",
   "accounts": [
     {
       "id": 6301,
@@ -446,7 +446,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 31,
+      "count": 32,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -687,6 +687,14 @@
           "mergedAt": "2026-12-25T18:55:08Z",
           "rung": "silver",
           "sentence": "Searching a collection or store across nested properties like `user.name` now matches records in plain collections and Turbo Mode stores just like flat fields.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24886,
+          "mergedAt": "2026-12-25T20:08:24Z",
+          "rung": "silver",
+          "sentence": "A list that shows only the rows where a field is filled in, or only the rows where it is empty, now gets every row back when that filter is cleared or…",
           "sealed": false
         }
       ]
@@ -1136,6 +1144,24 @@
       ],
       "count": 4,
       "firstMerge": "2025-10-05T18:30:31Z"
+    },
+    {
+      "id": 93607909,
+      "logins": [
+        "Rfxan"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-25T19:49:10Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24904,
+          "mergedAt": "2026-12-25T19:49:10Z",
+          "rung": "contributor",
+          "sentence": "the app can now learn which service worker version is controlling it and recover once if the versions differ.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 93763718,
@@ -2043,7 +2069,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2068,6 +2094,14 @@
           "mergedAt": "2026-12-25T16:35:39Z",
           "rung": "contributor",
           "sentence": "refused writes to nested record fields now keep their previous valid values instead of wiping them to `undefined`, and `String`/`Html` record fields now turn…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24809,
+          "mergedAt": "2026-12-25T20:08:00Z",
+          "rung": "contributor",
+          "sentence": "When you edit a cell in a table and close the editor with Enter or Escape, that cell now stays selected. Before, the selection was gone. And if an app gives…",
           "sealed": false
         }
       ]
@@ -2575,7 +2609,7 @@
       "logins": [
         "KangW1201"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T16:58:35Z",
       "merges": [
         {
@@ -2584,6 +2618,14 @@
           "mergedAt": "2026-12-25T16:58:35Z",
           "rung": "contributor",
           "sentence": "When a GitHub users grid scrolls and reuses a row for someone without an avatar, full name, or username, those fields now clear cleanly instead of keeping the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24911,
+          "mergedAt": "2026-12-25T19:43:41Z",
+          "rung": "contributor",
+          "sentence": "Calling `un()` or `removeListener()` with an event name that has no listeners no longer throws, and detaching a listener registered by its method name and…",
           "sealed": false
         }
       ]
@@ -3415,5 +3457,5 @@
       ]
     }
   ],
-  "digest": "9d4d3f6d5a04da4ddbd5de67b56bd63a51321951178dac878f0195054b634aac"
+  "digest": "17496fdfe0e3d6e207864f898dbb71cc8282250c43fe4df04be188a2ccd2509e"
 }
