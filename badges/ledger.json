@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-25T22:05:59Z",
+  "cursor": "2026-12-26T00:22:28Z",
   "accounts": [
     {
       "id": 6301,
@@ -348,7 +348,7 @@
       "logins": [
         "musaaak"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-25T11:01:25Z",
       "merges": [
         {
@@ -381,6 +381,14 @@
           "mergedAt": "2026-12-25T22:05:59Z",
           "rung": "contributor",
           "sentence": "If two parts of your app share one store and one of them is a breadcrumb, you can give the breadcrumb another store, or none, and the other part keeps its…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24976,
+          "mergedAt": "2026-12-25T23:03:46Z",
+          "rung": "returning",
+          "sentence": "Submenus opened inside a popped-out window now stay in that window instead of jumping back to the main window, and moving a menu to another window moves all…",
           "sealed": false
         }
       ]
@@ -480,7 +488,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 33,
+      "count": 34,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -738,6 +746,14 @@
           "rung": "silver",
           "sentence": "Code that asks for a handler which no parent has gets \"nobody has it\" as an answer now, instead of a crash in the middle of the search.",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24952,
+          "mergedAt": "2026-12-25T22:45:38Z",
+          "rung": "silver",
+          "sentence": "moving a rectangle that came straight from the browser now gives back a complete rectangle, where it used to give back one with holes in it.",
+          "sealed": false
         }
       ]
     },
@@ -904,7 +920,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -930,6 +946,14 @@
           "rung": "contributor",
           "sentence": "Any new example page added to the repository now has to be registered in the Portal's examples catalogue (or explicitly explained in the unlisted baseline),…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24964,
+          "mergedAt": "2026-12-26T00:22:28Z",
+          "rung": "contributor",
+          "sentence": "When one of our canvas pictures moves to another window, the old window sometimes says goodbye late. Until now that could wipe the picture in the new one, now…",
+          "sealed": false
         }
       ]
     },
@@ -946,7 +970,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 26,
+      "count": 27,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -1036,6 +1060,14 @@
           "rung": "silver",
           "sentence": "Clicking a table row or moving between rows with the arrow keys now notifies your table once with the selected row's data, instead of firing twice.",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24553,
+          "mergedAt": "2026-12-25T23:35:22Z",
+          "rung": "silver",
+          "sentence": "Type `grid`, `button` or `store` into the search of the API reference, and the class that its start page recommends for it comes first. Your own classes stay…",
+          "sealed": false
         }
       ]
     },
@@ -1320,7 +1352,7 @@
       "logins": [
         "muhammadsubhan1212"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-25T13:50:25Z",
       "merges": [
         {
@@ -1345,6 +1377,14 @@
           "mergedAt": "2026-12-25T20:53:12Z",
           "rung": "contributor",
           "sentence": "a range slider that is set to read-only no longer moves when someone presses the arrow keys, End, or clicks its track. Code can still set its value, and it…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24973,
+          "mergedAt": "2026-12-25T23:04:09Z",
+          "rung": "contributor",
+          "sentence": "clicking Reset in the polygonal billiards example now updates the accessible status line to `t=0.00, s=0.00, det=1.00` automatically once the surface finishes…",
           "sealed": false
         }
       ]
@@ -2161,7 +2201,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2194,6 +2234,14 @@
           "mergedAt": "2026-12-25T20:08:00Z",
           "rung": "contributor",
           "sentence": "When you edit a cell in a table and close the editor with Enter or Escape, that cell now stays selected. Before, the selection was gone. And if an app gives…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24967,
+          "mergedAt": "2026-12-25T23:34:57Z",
+          "rung": "returning",
+          "sentence": "Whoever opens one of these 61 Portal classes, a person or an agent, reads a first sentence now that says what the class really does.",
           "sealed": false
         }
       ]
@@ -3567,5 +3615,5 @@
       ]
     }
   ],
-  "digest": "3accdeee084ce103838b3c0a96acdf69eba413fdb341bf524a0630712dda00ca"
+  "digest": "26e8e6d6643c87daec8fe5be6ee42549b9bc51e6c3bb4504f4dc9c4cfb63d3df"
 }
