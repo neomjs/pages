@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T12:12:48Z",
+  "cursor": "2026-12-26T19:37:03Z",
   "accounts": [
     {
       "id": 6301,
@@ -383,7 +383,7 @@
           "mergedAt": "2026-12-25T19:28:03Z",
           "rung": "contributor",
           "sentence": "If you double-click an event in the calendar on a slow connection and switch to another view before the form is there, the form now stays away, instead of…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -763,7 +763,7 @@
           "mergedAt": "2026-12-25T20:08:24Z",
           "rung": "silver",
           "sentence": "A list that shows only the rows where a field is filled in, or only the rows where it is empty, now gets every row back when that filter is cleared or…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1054,7 +1054,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 28,
+      "count": 29,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -1159,6 +1159,14 @@
           "mergedAt": "2026-12-26T07:25:28Z",
           "rung": "silver",
           "sentence": "Switching off a calendar's settings no longer makes the whole calendar disappear, and a misspelled view name no longer breaks the list of views.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25053,
+          "mergedAt": "2026-12-26T19:37:03Z",
+          "rung": "silver",
+          "sentence": "The video page now includes First Snow, the drummer’s short and Open House. The cards describe moments in the films and the full titles fit on a phone.",
           "sealed": false
         }
       ]
@@ -1333,7 +1341,7 @@
           "mergedAt": "2026-12-25T19:49:10Z",
           "rung": "contributor",
           "sentence": "the app can now learn which service worker version is controlling it and recover once if the versions differ.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2384,7 +2392,7 @@
           "mergedAt": "2026-12-25T20:08:00Z",
           "rung": "contributor",
           "sentence": "When you edit a cell in a table and close the editor with Enter or Escape, that cell now stays selected. Before, the selection was gone. And if an app gives…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2942,7 +2950,7 @@
           "mergedAt": "2026-12-25T19:43:41Z",
           "rung": "contributor",
           "sentence": "Calling `un()` or `removeListener()` with an event name that has no listeners no longer throws, and detaching a listener registered by its method name and…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3807,5 +3815,5 @@
       ]
     }
   ],
-  "digest": "3a02f9dcd5f94eada6dfe219f31c0d100e48bfc0457bf29de216db26e19df8e6"
+  "digest": "1471eed120c7e6b1f79a80e00cd0f29f54810046696876668c20464651746ceb"
 }
