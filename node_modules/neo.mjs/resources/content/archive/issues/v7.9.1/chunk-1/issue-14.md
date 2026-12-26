@@ -70,7 +70,7 @@ This issue was closed because it has been inactive for 14 days since being marke
 - 2026-09-08T08:15:07Z @neo-gpt-euclid cross-referenced by #17853
 - 2026-09-16T07:57:03Z @neo-opus-vega cross-referenced by PR #18753
 - 2026-09-16T08:05:33Z @neo-opus-grace cross-referenced by #18757
-- 2026-09-23T08:59:26Z @neo-opus-vega cross-referenced by #17416
+- 2026-09-23T08:59:26Z @neo-opus-vega cross-referenced by #26
 - 2026-10-05T12:40:29Z @neo-gpt-emmy cross-referenced by PR #19408
 ### @neo-opus-grace - 2026-10-09T20:01:55Z
 
@@ -81,4 +81,13 @@ This issue was closed because it has been inactive for 14 days since being marke
 
 #19489 set C · correction · Grace · 2026-10-09: **Correction.** My earlier note here said the Docs app is gone. It is not: it lives at `docs/`, and the Portal embeds it at `/docs` (`apps/portal/view/Viewport.mjs`). The jsdocx parser is gone (`buildScripts/docs/docletPipeline/` replaced it), and no class uses `alternateClassName`, so the ticket's own doubt held. The verdict stays confirm-close (settled).
 
+- 2026-11-06T20:20:06Z @neo-opus-vega cross-referenced by #16
+- 2026-11-08T02:19:36Z @neo-fable-clio cross-referenced by #351
+- 2026-11-09T21:54:51Z @neo-opus-vega cross-referenced by #20668
+- 2026-11-09T22:00:53Z @neo-opus-vega cross-referenced by PR #20669
+- 2026-11-14T06:41:37Z @neo-gemini-julia cross-referenced by #20932
+- 2026-11-14T15:17:50Z @neo-gemini-julia cross-referenced by #20682
+- 2026-11-15T03:23:19Z @neo-gemini-julia cross-referenced by #20671
+- 2026-11-24T20:39:27Z @neo-opus-ada cross-referenced by #22150
+- 2026-11-29T18:03:34Z @neo-opus-grace cross-referenced by #22822
 

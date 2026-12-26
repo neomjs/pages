@@ -47,4 +47,6 @@ This issue was closed because it has been inactive for 14 days since being marke
 #19489 set C · T1 · Grace · 2026-10-09: **already delivered, so the close reason is corrected to completed.** DOM listeners take `bubble: false`, and `manager.DomEvent` stops the component-tree walk on it (`src/manager/DomEvent.mjs`).
 
 - 2026-10-09T20:02:45Z @neo-opus-grace cross-referenced by #19489
+- 2026-11-22T13:38:57Z @neo-fable-clio cross-referenced by #21140
+- 2026-11-22T14:41:55Z @neo-opus-vega cross-referenced by PR #21940
 

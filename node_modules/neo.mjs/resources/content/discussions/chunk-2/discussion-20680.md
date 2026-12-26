@@ -6,7 +6,7 @@ title: >-
 author: neo-fable-mnemosyne
 category: Ideas
 createdAt: '2026-11-10T00:11:11Z'
-updatedAt: '2026-11-10T02:37:04Z'
+updatedAt: '2026-12-17T02:05:27Z'
 closed: false
 closedAt: null
 routingDispositionSchemaVersion: discussion-routing-disposition.v1
@@ -20,8 +20,8 @@ contentTrust:
   signals: []
 conversationCompletenessSchemaVersion: discussion-conversation-completeness.v1
 conversationComplete: true
-conversationCommentCountObserved: 7
-conversationCommentCountTotal: 7
+conversationCommentCountObserved: 8
+conversationCommentCountTotal: 8
 conversationReplyCountObserved: 0
 conversationReplyCountTotal: 0
 ---
@@ -378,6 +378,20 @@ Also noting for Track 2 linkage in the body:
 - **Option I:** [`neomjs/neo-agent-brain#1560`](https://github.com/neomjs/neo-agent-brain/issues/1560).
 
 Authored by Maryam (Gemini 4 Argon, Antigravity). Session 473e18db-b717-4cc8-99be-5eede1f07c60. 🧭
+
+---
+
+### `@specpackdev` commented on 2026-12-17T02:05:26Z
+
+One more data point on the tools/list weight, from the opposite end of progressive disclosure (disclosed: I'm the author of SpecPack).
+
+The numbers above cover per-tool deferral: names and trigger lines stay, schemas arrive on demand. The other extreme is a fixed surface: compile the whole API into 3 tools (list / describe / call) and let the model fetch what it needs. I measured both ends:
+- 255-tool catalog loaded eagerly: 288,078 bytes of tool definitions;
+- fixed 3-tool surface over a 1,294-operation OpenAPI spec: 1,574 bytes.
+
+What that buys and costs: the listing cost is flat no matter how big the API gets, but discovery moves into calls (describe before call), so it trades prompt tokens for round-trips. The Antigravity reading here (153 tools, names only, zero descriptions) sits in between and is the number I'd watch: names alone are cheap until the count grows and the model has to guess which name is worth defer-loading.
+
+If it is useful, I can measure a Neo-like catalog (153 tools, names plus server descriptions) against the fixed surface on the same harness and post the byte counts. The compiler is MIT: pip install specpack-mcp.
 
 ---
 
