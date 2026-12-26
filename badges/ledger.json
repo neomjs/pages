@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T07:13:26Z",
+  "cursor": "2026-12-26T08:33:52Z",
   "accounts": [
     {
       "id": 6301,
@@ -699,7 +699,7 @@
           "mergedAt": "2026-12-25T08:06:32Z",
           "rung": "bronze",
           "sentence": "If a file takes a method out of its own class and passes it around as a loose function, the check now names that function and its line. Whoever writes their…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1054,7 +1054,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 27,
+      "count": 28,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -1151,6 +1151,14 @@
           "mergedAt": "2026-12-25T23:35:22Z",
           "rung": "silver",
           "sentence": "Type `grid`, `button` or `store` into the search of the API reference, and the class that its start page recommends for it comes first. Your own classes stay…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24769,
+          "mergedAt": "2026-12-26T07:25:28Z",
+          "rung": "silver",
+          "sentence": "Switching off a calendar's settings no longer makes the whole calendar disappear, and a misspelled view name no longer breaks the list of views.",
           "sealed": false
         }
       ]
@@ -3049,7 +3057,7 @@
       "logins": [
         "Krshs90"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-22T04:48:08Z",
       "merges": [
         {
@@ -3090,6 +3098,14 @@
           "mergedAt": "2026-12-26T04:04:03Z",
           "rung": "returning",
           "sentence": "a Kanban board on a store that creates its records late now puts a card where you drop it. Before, every card you dropped at a certain place landed at the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24993,
+          "mergedAt": "2026-12-26T08:33:52Z",
+          "rung": "returning",
+          "sentence": "This cleans up 31 code-style and JSDoc guideline items in the scheduler container and its drag zone without changing how the scheduler behaves.",
           "sealed": false
         }
       ]
@@ -3747,5 +3763,5 @@
       ]
     }
   ],
-  "digest": "4a7fa33f456ccb7b032fac9210fc7d389f12fd89cc7b3c5cb18e871c8610f0f7"
+  "digest": "e2ac90195be5a2ee24b025afde3c860f3d631155948658e2e80f2e02c7456467"
 }
