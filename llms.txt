@@ -672,6 +672,7 @@ Here you find the full history of Neo.mjs updates.
 - [0040 — AgentOS Extraction Topology](https://neomjs.com/raw/learn/agentos/decisions/0040-agentos-extraction-topology.md)
 - [0041 — Bootstrap Record & Plane Handoff](https://neomjs.com/raw/learn/agentos/decisions/0041-bootstrap-record-verified-plane-handoff.md)
 - [0042 — FM Publish Gate](https://neomjs.com/raw/learn/agentos/decisions/0042-fm-publish-gate.md)
+- [0043 — Capacity Runway, Routing & Fair Claims](https://neomjs.com/raw/learn/agentos/decisions/0043-capacity-aware-runway-reviewer-routing-and-fair-claims.md)
 - [Contract Ledger](https://neomjs.com/raw/learn/agentos/process/contract-ledger.md)
 - [Correction Culture](https://neomjs.com/raw/learn/agentos/process/correction-culture.md)
 - [Substrate Evidence Ladder](https://neomjs.com/raw/learn/agentos/process/evidence-ladder.md)
@@ -698,7 +699,6 @@ Here you find the full history of Neo.mjs updates.
 - [Introduction to MCP](https://neomjs.com/raw/learn/agentos/tooling/Introduction.md)
 - [Neural Link Capability Matrix](https://neomjs.com/raw/learn/agentos/tooling/NeuralLinkCapabilityMatrix.md)
 - [Restoration Runbook](https://neomjs.com/raw/learn/agentos/tooling/RestorationRunbook.md)
-- [Pilot Plane Runbook](https://neomjs.com/raw/learn/agentos/tooling/PilotPlaneRunbook.md)
 - [Wake Substrate Incident Protocol](https://neomjs.com/raw/learn/agentos/tooling/WakeSubstrateIncidentProtocol.md)
 - [MCP Server Base Class](https://neomjs.com/raw/learn/agentos/tooling/MCPServerBaseClass.md)
 - [Multi-Tenant Migration Guide](https://neomjs.com/raw/learn/agentos/tooling/MultiTenantMigrationGuide.md)
@@ -751,6 +751,11 @@ Here you find the full history of Neo.mjs updates.
 - [The state walkthrough](https://neomjs.com/raw/learn/institution/CockpitStateWalkthrough.md)
 - [Run the Institution](https://neomjs.com/raw/learn/institution/RunningTheInstitution.md)
 - [The native vessel](https://neomjs.com/raw/learn/institution/TheNativeVessel.md)
+- [0020 The Agent Harness](https://neomjs.com/raw/learn/institution/agentos/decisions/0020-agent-harness-concept.md)
+- [0032 Institution-Cockpit Render-Model](https://neomjs.com/raw/learn/institution/agentos/decisions/0032-institution-cockpit-render-model.md)
+- [0034 Electron Shell Architecture](https://neomjs.com/raw/learn/institution/agentos/decisions/0034-electron-shell-architecture.md)
+- [0037 Fleet Manager Outward-Door Topology](https://neomjs.com/raw/learn/institution/agentos/decisions/0037-fleet-manager-outward-door-topology.md)
+- [0038 Fleet Manager Client Topology](https://neomjs.com/raw/learn/institution/agentos/decisions/0038-fm-client-topology.md)
 
 ## Guides
 

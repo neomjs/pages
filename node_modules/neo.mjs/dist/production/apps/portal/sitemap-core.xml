@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/brain/AIEngineeringTeam</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/benefits/brain/SelfEvolution</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -363,7 +363,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/A2A</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/IdentityFirewall</loc>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/ConceptOntology</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/KnowledgeBase</loc>
@@ -403,7 +403,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/EmbeddingLane</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/MemoryCore</loc>
@@ -427,15 +427,15 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/ModelProviders</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/OwnAgentTeam</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/DeploymentCookbook</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/AiConfigModel</loc>
@@ -443,11 +443,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/IdentitySchema</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/ModelStats</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0001-cross-process-cache-coherence</loc>
@@ -455,7 +455,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0002-phase3-wake-substrate-standards-alignment</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0003-chroma-topology-unified-only</loc>
@@ -491,7 +491,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0014-cloud-deployment-topology-and-scheduler-task-taxonomy</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0015-graph-store-backend-posture</loc>
@@ -507,7 +507,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0019-aiconfig-reactive-provider-ssot</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0022-heavy-maintenance-scheduling-fairness</loc>
@@ -519,7 +519,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0024-native-edge-graph-model</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0025-orchestrator-container-health-self-healing</loc>
@@ -563,11 +563,15 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0041-bootstrap-record-verified-plane-handoff</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0042-fm-publish-gate</loc>
     <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/agentos/decisions/0043-capacity-aware-runway-reviewer-routing-and-fair-claims</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/process/contract-ledger</loc>
@@ -591,11 +595,11 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/wake-substrate/PersistentProcessManagement</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/wake-substrate/sandman-handoff-format</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/incidents/2026-05-04-runaway-spawn-pattern</loc>
@@ -674,12 +678,8 @@
     <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://neomjs.com/learn/agentos/tooling/PilotPlaneRunbook</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
     <loc>https://neomjs.com/learn/agentos/tooling/WakeSubstrateIncidentProtocol</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/MCPServerBaseClass</loc>
@@ -691,7 +691,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/tooling/Tier2RevalidationSweep</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/cloud-deployment/WhyDeploy</loc>
@@ -707,7 +707,7 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/cloud-deployment/Configuration</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/cloud-deployment/Security</loc>
@@ -763,15 +763,15 @@
   </url>
   <url>
     <loc>https://neomjs.com/learn/institution/CockpitTour</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/institution/CockpitStateCensus</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/institution/CockpitStateWalkthrough</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/institution/RunningTheInstitution</loc>
@@ -780,6 +780,26 @@
   <url>
     <loc>https://neomjs.com/learn/institution/TheNativeVessel</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/institution/agentos/decisions/0020-agent-harness-concept</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/institution/agentos/decisions/0032-institution-cockpit-render-model</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/institution/agentos/decisions/0034-electron-shell-architecture</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/institution/agentos/decisions/0037-fleet-manager-outward-door-topology</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://neomjs.com/learn/institution/agentos/decisions/0038-fm-client-topology</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://neomjs.com/learn/agentos/decisions/0004-github-content-architecture</loc>
