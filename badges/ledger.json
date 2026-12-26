@@ -731,7 +731,7 @@
           "mergedAt": "2026-12-25T15:01:53Z",
           "rung": "silver",
           "sentence": "Clearing or replacing a component's keyboard shortcuts now detaches the old key handler instead of leaving a broken listener behind, and shortcuts whose…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -971,7 +971,7 @@
           "mergedAt": "2026-12-25T14:57:49Z",
           "rung": "contributor",
           "sentence": "Contributors running the unit test suite on Windows will now see the workbench examples check pass instead of failing on backslash file paths or Windows…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1359,7 +1359,7 @@
           "mergedAt": "2026-12-25T15:46:13Z",
           "rung": "contributor",
           "sentence": "Debounced methods now coalesce rapid calls and clean up their timers properly in Node.js runtimes instead of firing on every call and leaking timers past…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2968,7 +2968,7 @@
           "mergedAt": "2026-12-25T15:31:24Z",
           "rung": "contributor",
           "sentence": "Country lists no longer crash when an entry has no matching flag icon (such as England or custom entries) or when a record's display text is missing or…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3807,5 +3807,5 @@
       ]
     }
   ],
-  "digest": "664e327136f54511ee8e5ac1ef783906628ee0a0a5aa773891786f34483d5031"
+  "digest": "9bd1b6c0599d2bc1dbdd8fbd1690998605c129476f0587bf46352d8cc086c6ce"
 }
