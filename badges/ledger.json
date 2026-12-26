@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T19:37:03Z",
+  "cursor": "2026-12-26T23:29:13Z",
   "accounts": [
     {
       "id": 6301,
@@ -391,7 +391,7 @@
           "mergedAt": "2026-12-25T21:54:19Z",
           "rung": "contributor",
           "sentence": "Make a locked column wider or narrower, and the cells in the middle of the grid stay under their headers. Until now they stood beside them by exactly the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -399,7 +399,7 @@
           "mergedAt": "2026-12-25T22:05:59Z",
           "rung": "contributor",
           "sentence": "If two parts of your app share one store and one of them is a breadcrumb, you can give the breadcrumb another store, or none, and the other part keeps its…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -407,7 +407,7 @@
           "mergedAt": "2026-12-25T23:03:46Z",
           "rung": "returning",
           "sentence": "Submenus opened inside a popped-out window now stay in that window instead of jumping back to the main window, and moving a menu to another window moves all…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -449,7 +449,7 @@
           "mergedAt": "2026-12-25T20:53:38Z",
           "rung": "contributor",
           "sentence": "Replacing a component's keyboard shortcuts after it has been created now wires up the new shortcuts automatically, so closing an email compose dialog with…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -771,7 +771,7 @@
           "mergedAt": "2026-12-25T21:29:07Z",
           "rung": "silver",
           "sentence": "Code that asks for a handler which no parent has gets \"nobody has it\" as an answer now, instead of a crash in the middle of the search.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -779,7 +779,7 @@
           "mergedAt": "2026-12-25T22:45:38Z",
           "rung": "silver",
           "sentence": "moving a rectangle that came straight from the browser now gives back a complete rectangle, where it used to give back one with holes in it.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1029,7 +1029,7 @@
           "mergedAt": "2026-12-25T20:54:16Z",
           "rung": "contributor",
           "sentence": "Any new example page added to the repository now has to be registered in the Portal's examples catalogue (or explicitly explained in the unlisted baseline),…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1151,7 +1151,7 @@
           "mergedAt": "2026-12-25T23:35:22Z",
           "rung": "silver",
           "sentence": "Type `grid`, `button` or `store` into the search of the API reference, and the class that its start page recommends for it comes first. Your own classes stay…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1493,7 +1493,7 @@
           "mergedAt": "2026-12-25T20:53:12Z",
           "rung": "contributor",
           "sentence": "a range slider that is set to read-only no longer moves when someone presses the arrow keys, End, or clicks its track. Code can still set its value, and it…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1501,7 +1501,7 @@
           "mergedAt": "2026-12-25T23:04:09Z",
           "rung": "contributor",
           "sentence": "clicking Reset in the polygonal billiards example now updates the accessible status line to `t=0.00, s=0.00, det=1.00` automatically once the surface finishes…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1559,7 +1559,7 @@
           "mergedAt": "2026-12-25T21:06:14Z",
           "rung": "contributor",
           "sentence": "An AI agent can now look into a table with 100,000 rows while the app runs, and it gets the rows instead of an error.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1618,7 +1618,7 @@
       "logins": [
         "Bashamega"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T18:53:47Z",
       "merges": [
         {
@@ -1635,6 +1635,14 @@
           "mergedAt": "2026-12-26T07:03:21Z",
           "rung": "contributor",
           "sentence": "Rotating a `Circle` component along X or Y starting from `0` degrees, or setting a title after it was empty, now actually updates the circle instead of…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25079,
+          "mergedAt": "2026-12-26T20:46:32Z",
+          "rung": "contributor",
+          "sentence": "When you move a draft into its own window, you can start typing the recipient without first clicking the To field.",
           "sealed": false
         }
       ]
@@ -1717,7 +1725,7 @@
           "mergedAt": "2026-12-25T20:59:38Z",
           "rung": "returning",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "github-content-sync",
@@ -2246,7 +2254,7 @@
           "mergedAt": "2026-12-25T20:54:43Z",
           "rung": "bronze",
           "sentence": "When a tree store has `singleExpand` enabled, opening one top-level branch now automatically closes any other open top-level branch, matching how nested…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2359,7 +2367,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2400,7 +2408,7 @@
           "mergedAt": "2026-12-25T23:34:57Z",
           "rung": "returning",
           "sentence": "Whoever opens one of these 61 Portal classes, a person or an agent, reads a first sentence now that says what the class really does.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2408,6 +2416,14 @@
           "mergedAt": "2026-12-26T03:30:39Z",
           "rung": "returning",
           "sentence": "Internal engine startup and worker files now follow the repository's variable-declaration style consistently without changing how apps run.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25069,
+          "mergedAt": "2026-12-26T23:29:13Z",
+          "rung": "returning",
+          "sentence": "The Portal's Examples gallery now opens on a live `\"What's new\"` group (`/examples/new`) that automatically lists the latest release's examples led by the…",
           "sealed": false
         }
       ]
@@ -3674,7 +3690,7 @@
           "mergedAt": "2026-12-25T21:41:26Z",
           "rung": "contributor",
           "sentence": "Visitors who follow a newly posted contributor badge or merge link before the next scheduled build now see a branded Neo.mjs page explaining the short delay —…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3815,5 +3831,5 @@
       ]
     }
   ],
-  "digest": "1471eed120c7e6b1f79a80e00cd0f29f54810046696876668c20464651746ceb"
+  "digest": "eb39fd6da9a3f01b6fc3d8ca424b29a1fee2bb21d9e78d519358d19f3da75a70"
 }
