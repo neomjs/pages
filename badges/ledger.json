@@ -739,7 +739,7 @@
           "mergedAt": "2026-12-25T16:48:37Z",
           "rung": "silver",
           "sentence": "creating a `Neo.menu.Panel` without `listConfig` no longer crashes, and `items` or `subMenuGap` supplied inside `listConfig` are no longer wiped out during…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -747,7 +747,7 @@
           "mergedAt": "2026-12-25T18:24:06Z",
           "rung": "silver",
           "sentence": "Destroying a mounted toolbar with keyboard navigation enabled now unsubscribes it from the main-thread Navigator instead of leaking its observer and DOM…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -755,7 +755,7 @@
           "mergedAt": "2026-12-25T18:55:08Z",
           "rung": "silver",
           "sentence": "Searching a collection or store across nested properties like `user.name` now matches records in plain collections and Turbo Mode stores just like flat fields.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1013,7 +1013,7 @@
           "mergedAt": "2026-12-25T17:54:23Z",
           "rung": "contributor",
           "sentence": "Calling `select`, `isSelected`, `deselect`, or `toggleSelection` on a Gallery with a record object or a primary key now works reliably instead of failing or…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1021,7 +1021,7 @@
           "mergedAt": "2026-12-25T19:21:58Z",
           "rung": "contributor",
           "sentence": "Releasing a calendar event's bottom resize handle before crossing a 15-minute boundary — or dragging an event that starts at the top of the day view — no…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1367,7 +1367,7 @@
           "mergedAt": "2026-12-25T18:00:13Z",
           "rung": "contributor",
           "sentence": "Turning off `resizable` on a grid column header button now removes any active resize handle, cancels an in-progress column resize, and stops further resizing…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1477,7 +1477,7 @@
           "mergedAt": "2026-12-25T16:17:40Z",
           "rung": "contributor",
           "sentence": "scrolling the wheel over either plate in the Moduli Space example now smoothly rotates the geodesic aim arrow, and holding Ctrl or Cmd while scrolling zooms…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1619,7 +1619,7 @@
           "mergedAt": "2026-12-25T18:53:47Z",
           "rung": "contributor",
           "sentence": "Resetting a time field — either directly or through a parent form — now applies the new value cleanly, clears dirty/error state, and handles 12-hour strings…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2300,7 +2300,7 @@
           "mergedAt": "2026-12-25T17:21:18Z",
           "rung": "contributor",
           "sentence": "When a form updates a checkbox group from a list of values, checkboxes omitted from the new list are now unchecked instead of staying checked, while other…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2326,7 +2326,7 @@
           "mergedAt": "2026-12-25T16:17:13Z",
           "rung": "contributor",
           "sentence": "Filtering or clearing filters on unsorted collections, stores, and tree stores now refreshes alternating value bands immediately so adjacent matching rows…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2376,7 +2376,7 @@
           "mergedAt": "2026-12-25T16:35:39Z",
           "rung": "contributor",
           "sentence": "refused writes to nested record fields now keep their previous valid values instead of wiping them to `undefined`, and `String`/`Html` record fields now turn…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2418,7 +2418,7 @@
           "mergedAt": "2026-12-25T16:35:27Z",
           "rung": "contributor",
           "sentence": "Updating sorter options like `sortBy`, `useTransformValue`, or `reapplyOnRecordChange` now actually takes effect and re-sorts collections and stores, passing…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2502,7 +2502,7 @@
           "mergedAt": "2026-12-25T17:17:28Z",
           "rung": "contributor",
           "sentence": "One of our tests failed now and then on a busy machine, although nothing was broken. It now waits until the page stands still before it presses.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2934,7 +2934,7 @@
           "mergedAt": "2026-12-25T16:58:35Z",
           "rung": "contributor",
           "sentence": "When a GitHub users grid scrolls and reuses a row for someone without an avatar, full name, or username, those fields now clear cleanly instead of keeping the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3352,7 +3352,7 @@
           "mergedAt": "2026-12-25T17:22:07Z",
           "rung": "contributor",
           "sentence": "If you start the check for code alignment without saying what it should look at, it now tells you that it checked nothing and what to run instead. Before, it…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3692,7 +3692,7 @@
           "mergedAt": "2026-12-25T19:22:35Z",
           "rung": "contributor",
           "sentence": "When a calendar's week starts on Monday or Saturday, opening it on an earlier day of the week like Sunday now stays on the current week instead of jumping…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3807,5 +3807,5 @@
       ]
     }
   ],
-  "digest": "9bd1b6c0599d2bc1dbdd8fbd1690998605c129476f0587bf46352d8cc086c6ce"
+  "digest": "3a02f9dcd5f94eada6dfe219f31c0d100e48bfc0457bf29de216db26e19df8e6"
 }
