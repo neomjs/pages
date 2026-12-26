@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T00:22:28Z",
+  "cursor": "2026-12-26T07:13:26Z",
   "accounts": [
     {
       "id": 6301,
@@ -152,6 +152,24 @@
       ],
       "count": 1,
       "firstMerge": "2020-05-23T13:47:27Z"
+    },
+    {
+      "id": 8329443,
+      "logins": [
+        "lschiaffino"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-26T03:40:56Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24932,
+          "mergedAt": "2026-12-26T03:40:56Z",
+          "rung": "contributor",
+          "sentence": "Shorthand DOM listener configs with top-level `priority` or `local: true` now work the same way as nested object configs — prioritized listeners order and…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 8777777,
@@ -348,7 +366,7 @@
       "logins": [
         "musaaak"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-25T11:01:25Z",
       "merges": [
         {
@@ -389,6 +407,14 @@
           "mergedAt": "2026-12-25T23:03:46Z",
           "rung": "returning",
           "sentence": "Submenus opened inside a popped-out window now stay in that window instead of jumping back to the main window, and moving a menu to another window moves all…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24982,
+          "mergedAt": "2026-12-26T06:19:19Z",
+          "rung": "returning",
+          "sentence": "Keyboard users navigating an accordion tree with Up and Down can now press Left and Right to expand, collapse, or move from the row currently holding focus…",
           "sealed": false
         }
       ]
@@ -488,7 +514,7 @@
       "logins": [
         "tadatrolai"
       ],
-      "count": 34,
+      "count": 37,
       "firstMerge": "2026-12-13T22:28:38Z",
       "merges": [
         {
@@ -665,7 +691,7 @@
           "mergedAt": "2026-12-25T07:18:59Z",
           "rung": "bronze",
           "sentence": "buttons inside left- or right-docked toolbars now stretch vertically to fit their rotated text and icons instead of spilling out over neighbouring labels.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -753,6 +779,30 @@
           "mergedAt": "2026-12-25T22:45:38Z",
           "rung": "silver",
           "sentence": "moving a rectangle that came straight from the browser now gives back a complete rectangle, where it used to give back one with holes in it.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24989,
+          "mergedAt": "2026-12-26T04:49:38Z",
+          "rung": "silver",
+          "sentence": "destroying a Popover plugin or its button now cleanly removes the popover container, hover listeners, and anchor styles without leaking them, standalone…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24975,
+          "mergedAt": "2026-12-26T05:41:54Z",
+          "rung": "silver",
+          "sentence": "destroying a MagicMoveText component now cleanly unregisters its resize observer and ignores late observer callbacks, creating one without `cycleTexts` no…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24977,
+          "mergedAt": "2026-12-26T07:13:26Z",
+          "rung": "silver",
+          "sentence": "Inserting multiple tabs at once into an active tab container now reliably activates the last inserted tab regardless of browser mount order, both for regular…",
           "sealed": false
         }
       ]
@@ -890,11 +940,29 @@
       ]
     },
     {
+      "id": 66111825,
+      "logins": [
+        "AndrewDisco"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-26T03:40:52Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25001,
+          "mergedAt": "2026-12-26T03:40:52Z",
+          "rung": "contributor",
+          "sentence": "List components behave identically, with their source files ordered consistently and documented cleanly so future changes are easier to read and maintain.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 66988321,
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 1,
+      "count": 3,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -903,6 +971,22 @@
           "mergedAt": "2026-12-25T14:57:49Z",
           "rung": "contributor",
           "sentence": "Contributors running the unit test suite on Windows will now see the workbench examples check pass instead of failing on backslash file paths or Windows…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25030,
+          "mergedAt": "2026-12-26T05:51:26Z",
+          "rung": "contributor",
+          "sentence": "Theme Variables Explorer's browser test now waits for theme values to finish resolving before measuring cards, eliminating false CI failures on unrelated pull…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25031,
+          "mergedAt": "2026-12-26T06:58:20Z",
+          "rung": "contributor",
+          "sentence": "Release maintainers now get an early warning and an exact character count whenever a draft release note would exceed GitHub's 125,000-character release limit,…",
           "sealed": false
         }
       ]
@@ -1250,7 +1334,7 @@
       "logins": [
         "TuanChill"
       ],
-      "count": 3,
+      "count": 5,
       "firstMerge": "2026-12-25T13:51:24Z",
       "merges": [
         {
@@ -1275,6 +1359,22 @@
           "mergedAt": "2026-12-25T18:00:13Z",
           "rung": "contributor",
           "sentence": "Turning off `resizable` on a grid column header button now removes any active resize handle, cancels an in-progress column resize, and stops further resizing…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25019,
+          "mergedAt": "2026-12-26T03:48:11Z",
+          "rung": "contributor",
+          "sentence": "The Theme Variables Explorer's controller now registers under its own class name instead of colliding with its parent controller, so unit tests and…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25022,
+          "mergedAt": "2026-12-26T04:56:27Z",
+          "rung": "returning",
+          "sentence": "Seven API reference pages now show HTML tag examples in readable inline code formatting instead of raw tags mixed into sentences.",
           "sealed": false
         }
       ]
@@ -1502,7 +1602,7 @@
       "logins": [
         "Bashamega"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T18:53:47Z",
       "merges": [
         {
@@ -1511,6 +1611,14 @@
           "mergedAt": "2026-12-25T18:53:47Z",
           "rung": "contributor",
           "sentence": "Resetting a time field — either directly or through a parent form — now applies the new value cleanly, clears dirty/error state, and handles 12-hour strings…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25032,
+          "mergedAt": "2026-12-26T07:03:21Z",
+          "rung": "contributor",
+          "sentence": "Rotating a `Circle` component along X or Y starting from `0` degrees, or setting a title after it was empty, now actually updates the circle instead of…",
           "sealed": false
         }
       ]
@@ -1544,7 +1652,7 @@
       "logins": [
         "Nano001n"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-23T07:39:48Z",
       "merges": [
         {
@@ -1593,6 +1701,14 @@
           "mergedAt": "2026-12-25T20:59:38Z",
           "rung": "returning",
           "sentence": null,
+          "sealed": false
+        },
+        {
+          "repo": "github-content-sync",
+          "number": 28,
+          "mergedAt": "2026-12-26T03:31:35Z",
+          "rung": "returning",
+          "sentence": "People looking for open Engine work will stop seeing nineteen issues that have already moved to other repositories.",
           "sealed": false
         }
       ]
@@ -2201,7 +2317,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2242,6 +2358,14 @@
           "mergedAt": "2026-12-25T23:34:57Z",
           "rung": "returning",
           "sentence": "Whoever opens one of these 61 Portal classes, a person or an agent, reads a first sentence now that says what the class really does.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 24974,
+          "mergedAt": "2026-12-26T03:30:39Z",
+          "rung": "returning",
+          "sentence": "Internal engine startup and worker files now follow the repository's variable-declaration style consistently without changing how apps run.",
           "sealed": false
         }
       ]
@@ -2925,7 +3049,7 @@
       "logins": [
         "Krshs90"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-22T04:48:08Z",
       "merges": [
         {
@@ -2959,6 +3083,14 @@
           "rung": "contributor",
           "sentence": "developers configuring an accordion tree can now override just one store field mapping (such as the icon field) without losing the default header and text…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 24991,
+          "mergedAt": "2026-12-26T04:04:03Z",
+          "rung": "returning",
+          "sentence": "a Kanban board on a store that creates its records late now puts a card where you drop it. Before, every card you dropped at a certain place landed at the…",
+          "sealed": false
         }
       ]
     },
@@ -3615,5 +3747,5 @@
       ]
     }
   ],
-  "digest": "26e8e6d6643c87daec8fe5be6ee42549b9bc51e6c3bb4504f4dc9c4cfb63d3df"
+  "digest": "4a7fa33f456ccb7b032fac9210fc7d389f12fd89cc7b3c5cb18e871c8610f0f7"
 }
