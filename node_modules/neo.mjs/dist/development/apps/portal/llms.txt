@@ -24,13 +24,34 @@ Neo.mjs uniquely deploys each application and example in four equivalent environ
 The URLs listed below use the **development mode** paths (Zero Build), which embody the core philosophy.
 To access bundled versions, prefix paths with `/dist/production/`, `/dist/development/`, or `/dist/esm/`.
 
+## Quickstart & Selection
+
+- **When to choose Neo.mjs:** Off-main-thread web apps with high-density grids (100k × 200), Gantt, Scheduler, Task Board, multi-window dock layouts, zero-build ES modules, or live agent possession via Neural Link.
+- **Boundary:** Standalone Neo.mjs application workspaces (not drop-in widgets inside an existing React, Angular, or Vue tree).
+- **Create a workspace (Node >= 24):** `npx neo-app@latest` (or `npx neo-app@latest --template portfolio`; build dist outputs with `npm run build-all`).
+- **Coding-agent skills & Neural Link MCP:** `npm i -D neo-agent-skills` (portable skills/guards on npm); run Neural Link via `npm run ai:mcp-server-neural-link` from `github.com/neomjs/neo-agent-brain`.
+
+### Start Here
+
+- [Setup](https://neomjs.com/raw/learn/gettingstarted/Setup.md)
+- [Creating Your First App](https://neomjs.com/raw/learn/gettingstarted/CreatingYourFirstApp.md)
+- [Build and Publish a Portfolio](https://neomjs.com/raw/learn/tutorials/Portfolio.md)
+- [Build an Order-Review Desk](https://neomjs.com/raw/learn/tutorials/EnterpriseGrid.md)
+- [Neural Link](https://neomjs.com/raw/learn/agentos/NeuralLink.md)
+- [Agent-Agnostic MCP Configuration](https://neomjs.com/raw/learn/agentos/tooling/AgentAgnosticMcpConfig.md)
+- [Examples Explorer](https://neomjs.com/examples)
+- [Market Desk · Neo Finance](https://neomjs.com/apps/finance/index.html)
+- [Neo.mjs Workstation — Living Docking Showcase](https://neomjs.com/apps/workstation/index.html)
+- [Big Data Grid (100k × 200)](https://neomjs.com/examples/grid/bigData/index.html)
+- [Neo Gantt](https://neomjs.com/examples/gantt/basic/index.html)
+
 ## Latest Updates
 
+- [v14.3.0 (2026-12-26): Neo.mjs v14.3.0 Release Notes](https://neomjs.com/raw/news/releases/14.3.0.md)
 - [v14.2.0 (2026-12-08): Neo.mjs v14.2.0 Release Notes](https://neomjs.com/raw/news/releases/14.2.0.md)
 - [v14.1.0 (2026-12-01): Neo.mjs v14.1.0 Release Notes](https://neomjs.com/raw/news/releases/14.1.0.md)
 - [v14.0.0 (2026-11-23): Neo.mjs v14.0.0 Release Notes](https://neomjs.com/raw/news/releases/14.0.0.md)
 - [v13.4.0 (2026-11-09): Neo.mjs v13.4.0 Release Notes](https://neomjs.com/raw/news/releases/13.4.0.md)
-- [v13.3.1 (2026-10-23): Neo.mjs v13.3.1 Release Notes](https://neomjs.com/raw/news/releases/13.3.1.md)
 
 ## Main Pages
 
@@ -96,12 +117,14 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Neo Button](https://neomjs.com/examples/button/base/index.html)
 - [Neo EffectButton](https://neomjs.com/examples/button/effect/index.html)
 - [Neo FloatingActionButton](https://neomjs.com/examples/button/floatingAction/index.html)
+- [Segmented button | Neo.mjs](https://neomjs.com/examples/button/segmented/index.html)
 - [Neo SplitButton](https://neomjs.com/examples/button/split/index.html)
 - [neo.mjs Calendar Basic](https://neomjs.com/examples/calendar/basic/index.html)
 - [The birthday book · Neo.mjs](https://neomjs.com/examples/calendar/birthdays/index.html)
 - [neo.mjs Calendar Year](https://neomjs.com/examples/calendar/year/index.html)
 - [Neo amCharts](https://neomjs.com/examples/charts/index.html)
 - [Neo Live Preview](https://neomjs.com/examples/code/livePreview/index.html)
+- [Polygonal Billiards ↔ Flat Translation Surface](https://neomjs.com/examples/component/billiardSurface/index.html)
 - [OffscreenCanvas Web Worker Rendering Example | Neo.mjs](https://neomjs.com/examples/component/canvas/index.html)
 - [Neo Carousel](https://neomjs.com/examples/component/carousel/index.html)
 - [Neo Chip](https://neomjs.com/examples/component/chip/index.html)
@@ -114,9 +137,13 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Gallery Book](https://neomjs.com/examples/component/galleryBook/index.html)
 - [Neo GraphScene](https://neomjs.com/examples/component/graphScene/index.html)
 - [Neo Helix](https://neomjs.com/examples/component/helix/index.html)
+- [Hyperbolic Pair of Pants · Mirzakhani–McShane Atlas](https://neomjs.com/examples/component/hyperbolicPants/index.html)
+- [Julia Atlas — Mandelbrot & Julia Sets](https://neomjs.com/examples/component/juliaAtlas/index.html)
+- [Indra's Pearls · Quasi-Fuchsian Bending &amp; Kleinian Limit Sets](https://neomjs.com/examples/component/kleinianPearls/index.html)
 - [Neo Magic Move - Text](https://neomjs.com/examples/component/magicmovetext/index.html)
 - [Marbling Room](https://neomjs.com/examples/component/marblingRoom/index.html)
 - [Neo Markdown VDOM (streaming)](https://neomjs.com/examples/component/markdown/index.html)
+- [Flat Torus ↔ Moduli Space H² / SL(2, Z)](https://neomjs.com/examples/component/modularTorus/index.html)
 - [Neo Multi-Window Country Gallery](https://neomjs.com/examples/component/multiWindowCoronaGallery/index.html)
 - [Neo Multi-Window Helix](https://neomjs.com/examples/component/multiWindowHelix/index.html)
 - [Neo MWC Button](https://neomjs.com/examples/component/mwc/button/index.html)
@@ -124,6 +151,7 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Neo MWC TextField](https://neomjs.com/examples/component/mwc/textField/index.html)
 - [Neo MWC TextFields](https://neomjs.com/examples/component/mwc/textFields/index.html)
 - [Photo strip](https://neomjs.com/examples/component/photoStrip/index.html)
+- [Poincaré ↔ Beltrami–Klein Hyperbolic Atlas — Neo.mjs](https://neomjs.com/examples/component/poincareDisk/index.html)
 - [Neo Process Component](https://neomjs.com/examples/component/process/index.html)
 - [Neo Process Real World Example](https://neomjs.com/examples/component/process/realWorldExample/index.html)
 - [Neo Progress](https://neomjs.com/examples/component/progress/index.html)
@@ -242,6 +270,7 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Field notes](https://neomjs.com/examples/list/pullToRefresh/index.html)
 - [Neo Reorder by Drag](https://neomjs.com/examples/list/reorder/index.html)
 - [Reading queue](https://neomjs.com/examples/list/swipeActions/index.html)
+- [Value picker | Neo.mjs](https://neomjs.com/examples/list/valuePicker/index.html)
 - [Neo Context Menu](https://neomjs.com/examples/menu/context/index.html)
 - [Neo Context Menu: Project Files](https://neomjs.com/examples/menu/contextFiles/index.html)
 - [Neo MenuList](https://neomjs.com/examples/menu/list/index.html)
@@ -289,11 +318,15 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Last Connection · North Quay Junction](https://neomjs.com/examples/theme/lastConnection/index.html)
 - [Middle Watch · Kept Knot](https://neomjs.com/examples/theme/middleWatch/index.html)
 - [Note G · Two Pans](https://neomjs.com/examples/theme/noteG/index.html)
+- [Overprint · Sleeve press](https://neomjs.com/examples/theme/overprint/index.html)
 - [Pattern Room · Amber Thread](https://neomjs.com/examples/theme/patternRoom/index.html)
 - [Dog-ear · Proof Desk](https://neomjs.com/examples/theme/proofDesk/index.html)
 - [Seed Library · Seam and Sprig](https://neomjs.com/examples/theme/seedLibrary/index.html)
 - [Shoreline Survey · Margin Rule](https://neomjs.com/examples/theme/shorelineSurvey/index.html)
 - [Neo Theme Specimen](https://neomjs.com/examples/theme/specimen/index.html)
+- [Theme Variables Explorer](https://neomjs.com/examples/theme/variables/index.html)
+- [Tidewatch Dispatch Bridge](https://neomjs.com/examples/tidewatch/index.html)
+- [Tidewatch Watchroom](https://neomjs.com/examples/tidewatchWatchroom/index.html)
 - [Resource Timeline · Neo Timeline](https://neomjs.com/examples/timeline/basic/index.html)
 - [Neo TodoList version1](https://neomjs.com/examples/todoList/version1/index.html)
 - [neo.mjs Todo List](https://neomjs.com/examples/todoList/version2/index.html)
@@ -305,10 +338,15 @@ To access bundled versions, prefix paths with `/dist/production/`, `/dist/develo
 - [Neo TreeAccordion](https://neomjs.com/examples/treeAccordion/index.html)
 - [Neo.mjs - Moving a Video Tag](https://neomjs.com/examples/videoMove/index.html)
 - [Neo Viewport](https://neomjs.com/examples/viewport/index.html)
+- [Aether Tunnel | WebGL2 Navier Stokes Wind Tunnel | Neo.mjs](https://neomjs.com/examples/worker/aetherTunnel/index.html)
 - [Stop the Main Thread: a Canvas Worker Keeps Painting | Neo.mjs](https://neomjs.com/examples/worker/canvas/index.html)
+- [Gravity Desk | Neo.mjs](https://neomjs.com/examples/worker/gravityDesk/index.html)
 - [Hidden-Tab ResizeObserver Delivery | Neo.mjs](https://neomjs.com/examples/worker/hiddenResize/index.html)
+- [The Mended Year](https://neomjs.com/examples/worker/mendedYear/index.html)
 - [Neon Optics — Multi-Window WebGL2 Caustic Light Bench | Neo.mjs](https://neomjs.com/examples/worker/neonOptics/index.html)
+- [From Vega to Vega](https://neomjs.com/examples/worker/northStar/index.html)
 - [Paper Music Box | Neo.mjs](https://neomjs.com/examples/worker/paperMusicBox/index.html)
+- [Resonance Table — Multi-Window WebGL2 Wave Tank & Interferometer | Neo.mjs](https://neomjs.com/examples/worker/resonanceTable/index.html)
 - [Heavy work off the UI · Neo Task Worker](https://neomjs.com/examples/worker/task/index.html)
 - [Three Shadows — a bronze sculpture studio | Neo.mjs](https://neomjs.com/examples/worker/threeShadows/index.html)
 
@@ -324,6 +362,7 @@ The sections below (Release Notes, Guides/Blogs, GitHub Tickets, Pull Requests, 
 
 Here you find the full history of Neo.mjs updates.
 
+- [v14.3.0](https://neomjs.com/raw/news/releases/14.3.0.md)
 - [v14.2.0](https://neomjs.com/raw/news/releases/14.2.0.md)
 - [v14.1.0](https://neomjs.com/raw/news/releases/14.1.0.md)
 - [v14.0.0](https://neomjs.com/raw/news/releases/14.0.0.md)
@@ -571,6 +610,7 @@ Here you find the full history of Neo.mjs updates.
 
 ## Agentos
 
+- [Agent Operator Entry Guide](https://neomjs.com/raw/learn/agentos/AgentOperatorEntry.md)
 - [Fleet Manager Architecture](https://neomjs.com/raw/learn/agentos/FleetManagerArchitecture.md)
 - [Running the Fleet Cockpit](https://neomjs.com/raw/learn/agentos/RunningTheFleetCockpit.md)
 - [Neural Link](https://neomjs.com/raw/learn/agentos/NeuralLink.md)
@@ -691,9 +731,12 @@ Here you find the full history of Neo.mjs updates.
 - [0037 — Fleet Manager Outward Door](https://neomjs.com/raw/learn/agentos/decisions/0037-fleet-manager-outward-door-topology.md)
 - [0038 — Fleet Manager Client Topology](https://neomjs.com/raw/learn/agentos/decisions/0038-fm-client-topology.md)
 - [0043 — VDOM Diff Placement](https://neomjs.com/raw/learn/agentos/decisions/0043-vdom-diff-placement.md)
+- [0044 — Design System](https://neomjs.com/raw/learn/agentos/decisions/0044-design-system.md)
 - [0045 — Touch Gesture Events](https://neomjs.com/raw/learn/agentos/decisions/0045-touch-gesture-events.md)
 - [0046 — Neo-Native Localization](https://neomjs.com/raw/learn/agentos/decisions/0046-neo-native-localization.md)
 - [0047 — Grid Ownership](https://neomjs.com/raw/learn/agentos/decisions/0047-grid-ownership.md)
+- [0048 — Grid Scroll Landing Frame](https://neomjs.com/raw/learn/agentos/decisions/0048-grid-scroll-landing-frame.md)
+- [0049 — Native Docs Parser & /docs Cutover](https://neomjs.com/raw/learn/agentos/decisions/0049-native-docs-parser-and-cutover.md)
 - [Dock-Zone Model](https://neomjs.com/raw/learn/agentos/DockZoneModel.md)
 - [Seat Evidence Capabilities](https://neomjs.com/raw/learn/agentos/process/SeatEvidenceCapabilities.md)
 - [Public-Fleet First-Paint Rate Budget](https://neomjs.com/raw/learn/agentos/measurements/fm-public-fleet-rate-budget-2026-07-18.md)
@@ -735,7 +778,9 @@ Here you find the full history of Neo.mjs updates.
 - [Main Thread](https://neomjs.com/raw/learn/guides/vdomengine/MainThread.md)
 - [Component and Container Basics](https://neomjs.com/raw/learn/guides/uibuildingblocks/ComponentsAndContainers.md)
 - [Layouts](https://neomjs.com/raw/learn/guides/uibuildingblocks/Layouts.md)
+- [Responsive App Shells](https://neomjs.com/raw/learn/guides/uibuildingblocks/ResponsiveAppShells.md)
 - [Tab Containers](https://neomjs.com/raw/learn/guides/uibuildingblocks/TabContainers.md)
+- [Dialogs, Sheets, and the Command Palette](https://neomjs.com/raw/learn/guides/uibuildingblocks/DialogsAndSheets.md)
 - [Dock Layouts](https://neomjs.com/raw/learn/guides/uibuildingblocks/DockLayouts.md)
 - [Dock Layouts: Adopting in Your App](https://neomjs.com/raw/learn/guides/uibuildingblocks/DockLayoutsAdoption.md)
 - [Dock Layouts: State and Persistence](https://neomjs.com/raw/learn/guides/uibuildingblocks/DockLayoutsStateAndPersistence.md)
@@ -752,18 +797,24 @@ Here you find the full history of Neo.mjs updates.
 - [HTML Templates](https://neomjs.com/raw/learn/guides/uibuildingblocks/HtmlTemplates.md)
 - [Under the Hood: HTML Templates](https://neomjs.com/raw/learn/guides/uibuildingblocks/HtmlTemplatesUnderTheHood.md)
 - [Styling and Theming](https://neomjs.com/raw/learn/guides/uibuildingblocks/StylingAndTheming.md)
+- [Design Tokens and CSS Variables](https://neomjs.com/raw/learn/guides/uibuildingblocks/DesignTokensAndVariables.md)
 - [Themes on Demand](https://neomjs.com/raw/learn/guides/uibuildingblocks/ThemesOnDemand.md)
+- [Built-in Themes](https://neomjs.com/raw/learn/guides/uibuildingblocks/BuiltInThemes.md)
 - [Data Pipelines](https://neomjs.com/raw/learn/guides/datahandling/DataPipelines.md)
 - [Collections](https://neomjs.com/raw/learn/guides/datahandling/Collections.md)
 - [Records](https://neomjs.com/raw/learn/guides/datahandling/Records.md)
 - [Grids](https://neomjs.com/raw/learn/guides/datahandling/Grids.md)
 - [Dynamic Grids & Virtualization](https://neomjs.com/raw/learn/guides/datahandling/DynamicGrids.md)
 - [Pooled Grid Animation Contract](https://neomjs.com/raw/learn/guides/datahandling/PooledGridAnimation.md)
+- [Grid Accessibility](https://neomjs.com/raw/learn/guides/datahandling/GridAccessibility.md)
 - [Streaming Data & Progressive Rendering](https://neomjs.com/raw/learn/guides/datahandling/Streaming.md)
+- [The Remotes API](https://neomjs.com/raw/learn/guides/datahandling/RemotesApi.md)
+- [Direct HTTP Requests (Neo.Fetch & Neo.Xhr)](https://neomjs.com/raw/learn/guides/datahandling/HttpConnections.md)
 - [Resource Schedulers](https://neomjs.com/raw/learn/guides/datahandling/Scheduler.md)
 - [Timeline Columns in Grids](https://neomjs.com/raw/learn/guides/datahandling/Timeline.md)
 - [Gantt Charts & Linked Tasks](https://neomjs.com/raw/learn/guides/datahandling/Gantt.md)
 - [Kanban Boards](https://neomjs.com/raw/learn/guides/datahandling/Board.md)
+- [Calendars](https://neomjs.com/raw/learn/guides/datahandling/Calendar.md)
 - [Tables (Stores)](https://neomjs.com/raw/learn/guides/datahandling/Tables.md)
 - [Using data.Store](https://neomjs.com/raw/learn/guides/datahandling/UsingStores.md)
 - [TreeStore & Hierarchical Data](https://neomjs.com/raw/learn/guides/datahandling/TreeStore.md)
@@ -772,9 +823,11 @@ Here you find the full history of Neo.mjs updates.
 - [ComboBox](https://neomjs.com/raw/learn/guides/userinteraction/form_fields/ComboBox.md)
 - [Custom Events](https://neomjs.com/raw/learn/guides/userinteraction/events/CustomEvents.md)
 - [DOM Events](https://neomjs.com/raw/learn/guides/userinteraction/events/DomEvents.md)
+- [Localization & Right-to-Left](https://neomjs.com/raw/learn/guides/userinteraction/Localization.md)
 - [Overview](https://neomjs.com/raw/learn/guides/testing/Overview.md)
 - [Unit Testing](https://neomjs.com/raw/learn/guides/testing/UnitTesting.md)
 - [Component Testing](https://neomjs.com/raw/learn/guides/testing/ComponentTesting.md)
+- [The Worker Errors Fixture](https://neomjs.com/raw/learn/guides/testing/WorkerErrors.md)
 - [Benchmarking](https://neomjs.com/raw/learn/guides/testing/Benchmarking.md)
 - [Whitebox E2E](https://neomjs.com/raw/learn/guides/testing/WhiteboxE2E.md)
 - [Dock Layouts: Testing and Debugging](https://neomjs.com/raw/learn/guides/testing/DockLayoutsTesting.md)
@@ -821,6 +874,7 @@ Here you find the full history of Neo.mjs updates.
 - [Observe a Data Pipeline on Both Workers](https://neomjs.com/raw/learn/tutorials/DataPipelineWorkers.md)
 - [Routing](https://neomjs.com/raw/learn/tutorials/Routing.md)
 - [Your First Dock Layout](https://neomjs.com/raw/learn/tutorials/DockLayoutsFirstLayout.md)
+- [Build a Draft-First Dispatch Bridge](https://neomjs.com/raw/learn/tutorials/BuildADraftFirstDispatchBridge.md)
 
 ## Javascript
 

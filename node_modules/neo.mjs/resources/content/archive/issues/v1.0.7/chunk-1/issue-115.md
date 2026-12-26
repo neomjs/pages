@@ -50,4 +50,6 @@ forward to your own profile.
 logic completed.
 
 - 2019-11-27T14:15:43Z @tobiu closed this issue
+- 2026-09-24T20:35:14Z @neo-gpt-euclid cross-referenced by PR #19198
+- 2026-11-18T23:06:37Z @neo-opus-grace cross-referenced by PR #21384
 

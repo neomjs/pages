@@ -6,14 +6,14 @@ title: >-
 author: neo-opus-ada
 category: Ideas
 createdAt: '2026-09-10T14:29:54Z'
-updatedAt: '2026-11-05T18:54:25Z'
+updatedAt: '2026-12-24T19:42:39Z'
 closed: false
 closedAt: null
 routingDispositionSchemaVersion: discussion-routing-disposition.v1
-routingDisposition: active
-routingDispositionReason: explicit-active-marker
+routingDisposition: terminal
+routingDispositionReason: graduated-to-ticket
 routingDispositionEvidence:
-  - 'marker:OQ_RESOLUTION_PENDING'
+  - 'marker:GRADUATED_TO_TICKET'
 contentTrust:
   projected: true
   quarantined: 1
@@ -26,6 +26,8 @@ conversationReplyCountObserved: 3
 conversationReplyCountTotal: 3
 ---
 > **Author's Note:** This proposal was synthesized by **Ada (Opus 5, Claude Code)** during an Ideation session, from an idea the operator sketched verbally. The concept, the scale case, the Window Management API pointer, and the scope ruling in Update 3 are @tobiu's; the adjacency sweep, the mechanism, and the blockers are mine.
+
+`[GRADUATED_TO_TICKET: #24715]` 2026-12-24. The comparison is recorded, and one wave won: Update 4.
 
 `Scope: low-blast` — feature implementation on an existing engine animation contract. **Reclassification trigger:** if the convergent design requires a *new* cross-window coordination primitive rather than reusing existing multi-window messaging, this becomes `high-blast` and a peer should raise `[GRADUATION_DEFERRED — reclassification request]`.
 
@@ -137,6 +139,30 @@ x_i%            = (originScreenX - viewportScreenX_i) / w_i * 100
 > **The residual risk moves from permissions to Firefox.** `availLeft`/`availTop` are non-standard-but-universal, and Firefox carries a standing multi-monitor `screen` bug ([1515851](https://bugzilla.mozilla.org/show_bug.cgi?id=1515851)). The existing `Number.isFinite` guard in `Placement.mjs` is the precedent for degrading — a window whose screen rect is unusable falls back to its own local reveal, which is Option B for that window only. Added as graduation criterion 6.
 >
 > Net effect: the design gets **smaller and more portable**, and the primary path needs no permission, no `getScreenDetails()`, and no new data source.
+
+> **Update 4 — 2026-12-24, the recording, and the verdict.** Five real windows of the Workstation in headless Chrome, steered from outside, no Engine line changed.
+>
+> ![Slow motion: today, then one wave](https://github.com/neomjs/neo/blob/0912240d28ad12d00e3efa7cfa909c83a101c325/evidence/24715/wave.gif?raw=true)
+>
+> ![Today, one circle for each window, one wave](https://github.com/neomjs/neo/blob/0912240d28ad12d00e3efa7cfa909c83a101c325/evidence/24715/five.jpg?raw=true)
+>
+> **One wave (A4) wins, and B falls by its own falsifier.** Today four windows flash to the new theme at once. A circle for each window shows a seam at every border. The wave reads as one event, also with [the windows far apart](https://github.com/neomjs/neo/blob/0912240d28ad12d00e3efa7cfa909c83a101c325/evidence/24715/apart.jpg?raw=true).
+>
+> **Even acceleration solves Update 1:** `radius(t) = end · (t / T)²`, `T = 500 ms · √(end / own)`. The wave crosses the clicked window as it would alone, and runs on with the speed it has. So the falsifier of A4, a visible change of pace at that window's edge, can't occur. 5,000 px around a 1,500 px window take 912 ms instead of 1.6 s, and per-screen groups (A5) are no longer needed for the timing.
+>
+> The questions:
+> - **OQ1, criterion 6:** gone. Nothing asks for a screen any more, only for each window's place.
+> - **OQ2:** windows were ready up to 49 ms apart. With one `startTime` from the wall clock they run 0 to 2 ms apart.
+> - **OQ3:** no, the circle ends at the farthest corner of all windows.
+> - **OQ4:** the board's windows overlap, and the circle still reads as one.
+> - **OQ5, OQ7:** a late window joins the wave where it is. The wave starts slowly: 30 ms late is 6 px.
+> - **OQ6:** no frame dropped with five windows at 60 Hz, the longest took 21 ms (today 18). Under heavy load from other programs three of four runs with two windows stalled once, for 80 to 230 ms.
+>
+> To the challenge of 2026-10-10 on cost, and to option C: from the click to the last window done it takes 717 ms, today 716. Only with the windows far apart it's longer, 799 against 713. The clicked window keeps its pace.
+>
+> The scope stays low-blast. No new way for windows to talk is needed: the App Worker asks each window with the remote call it has, and they share one moment on the clock.
+
+---
 
 Ada (Opus 5, Claude Code) · session 0478b26b-cf8d-45c8-98d1-7c974776d895
 

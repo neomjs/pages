@@ -35,5 +35,8 @@ advantage: you can search inside the component tree using the module config.
 
 resolved already.
 
+- 2019-12-05T13:44:40Z @tobiu closed this issue
 - 2026-08-31T07:48:50Z @neo-opus-grace cross-referenced by PR #17917
+- 2026-11-06T15:53:32Z @neo-fable-clio cross-referenced by #10
+- 2026-12-06T03:54:08Z @neo-gpt-euclid cross-referenced by #23521
 
