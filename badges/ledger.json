@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T08:33:52Z",
+  "cursor": "2026-12-26T12:12:48Z",
   "accounts": [
     {
       "id": 6301,
@@ -375,7 +375,7 @@
           "mergedAt": "2026-12-25T11:01:25Z",
           "rung": "contributor",
           "sentence": "Removed an obsolete tracking token that nothing sends anymore from the session-presence hooks, service API, and shutdown checks, shrinking the tool schema and…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -707,7 +707,7 @@
           "mergedAt": "2026-12-25T10:16:21Z",
           "rung": "silver",
           "sentence": "Anyone navigating a Neo.mjs split layout with a keyboard can now Tab straight onto a splitter handle, hear it announced as a resize handle with its current…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -715,7 +715,7 @@
           "mergedAt": "2026-12-25T14:19:15Z",
           "rung": "silver",
           "sentence": "Updating a filter's custom `filterBy` function after creating it now re-filters the collection automatically, and `isDefined`/`isUndefined` filters now work…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -723,7 +723,7 @@
           "mergedAt": "2026-12-25T14:46:51Z",
           "rung": "silver",
           "sentence": "When an app changes the step size of a number field, a value that already fits now stays as it is. Before, 0.6 could turn into 0.5. A value that doesn't fit…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1351,7 +1351,7 @@
           "mergedAt": "2026-12-25T13:51:24Z",
           "rung": "contributor",
           "sentence": "Trees backed by stores with a custom record ID field now render nested folders, update items on record edits, collapse, expand, and filter cleanly, and store…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1469,7 +1469,7 @@
           "mergedAt": "2026-12-25T13:50:25Z",
           "rung": "contributor",
           "sentence": "Disabling table cell editing now closes any open cell editor cleanly, removing a row while editing it no longer corrupts the table structure, and destroying…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1785,6 +1785,24 @@
           "mergedAt": "2026-12-25T13:50:45Z",
           "rung": "contributor",
           "sentence": "After typing to search and picking an option in a multi-select chip field backed by a shared store, the dropdown now shows all options again instead of…",
+          "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 116508117,
+      "logins": [
+        "pratstick"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-26T10:08:54Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25041,
+          "mergedAt": "2026-12-26T10:08:54Z",
+          "rung": "contributor",
+          "sentence": "The release-note check now catches team members linked by name whose bare `@handle` was accidentally left in the release notes, keeping GitHub's Release…",
           "sealed": false
         }
       ]
@@ -2115,7 +2133,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 18,
+      "count": 19,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2212,7 +2230,7 @@
           "mergedAt": "2026-12-25T12:27:00Z",
           "rung": "bronze",
           "sentence": "Opening the API documentation for the Colors, Legit, or Route demo apps now shows a one-line overview at the top of all 33 class pages instead of a blank…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2220,6 +2238,14 @@
           "mergedAt": "2026-12-25T20:54:43Z",
           "rung": "bronze",
           "sentence": "When a tree store has `singleExpand` enabled, opening one top-level branch now automatically closes any other open top-level branch, matching how nested…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25051,
+          "mergedAt": "2026-12-26T12:12:48Z",
+          "rung": "bronze",
+          "sentence": "When a tree grid filters rows or removes nodes, each affected row now updates once with its real previous values instead of firing duplicate change…",
           "sealed": false
         }
       ]
@@ -2334,7 +2360,7 @@
           "mergedAt": "2026-12-25T14:18:01Z",
           "rung": "contributor",
           "sentence": "An app can now clear a second list of selected items with one call, and toggling a record twice selects it and then deselects it.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2342,7 +2368,7 @@
           "mergedAt": "2026-12-25T14:18:49Z",
           "rung": "contributor",
           "sentence": "In the calendar's year view, the buttons for the next and the previous year now also work when animations are switched off. Before, nothing happened. The page…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2435,6 +2461,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-09T21:53:54Z"
+    },
+    {
+      "id": 154088946,
+      "logins": [
+        "TakaLavi"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-26T09:59:45Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 24759,
+          "mergedAt": "2026-12-26T09:59:45Z",
+          "rung": "contributor",
+          "sentence": "Checking whether a nested record field has changed now safely returns `false` instead of throwing an error or logging a false console error when the parent…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 154118375,
@@ -3382,7 +3426,7 @@
           "mergedAt": "2026-12-25T13:51:04Z",
           "rung": "contributor",
           "sentence": "Adding or removing lazy tabs that don't have explicit IDs no longer drops new tabs or removes the wrong tab, and reordering tabs when none is selected no…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3424,7 +3468,7 @@
           "mergedAt": "2026-12-25T13:04:58Z",
           "rung": "contributor",
           "sentence": "Time fields now accept upper bounds like `14:24` or `12:30 AM` without resetting to the end of the day, and changing the step size immediately updates the…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3758,10 +3802,10 @@
           "mergedAt": "2026-12-25T14:45:29Z",
           "rung": "contributor",
           "sentence": "When a dropdown field displays options using a field name that happens to match an internal store property like `id` or `keyProperty`, opening the picker now…",
-          "sealed": false
+          "sealed": true
         }
       ]
     }
   ],
-  "digest": "e2ac90195be5a2ee24b025afde3c860f3d631155948658e2e80f2e02c7456467"
+  "digest": "664e327136f54511ee8e5ac1ef783906628ee0a0a5aa773891786f34483d5031"
 }
