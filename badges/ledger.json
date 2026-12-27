@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-27T13:07:14Z",
+  "cursor": "2026-12-27T18:11:08Z",
   "accounts": [
     {
       "id": 6301,
@@ -962,7 +962,7 @@
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 3,
+      "count": 7,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -988,6 +988,38 @@
           "rung": "contributor",
           "sentence": "Release maintainers now get an early warning and an exact character count whenever a draft release note would exceed GitHub's 125,000-character release limit,…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25125,
+          "mergedAt": "2026-12-27T14:09:07Z",
+          "rung": "contributor",
+          "sentence": "You can now copy a usable import directly from the class page, see the first settings without scrolling past a long description, and change the toolbar's…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1373,
+          "mergedAt": "2026-12-27T16:36:12Z",
+          "rung": "returning",
+          "sentence": "when GitHub has a bad day, our tests for the agent cards stay green. A real fault on those cards is no longer mistaken for the network.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25298,
+          "mergedAt": "2026-12-27T18:08:21Z",
+          "rung": "returning",
+          "sentence": "When a batch edit, Undo, or Redo fails midway through updating a table's rows, every row now snaps back to its original state instead of leaving half-applied…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25137,
+          "mergedAt": "2026-12-27T18:11:08Z",
+          "rung": "returning",
+          "sentence": "Apps using the Scheduler can now turn on single-booking selection and bind it to a details panel so clicking or pressing Enter on a shift highlights it…",
+          "sealed": false
         }
       ]
     },
@@ -1004,7 +1036,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 12,
+      "count": 13,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1101,6 +1133,14 @@
           "mergedAt": "2026-12-27T11:40:56Z",
           "rung": "bronze",
           "sentence": "Clicking **Connect** in Fleet Manager's status bar or plane switcher now opens the Connect tab directly with your current server address already filled in and…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 2824,
+          "mergedAt": "2026-12-27T17:51:18Z",
+          "rung": "bronze",
+          "sentence": "Before deploying or migrating the local Agent OS containers, our maintenance scripts now warn and block if any running container (including non-rebuilt…",
           "sealed": false
         }
       ]
@@ -2421,7 +2461,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -2431,6 +2471,14 @@
           "rung": "contributor",
           "sentence": "Filtering or clearing filters on unsorted collections, stores, and tree stores now refreshes alternating value bands immediately so adjacent matching rows…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25097,
+          "mergedAt": "2026-12-27T17:53:54Z",
+          "rung": "contributor",
+          "sentence": "The horizontal scrollbar now leaves space for pinned columns on first load, and gives that space back when the last pinned column disappears, even in an empty…",
+          "sealed": false
         }
       ]
     },
@@ -2455,7 +2503,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 8,
+      "count": 9,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2520,6 +2568,14 @@
           "mergedAt": "2026-12-27T10:09:16Z",
           "rung": "returning",
           "sentence": "Readers of the Codebase Overview now follow working links to the Agent OS repository instead of hitting removed local `/ai` paths.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25136,
+          "mergedAt": "2026-12-27T17:48:25Z",
+          "rung": "returning",
+          "sentence": "When a user maximizes or widens a Workstation tab pane, our end-to-end test now verifies that the tab bar actually recalculated its visible tabs for the…",
           "sealed": false
         }
       ]
@@ -3999,5 +4055,5 @@
       ]
     }
   ],
-  "digest": "f98f8f438e57be64892cd3799757ed30685240bafea249195fb2e21aaf2a06cf"
+  "digest": "37e9b431c0e33fc22f7db2a80dfd2451e9c697ab7c97e554e269700f41d16f9d"
 }
