@@ -167,7 +167,7 @@
           "mergedAt": "2026-12-26T03:40:56Z",
           "rung": "contributor",
           "sentence": "Shorthand DOM listener configs with top-level `priority` or `local: true` now work the same way as nested object configs — prioritized listeners order and…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -787,7 +787,7 @@
           "mergedAt": "2026-12-26T04:49:38Z",
           "rung": "silver",
           "sentence": "destroying a Popover plugin or its button now cleanly removes the popover container, hover listeners, and anchor styles without leaking them, standalone…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -795,7 +795,7 @@
           "mergedAt": "2026-12-26T05:41:54Z",
           "rung": "silver",
           "sentence": "destroying a MagicMoveText component now cleanly unregisters its resize observer and ignores late observer callbacks, creating one without `cycleTexts` no…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -953,7 +953,7 @@
           "mergedAt": "2026-12-26T03:40:52Z",
           "rung": "contributor",
           "sentence": "List components behave identically, with their source files ordered consistently and documented cleanly so future changes are easier to read and maintain.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1037,7 +1037,7 @@
           "mergedAt": "2026-12-26T00:22:28Z",
           "rung": "contributor",
           "sentence": "When one of our canvas pictures moves to another window, the old window sometimes says goodbye late. Until now that could wipe the picture in the new one, now…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1383,7 +1383,7 @@
           "mergedAt": "2026-12-26T03:48:11Z",
           "rung": "contributor",
           "sentence": "The Theme Variables Explorer's controller now registers under its own class name instead of colliding with its parent controller, so unit tests and…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1391,7 +1391,7 @@
           "mergedAt": "2026-12-26T04:56:27Z",
           "rung": "returning",
           "sentence": "Seven API reference pages now show HTML tag examples in readable inline code formatting instead of raw tags mixed into sentences.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1733,7 +1733,7 @@
           "mergedAt": "2026-12-26T03:31:35Z",
           "rung": "returning",
           "sentence": "People looking for open Engine work will stop seeing nineteen issues that have already moved to other repositories.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2416,7 +2416,7 @@
           "mergedAt": "2026-12-26T03:30:39Z",
           "rung": "returning",
           "sentence": "Internal engine startup and worker files now follow the repository's variable-declaration style consistently without changing how apps run.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3184,7 +3184,7 @@
           "mergedAt": "2026-12-26T04:04:03Z",
           "rung": "returning",
           "sentence": "a Kanban board on a store that creates its records late now puts a card where you drop it. Before, every card you dropped at a certain place landed at the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3849,5 +3849,5 @@
       ]
     }
   ],
-  "digest": "6122c49326226162d77840aa537f7229fa806ce8ddef3bb6543ca463d75d3f57"
+  "digest": "080a5139ea0163c7af8185760d1df71017fff19b45e8362ff5a4d7cfffb29129"
 }
