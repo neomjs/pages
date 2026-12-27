@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T23:43:09Z",
+  "cursor": "2026-12-27T10:09:16Z",
   "accounts": [
     {
       "id": 6301,
@@ -803,7 +803,7 @@
           "mergedAt": "2026-12-26T07:13:26Z",
           "rung": "silver",
           "sentence": "Inserting multiple tabs at once into an active tab container now reliably activates the last inserted tab regardless of browser mount order, both for regular…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -987,7 +987,7 @@
           "mergedAt": "2026-12-26T06:58:20Z",
           "rung": "contributor",
           "sentence": "Release maintainers now get an early warning and an exact character count whenever a draft release note would exceed GitHub's 125,000-character release limit,…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1004,7 +1004,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 4,
+      "count": 8,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1038,6 +1038,38 @@
           "rung": "contributor",
           "sentence": "When one of our canvas pictures moves to another window, the old window sometimes says goodbye late. Until now that could wipe the picture in the new one, now…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25052,
+          "mergedAt": "2026-12-27T07:27:33Z",
+          "rung": "returning",
+          "sentence": "Sharing one store across multiple Gallery, Helix, or Sitemap views now keeps that store alive when any single view switches stores or is destroyed, while…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1358,
+          "mergedAt": "2026-12-27T08:03:39Z",
+          "rung": "returning",
+          "sentence": "when one of the background services stops, the banner now says which one and why, instead of hiding the reason in a tooltip.",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1357,
+          "mergedAt": "2026-12-27T08:05:42Z",
+          "rung": "returning",
+          "sentence": "before the fleet has answered, the cockpit no longer claims that all is well with zero agents. It says \"not answered yet\" and shows no numbers and no green…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25110,
+          "mergedAt": "2026-12-27T09:41:38Z",
+          "rung": "returning",
+          "sentence": "Developers reading the paged grid example can understand why the table holds only one page while its toolbar shows the server's full matching total, and how…",
+          "sealed": false
         }
       ]
     },
@@ -1159,7 +1191,7 @@
           "mergedAt": "2026-12-26T07:25:28Z",
           "rung": "silver",
           "sentence": "Switching off a calendar's settings no longer makes the whole calendar disappear, and a misspelled view name no longer breaks the list of views.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1618,7 +1650,7 @@
       "logins": [
         "Bashamega"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-25T18:53:47Z",
       "merges": [
         {
@@ -1635,7 +1667,7 @@
           "mergedAt": "2026-12-26T07:03:21Z",
           "rung": "contributor",
           "sentence": "Rotating a `Circle` component along X or Y starting from `0` degrees, or setting a title after it was empty, now actually updates the circle instead of…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1643,6 +1675,14 @@
           "mergedAt": "2026-12-26T20:46:32Z",
           "rung": "contributor",
           "sentence": "When you move a draft into its own window, you can start typing the recipient without first clicking the To field.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25107,
+          "mergedAt": "2026-12-27T09:56:42Z",
+          "rung": "contributor",
+          "sentence": "Open What’s new on your phone and you can see which version added the examples, even when the first card’s description gets cut short.",
           "sealed": false
         }
       ]
@@ -1819,7 +1859,7 @@
           "mergedAt": "2026-12-26T10:08:54Z",
           "rung": "contributor",
           "sentence": "The release-note check now catches team members linked by name whose bare `@handle` was accidentally left in the release notes, keeping GitHub's Release…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2149,7 +2189,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 19,
+      "count": 20,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2263,6 +2303,14 @@
           "rung": "bronze",
           "sentence": "When a tree grid filters rows or removes nodes, each affected row now updates once with its real previous values instead of firing duplicate change…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25060,
+          "mergedAt": "2026-12-27T08:46:15Z",
+          "rung": "bronze",
+          "sentence": "Opening an unknown API reference link in the docs now still loads the full class list in the sidebar beside the \"not found\" message, so you can jump straight…",
+          "sealed": false
         }
       ]
     },
@@ -2367,7 +2415,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2425,6 +2473,14 @@
           "rung": "returning",
           "sentence": "The Portal's Examples gallery now opens on a live `\"What's new\"` group (`/examples/new`) that automatically lists the latest release's examples led by the…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25116,
+          "mergedAt": "2026-12-27T10:09:16Z",
+          "rung": "returning",
+          "sentence": "Readers of the Codebase Overview now follow working links to the Agent OS repository instead of hitting removed local `/ai` paths.",
+          "sealed": false
         }
       ]
     },
@@ -2443,6 +2499,24 @@
           "rung": "contributor",
           "sentence": "Updating sorter options like `sortBy`, `useTransformValue`, or `reapplyOnRecordChange` now actually takes effect and re-sorts collections and stores, passing…",
           "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 150046282,
+      "logins": [
+        "mrcoffeebean14"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T09:38:11Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25104,
+          "mergedAt": "2026-12-27T09:38:11Z",
+          "rung": "contributor",
+          "sentence": "The API reference now tells readers which generic Markdown or tree component to start with and what the reusable content-navigation classes add.",
+          "sealed": false
         }
       ]
     },
@@ -2500,7 +2574,7 @@
           "mergedAt": "2026-12-26T09:59:45Z",
           "rung": "contributor",
           "sentence": "Checking whether a nested record field has changed now safely returns `false` instead of throwing an error or logging a false console error when the parent…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3192,7 +3266,7 @@
           "mergedAt": "2026-12-26T08:33:52Z",
           "rung": "returning",
           "sentence": "This cleans up 31 code-style and JSDoc guideline items in the scheduler container and its drag zone without changing how the scheduler behaves.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3429,6 +3503,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-15T21:56:33Z"
+    },
+    {
+      "id": 225254219,
+      "logins": [
+        "vaniasingh46"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T08:51:08Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25039,
+          "mergedAt": "2026-12-27T08:51:08Z",
+          "rung": "contributor",
+          "sentence": "When a container's `formGroup` changes or a nested container moves into another group at runtime, every descendant form field that renders its path now…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 226082140,
@@ -3849,5 +3941,5 @@
       ]
     }
   ],
-  "digest": "95deea182518c9c3eafc7eef83d27c4b123608d983ddd29a324b9946ef8923da"
+  "digest": "1a571da580f7b0e926ec5571fc8266853527f33f43d3b00f226c6f71269ec355"
 }
