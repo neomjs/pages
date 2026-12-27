@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-27T10:09:16Z",
+  "cursor": "2026-12-27T13:07:14Z",
   "accounts": [
     {
       "id": 6301,
@@ -1004,7 +1004,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 8,
+      "count": 12,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1069,6 +1069,38 @@
           "mergedAt": "2026-12-27T09:41:38Z",
           "rung": "returning",
           "sentence": "Developers reading the paged grid example can understand why the table holds only one page while its toolbar shows the server's full matching total, and how…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1369,
+          "mergedAt": "2026-12-27T10:12:23Z",
+          "rung": "returning",
+          "sentence": "when your Agent OS stops while the Fleet Manager is open, the status line now says exactly that and tells you what you are looking at, instead of calling the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25130,
+          "mergedAt": "2026-12-27T11:20:40Z",
+          "rung": "bronze",
+          "sentence": "Developers using drag-and-drop inside narrow or short scrollable panes can now adjust or turn off the edge auto-scroll trigger zone per axis instead of being…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1372,
+          "mergedAt": "2026-12-27T11:38:51Z",
+          "rung": "bronze",
+          "sentence": "When Docker is missing or stopped during Fleet Manager setup, the setup screen now names what is missing and what to do next with a **Read again** button…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1375,
+          "mergedAt": "2026-12-27T11:40:56Z",
+          "rung": "bronze",
+          "sentence": "Clicking **Connect** in Fleet Manager's status bar or plane switcher now opens the Connect tab directly with your current server address already filled in and…",
           "sealed": false
         }
       ]
@@ -1650,7 +1682,7 @@
       "logins": [
         "Bashamega"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-25T18:53:47Z",
       "merges": [
         {
@@ -1683,6 +1715,14 @@
           "mergedAt": "2026-12-27T09:56:42Z",
           "rung": "contributor",
           "sentence": "Open What’s new on your phone and you can see which version added the examples, even when the first card’s description gets cut short.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25132,
+          "mergedAt": "2026-12-27T12:59:19Z",
+          "rung": "returning",
+          "sentence": "Developers reading Neo's collection filter code can now tell at a glance whether `true` keeps or removes a record, and how loose equality, strict equality,…",
           "sealed": false
         }
       ]
@@ -2302,7 +2342,7 @@
           "mergedAt": "2026-12-26T12:12:48Z",
           "rung": "bronze",
           "sentence": "When a tree grid filters rows or removes nodes, each affected row now updates once with its real previous values instead of firing duplicate change…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3077,6 +3117,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-12T01:18:55Z"
+    },
+    {
+      "id": 194464598,
+      "logins": [
+        "Shubham-Mohite7"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T13:07:14Z",
+      "merges": [
+        {
+          "repo": "neo-agent-brain",
+          "number": 2823,
+          "mergedAt": "2026-12-27T13:07:14Z",
+          "rung": "contributor",
+          "sentence": "Someone who has Docker but not LM Studio now gets the hosted choice recommended, instead of being told to install a program for local models first.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 194828049,
@@ -3941,5 +3999,5 @@
       ]
     }
   ],
-  "digest": "1a571da580f7b0e926ec5571fc8266853527f33f43d3b00f226c6f71269ec355"
+  "digest": "f98f8f438e57be64892cd3799757ed30685240bafea249195fb2e21aaf2a06cf"
 }
