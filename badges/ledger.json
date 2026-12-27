@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-26T23:29:13Z",
+  "cursor": "2026-12-26T23:43:09Z",
   "accounts": [
     {
       "id": 6301,
@@ -3021,6 +3021,24 @@
       "firstMerge": "2026-11-16T20:57:50Z"
     },
     {
+      "id": 195781137,
+      "logins": [
+        "vivekaashyap"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-26T23:43:09Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25068,
+          "mergedAt": "2026-12-26T23:43:09Z",
+          "rung": "contributor",
+          "sentence": "Opening a Learn guide link, navigation-tree item, or Next Page button on a phone now starts cleanly at the top of the new page instead of landing screens down…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 196524738,
       "logins": [
         "enidchen0125"
@@ -3831,5 +3849,5 @@
       ]
     }
   ],
-  "digest": "eb39fd6da9a3f01b6fc3d8ca424b29a1fee2bb21d9e78d519358d19f3da75a70"
+  "digest": "6122c49326226162d77840aa537f7229fa806ce8ddef3bb6543ca463d75d3f57"
 }
