@@ -415,7 +415,7 @@
           "mergedAt": "2026-12-26T06:19:19Z",
           "rung": "returning",
           "sentence": "Keyboard users navigating an accordion tree with Up and Down can now press Left and Right to expand, collapse, or move from the row currently holding focus…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -979,7 +979,7 @@
           "mergedAt": "2026-12-26T05:51:26Z",
           "rung": "contributor",
           "sentence": "Theme Variables Explorer's browser test now waits for theme values to finish resolving before measuring cards, eliminating false CI failures on unrelated pull…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3849,5 +3849,5 @@
       ]
     }
   ],
-  "digest": "080a5139ea0163c7af8185760d1df71017fff19b45e8362ff5a4d7cfffb29129"
+  "digest": "95deea182518c9c3eafc7eef83d27c4b123608d983ddd29a324b9946ef8923da"
 }
