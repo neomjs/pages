@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-27T18:11:08Z",
+  "cursor": "2026-12-27T22:13:23Z",
   "accounts": [
     {
       "id": 6301,
@@ -1271,7 +1271,7 @@
           "mergedAt": "2026-12-26T19:37:03Z",
           "rung": "silver",
           "sentence": "The video page now includes First Snow, the drummer’s short and Open House. The cards describe moments in the films and the full titles fit on a phone.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1747,7 +1747,7 @@
           "mergedAt": "2026-12-26T20:46:32Z",
           "rung": "contributor",
           "sentence": "When you move a draft into its own window, you can start typing the recipient without first clicking the To field.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2269,7 +2269,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 20,
+      "count": 22,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2390,6 +2390,22 @@
           "mergedAt": "2026-12-27T08:46:15Z",
           "rung": "bronze",
           "sentence": "Opening an unknown API reference link in the docs now still loads the full class list in the sidebar beside the \"not found\" message, so you can jump straight…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25318,
+          "mergedAt": "2026-12-27T20:12:50Z",
+          "rung": "bronze",
+          "sentence": "Readers can change the message, hint, icon, button and alignment of an empty search result directly on the class page.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25334,
+          "mergedAt": "2026-12-27T22:13:23Z",
+          "rung": "bronze",
+          "sentence": "Contributors building Neo's offline sync tests now have a local fake server that can deliberately drop a save confirmation or create an edit conflict on…",
           "sealed": false
         }
       ]
@@ -2965,6 +2981,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-09T07:07:35Z"
+    },
+    {
+      "id": 178024767,
+      "logins": [
+        "om-kulkarni1281"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T21:45:17Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25311,
+          "mergedAt": "2026-12-27T21:45:17Z",
+          "rung": "contributor",
+          "sentence": "An app can save its undo history, reopen it and keep working. A rejected import leaves the existing history usable.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 179203101,
@@ -3829,6 +3863,24 @@
       "firstMerge": "2026-12-01T20:54:01Z"
     },
     {
+      "id": 254868641,
+      "logins": [
+        "srisaranyamylavarapu"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T19:59:05Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25142,
+          "mergedAt": "2026-12-27T19:59:05Z",
+          "rung": "contributor",
+          "sentence": "When you open a day and return to the year, you can see which day you chose, even when several days around it are busy.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 260356847,
       "logins": [
         "nightcityblade"
@@ -4055,5 +4107,5 @@
       ]
     }
   ],
-  "digest": "37e9b431c0e33fc22f7db2a80dfd2451e9c697ab7c97e554e269700f41d16f9d"
+  "digest": "23b03ae06fa581a180648b932d5b83607b7a4c28958d5b1ff19a79aaab354386"
 }
