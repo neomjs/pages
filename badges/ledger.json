@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-28T11:15:44Z",
+  "cursor": "2026-12-28T12:18:26Z",
   "accounts": [
     {
       "id": 6301,
@@ -962,7 +962,7 @@
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 7,
+      "count": 9,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -1019,6 +1019,22 @@
           "mergedAt": "2026-12-27T18:11:08Z",
           "rung": "returning",
           "sentence": "Apps using the Scheduler can now turn on single-booking selection and bind it to a details panel so clicking or pressing Enter on a shift highlights it…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25407,
+          "mergedAt": "2026-12-28T12:09:05Z",
+          "rung": "returning",
+          "sentence": "Undoing or redoing an edit in a Store now refuses to modify a newly inserted row that only happens to share an old ID, while still working normally after…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25408,
+          "mergedAt": "2026-12-28T12:18:26Z",
+          "rung": "returning",
+          "sentence": "A single 3D `GraphScene` canvas can now render any rectangular slice of a larger virtual picture—keeping point sizes, camera framing, seam-crossing labels,…",
           "sealed": false
         }
       ]
@@ -1117,7 +1133,7 @@
           "mergedAt": "2026-12-27T11:20:40Z",
           "rung": "bronze",
           "sentence": "Developers using drag-and-drop inside narrow or short scrollable panes can now adjust or turn off the edge auto-scroll trigger zone per axis instead of being…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-institution",
@@ -1125,7 +1141,7 @@
           "mergedAt": "2026-12-27T11:38:51Z",
           "rung": "bronze",
           "sentence": "When Docker is missing or stopped during Fleet Manager setup, the setup screen now names what is missing and what to do next with a **Read again** button…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-institution",
@@ -1133,7 +1149,7 @@
           "mergedAt": "2026-12-27T11:40:56Z",
           "rung": "bronze",
           "sentence": "Clicking **Connect** in Fleet Manager's status bar or plane switcher now opens the Connect tab directly with your current server address already filled in and…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-brain",
@@ -2245,7 +2261,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2254,6 +2270,14 @@
           "mergedAt": "2026-12-28T11:09:21Z",
           "rung": "contributor",
           "sentence": "Running a restore with the filesystem-graph rebuild hook now fails clearly instead of reporting success if the graph database is unmounted or any workspace…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25374,
+          "mergedAt": "2026-12-28T12:10:39Z",
+          "rung": "contributor",
+          "sentence": "if an app gives a grid the data it already shows, the grid no longer stays stuck in \"loading\", so rows keep sorting and filtering correctly after the next edit.",
           "sealed": false
         }
       ]
@@ -4235,5 +4259,5 @@
       ]
     }
   ],
-  "digest": "292f56821c0bc9f812a19c8e9c51c9aac6c37bb54fd1a7aa876e4282b7e4cbb6"
+  "digest": "24b57733eb53d98d39bb74c7944bc25d2567eb9d166bacd4ea9cf486770319ac"
 }
