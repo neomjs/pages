@@ -1,0 +1,32 @@
+# Validates contributors/policy.json, contributors/regulars.json, and contributors/paused.json on every
+# pull request that touches them or their checker (neomjs/pages#311, Epic neomjs/neo#25428).
+name: Validate contributor policy and lists
+
+on:
+  pull_request:
+    paths:
+      - 'contributors/**'
+      - 'buildScripts/validateContributors.mjs'
+      - 'buildScripts/contributors.test.mjs'
+      - '.github/workflows/validate-contributors.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate contributors/ files
+        run: node buildScripts/validateContributors.mjs
+
+      - name: Run contributor policy validator unit tests
+        run: node --test buildScripts/contributors.test.mjs
