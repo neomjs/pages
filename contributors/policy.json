@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "since": "2027-01-01T00:00:00Z",
+  "maxTicketsPerDay": 3,
+  "maxOpenTickets": 3,
+  "maxReleasedPushesPerDay": 3,
+  "heldPrAutoCloseDays": 7,
+  "maxRefusalsPerDay": 2,
+  "goodFirstIssueMaxMerges": 5,
+  "offeredLabels": [
+    "good first issue",
+    "help wanted",
+    "help appreciated"
+  ],
+  "protectedFiles": [
+    ".github/**",
+    "package.json",
+    "package-lock.json",
+    "buildScripts/**",
+    ".husky/**",
+    "test/playwright/playwright.config.*"
+  ]
+}
