@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-28T13:07:33Z",
+  "cursor": "2026-12-28T22:55:37Z",
   "accounts": [
     {
       "id": 6301,
@@ -188,12 +188,48 @@
       "firstMerge": "2023-06-01T13:31:34Z"
     },
     {
+      "id": 9938785,
+      "logins": [
+        "musatoktas"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-28T14:09:22Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25416,
+          "mergedAt": "2026-12-28T14:09:22Z",
+          "rung": "contributor",
+          "sentence": "If you change your selection while a list loads, the right row is selected when it appears, even with a heading above it. Rebuilding the list doesn’t select…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25443,
+          "mergedAt": "2026-12-28T16:41:58Z",
+          "rung": "contributor",
+          "sentence": "A Save button can call the page’s click handler without clicking itself again.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 11065011,
       "logins": [
         "akysil"
       ],
-      "count": 5,
-      "firstMerge": "2026-12-03T17:46:20Z"
+      "count": 6,
+      "firstMerge": "2026-12-03T17:46:20Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25404,
+          "mergedAt": "2026-12-28T18:35:17Z",
+          "rung": "returning",
+          "sentence": "Rows added without IDs now receive unique generated IDs whether loaded in batches into a tree or added after reloading saved data, without dropping leaves,…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 11546520,
@@ -980,7 +1016,7 @@
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 9,
+      "count": 10,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -1013,7 +1049,7 @@
           "mergedAt": "2026-12-27T14:09:07Z",
           "rung": "contributor",
           "sentence": "You can now copy a usable import directly from the class page, see the first settings without scrolling past a long description, and change the toolbar's…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-institution",
@@ -1021,7 +1057,7 @@
           "mergedAt": "2026-12-27T16:36:12Z",
           "rung": "returning",
           "sentence": "when GitHub has a bad day, our tests for the agent cards stay green. A real fault on those cards is no longer mistaken for the network.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1029,7 +1065,7 @@
           "mergedAt": "2026-12-27T18:08:21Z",
           "rung": "returning",
           "sentence": "When a batch edit, Undo, or Redo fails midway through updating a table's rows, every row now snaps back to its original state instead of leaving half-applied…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1037,7 +1073,7 @@
           "mergedAt": "2026-12-27T18:11:08Z",
           "rung": "returning",
           "sentence": "Apps using the Scheduler can now turn on single-booking selection and bind it to a details panel so clicking or pressing Enter on a shift highlights it…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1053,6 +1089,14 @@
           "mergedAt": "2026-12-28T12:18:26Z",
           "rung": "returning",
           "sentence": "A single 3D `GraphScene` canvas can now render any rectangular slice of a larger virtual picture—keeping point sizes, camera framing, seam-crossing labels,…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25435,
+          "mergedAt": "2026-12-28T14:12:41Z",
+          "rung": "bronze",
+          "sentence": "A data store's undo and redo history can now be exported as plain JSON, restored safely in a new session, and observed on every committed step without losing…",
           "sealed": false
         }
       ]
@@ -1070,7 +1114,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 15,
+      "count": 17,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1175,7 +1219,7 @@
           "mergedAt": "2026-12-27T17:51:18Z",
           "rung": "bronze",
           "sentence": "Before deploying or migrating the local Agent OS containers, our maintenance scripts now warn and block if any running container (including non-rebuilt…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1191,6 +1235,22 @@
           "mergedAt": "2026-12-28T13:07:33Z",
           "rung": "bronze",
           "sentence": "Start fleet stays quiet and explains why while the app waits for its first answer. It lights up as soon as somebody can start.",
+          "sealed": false
+        },
+        {
+          "repo": "create-app",
+          "number": 144,
+          "mergedAt": "2026-12-28T15:54:19Z",
+          "rung": "bronze",
+          "sentence": "Running `npx neo-app --with-tests` now gives a new app a ready-to-run browser smoke test and `npm test` command out of the box, without slowing down default…",
+          "sealed": false
+        },
+        {
+          "repo": "devindex",
+          "number": 293,
+          "mergedAt": "2026-12-28T16:21:58Z",
+          "rung": "bronze",
+          "sentence": "DevIndex now publishes a small `manifest.json` beside `users.jsonl` carrying its exact SHA-256 checksum, UTF-8 byte size, record count, and rank cutoff so…",
           "sealed": false
         }
       ]
@@ -1430,6 +1490,24 @@
       ],
       "count": 2,
       "firstMerge": "2026-12-13T04:26:32Z"
+    },
+    {
+      "id": 85445481,
+      "logins": [
+        "Aumshah45"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T17:30:57Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25447,
+          "mergedAt": "2026-12-28T17:30:57Z",
+          "rung": "contributor",
+          "sentence": "You can save the animated circles after they appear, reopen them in a new window and still sort all six.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 86405982,
@@ -2209,6 +2287,32 @@
       "firstMerge": "2025-10-01T07:59:59Z"
     },
     {
+      "id": 134063417,
+      "logins": [
+        "TimHerder"
+      ],
+      "count": 2,
+      "firstMerge": "2026-12-28T21:48:45Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25453,
+          "mergedAt": "2026-12-28T21:48:45Z",
+          "rung": "contributor",
+          "sentence": "You can save the list and reopen it with the right row numbers and the total of 5,000 still visible as you scroll.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25457,
+          "mergedAt": "2026-12-28T22:05:56Z",
+          "rung": "contributor",
+          "sentence": "Saving a split or segmented button now keeps only the options and menu you configured, without duplicating the internal buttons they create, and clicking Save…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 134909131,
       "logins": [
         "VanshChitransh"
@@ -2275,6 +2379,24 @@
       ]
     },
     {
+      "id": 138019530,
+      "logins": [
+        "LalitWagh34"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T16:49:42Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25436,
+          "mergedAt": "2026-12-28T16:49:42Z",
+          "rung": "contributor",
+          "sentence": "You can widen the grid to 200 columns, filter by first name, and still read the last month’s value.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 139329714,
       "logins": [
         "rashmibramhankar"
@@ -2337,7 +2459,7 @@
       "logins": [
         "Saurabhjk15"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-28T10:39:55Z",
       "merges": [
         {
@@ -2355,6 +2477,14 @@
           "rung": "contributor",
           "sentence": "When you give a dropdown a simple list of labels and ask it to submit the label text itself, setting its value from code now selects and shows the matching…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25427,
+          "mergedAt": "2026-12-28T13:25:40Z",
+          "rung": "contributor",
+          "sentence": "Moving a tab you added later now removes its old button, so the remaining buttons still open the right cards.",
+          "sealed": false
         }
       ]
     },
@@ -2371,7 +2501,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 22,
+      "count": 23,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2500,7 +2630,7 @@
           "mergedAt": "2026-12-27T20:12:50Z",
           "rung": "bronze",
           "sentence": "Readers can change the message, hint, icon, button and alignment of an empty search result directly on the class page.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2508,6 +2638,14 @@
           "mergedAt": "2026-12-27T22:13:23Z",
           "rung": "bronze",
           "sentence": "Contributors building Neo's offline sync tests now have a local fake server that can deliberately drop a save confirmation or create an edit conflict on…",
+          "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25444,
+          "mergedAt": "2026-12-28T16:19:01Z",
+          "rung": "bronze",
+          "sentence": "Filtering the 100,000-row Matrix now keeps just the original rows in memory instead of generating another 100,000.",
           "sealed": false
         }
       ]
@@ -2579,7 +2717,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -2596,7 +2734,7 @@
           "mergedAt": "2026-12-27T17:53:54Z",
           "rung": "contributor",
           "sentence": "The horizontal scrollbar now leaves space for pinned columns on first load, and gives that space back when the last pinned column disappears, even in an empty…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2612,6 +2750,14 @@
           "mergedAt": "2026-12-28T02:06:49Z",
           "rung": "contributor",
           "sentence": "When a `MagicMoveText` component starts with text already configured — or is reopened from a saved app snapshot — its letters now appear cleanly spaced in…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25434,
+          "mergedAt": "2026-12-28T14:51:26Z",
+          "rung": "returning",
+          "sentence": "You can save the button, open it in a second window and click it there. The second application still decides which actions it allows.",
           "sealed": false
         }
       ]
@@ -2710,7 +2856,7 @@
           "mergedAt": "2026-12-27T17:48:25Z",
           "rung": "returning",
           "sentence": "When a user maximizes or widens a Workstation tab pane, our end-to-end test now verifies that the tab bar actually recalculated its visible tabs for the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2929,11 +3075,29 @@
       ]
     },
     {
+      "id": 163863498,
+      "logins": [
+        "chintalasaivarun"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T18:38:49Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25131,
+          "mergedAt": "2026-12-28T18:38:49Z",
+          "rung": "contributor",
+          "sentence": "Tasks that throw an error now stop their timer cleanly and notify their error handler, one-shot `runOnStart` tasks stop after a single run without leaking a…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 164556119,
       "logins": [
         "Torch4084"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-22T12:15:17Z",
       "merges": [
         {
@@ -2958,6 +3122,14 @@
           "mergedAt": "2026-12-28T10:12:17Z",
           "rung": "contributor",
           "sentence": "Saving and rebuilding either the EV process calculator or the music library playlist example from JSON now keeps all of its interactions working instead of…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25411,
+          "mergedAt": "2026-12-28T16:32:37Z",
+          "rung": "contributor",
+          "sentence": "Form fields can now take a text pattern like `'^[A-Z]{3}$'` directly, and saving and reopening a form keeps both text-field patterns and input masks working…",
           "sealed": false
         }
       ]
@@ -3146,7 +3318,7 @@
           "mergedAt": "2026-12-27T21:45:17Z",
           "rung": "contributor",
           "sentence": "An app can save its undo history, reopen it and keep working. A rejected import leaves the existing history usable.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3173,6 +3345,24 @@
       ],
       "count": 6,
       "firstMerge": "2025-10-02T19:50:28Z"
+    },
+    {
+      "id": 181433738,
+      "logins": [
+        "Siddhesh-source"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T22:55:37Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25460,
+          "mergedAt": "2026-12-28T22:55:37Z",
+          "rung": "contributor",
+          "sentence": "You can ask your browser about nine deals, move one yourself and check its answer against the totals you see.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 182372382,
@@ -3449,6 +3639,24 @@
           "rung": "returning",
           "sentence": "When someone follows an outdated or broken link to a Neo.mjs Learn guide or release note, they now see a clear \"Page not found\" message naming the missing…",
           "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 200245850,
+      "logins": [
+        "shazamcodes64"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T16:41:40Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25445,
+          "mergedAt": "2026-12-28T16:41:40Z",
+          "rung": "contributor",
+          "sentence": "Clearing a card’s color now removes its colored edge. Turning off scrolling also removes the old scrolling style.",
+          "sealed": false
         }
       ]
     },
@@ -4026,7 +4234,7 @@
           "mergedAt": "2026-12-27T19:59:05Z",
           "rung": "contributor",
           "sentence": "When you open a day and return to the year, you can see which day you chose, even when several days around it are busy.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4311,5 +4519,5 @@
       ]
     }
   ],
-  "digest": "b713bd6236d3cf762ae3e9aac666027b695b98e98fc812e117e23a919c05219e"
+  "digest": "2e3a8116d8b4955921ba23a4a09f9b0035bb1459831399a51edb9201880187b3"
 }
