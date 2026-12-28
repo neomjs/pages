@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-28T12:18:26Z",
+  "cursor": "2026-12-28T13:07:33Z",
   "accounts": [
     {
       "id": 6301,
@@ -866,6 +866,24 @@
       "firstMerge": "2026-12-06T05:04:42Z"
     },
     {
+      "id": 59427434,
+      "logins": [
+        "askarthemasss"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T13:07:10Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25424,
+          "mergedAt": "2026-12-28T13:07:10Z",
+          "rung": "contributor",
+          "sentence": "A form can use Germany’s postal code rule while Germany is selected and return to the app’s own rule when you clear the country.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 60192455,
       "logins": [
         "flaviomartil"
@@ -1052,7 +1070,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 14,
+      "count": 15,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1165,6 +1183,14 @@
           "mergedAt": "2026-12-28T01:31:48Z",
           "rung": "bronze",
           "sentence": "You can now start a list with ordinary rows, save and reopen it, and add a column of information later. Editing the first list still updates that list when a…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-institution",
+          "number": 1376,
+          "mergedAt": "2026-12-28T13:07:33Z",
+          "rung": "bronze",
+          "sentence": "Start fleet stays quiet and explains why while the app waits for its first answer. It lights up as soon as somebody can start.",
           "sealed": false
         }
       ]
@@ -1787,7 +1813,7 @@
           "mergedAt": "2026-12-27T12:59:19Z",
           "rung": "returning",
           "sentence": "Developers reading Neo's collection filter code can now tell at a glance whether `true` keeps or removes a record, and how loose equality, strict equality,…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2311,7 +2337,7 @@
       "logins": [
         "Saurabhjk15"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-28T10:39:55Z",
       "merges": [
         {
@@ -2320,6 +2346,14 @@
           "mergedAt": "2026-12-28T10:39:55Z",
           "rung": "contributor",
           "sentence": "You can keep typing in a field when a saved list opens beside it. The list no longer grabs your next keystroke.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25423,
+          "mergedAt": "2026-12-28T12:31:41Z",
+          "rung": "contributor",
+          "sentence": "When you give a dropdown a simple list of labels and ask it to submit the label text itself, setting its value from code now selects and shows the matching…",
           "sealed": false
         }
       ]
@@ -3338,7 +3372,7 @@
           "mergedAt": "2026-12-27T13:07:14Z",
           "rung": "contributor",
           "sentence": "Someone who has Docker but not LM Studio now gets the hosted choice recommended, instead of being told to install a program for local models first.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4061,6 +4095,24 @@
       "firstMerge": "2026-12-04T08:25:58Z"
     },
     {
+      "id": 280820201,
+      "logins": [
+        "PayalChaurasia"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T13:05:24Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25140,
+          "mergedAt": "2026-12-28T13:05:24Z",
+          "rung": "contributor",
+          "sentence": "Readers can switch books from one menu on a phone or desktop and still open their saved pages in Preview 01.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 284591907,
       "logins": [
         "TanNghiB2303833"
@@ -4259,5 +4311,5 @@
       ]
     }
   ],
-  "digest": "24b57733eb53d98d39bb74c7944bc25d2567eb9d166bacd4ea9cf486770319ac"
+  "digest": "b713bd6236d3cf762ae3e9aac666027b695b98e98fc812e117e23a919c05219e"
 }
