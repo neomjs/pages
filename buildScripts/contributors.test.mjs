@@ -27,7 +27,7 @@ const
 function makePolicy(overrides = {}) {
     return {
         schemaVersion          : 1,
-        effectiveSince         : '2027-01-01T00:00:00Z',
+        since                  : '2027-01-01T00:00:00Z',
         maxTicketsPerDay       : 3,
         maxOpenTickets         : 3,
         maxReleasedPushesPerDay: 3,
@@ -91,6 +91,7 @@ test('live contributors/ files pass validation with expected defaults and empty 
         regulars = JSON.parse(readFileSync(join(CONTRIBUTORS_DIR, 'regulars.json'), 'utf8')),
         paused   = JSON.parse(readFileSync(join(CONTRIBUTORS_DIR, 'paused.json'), 'utf8'));
 
+    assert.equal(policy.since, '2027-01-01T00:00:00Z');
     assert.equal(policy.maxTicketsPerDay, 3);
     assert.equal(policy.maxOpenTickets, 3);
     assert.equal(policy.maxReleasedPushesPerDay, 3);
@@ -110,8 +111,9 @@ test('live contributors/ files pass validation with expected defaults and empty 
     assert.deepEqual(paused, [])
 });
 
-test('policy.json fails on missing keys, non-integer numbers, or bad effectiveSince (AC-2)', () => {
+test('policy.json fails on missing keys, non-integer numbers, or bad since timestamp (AC-2)', () => {
     const requiredKeys = [
+        'since',
         'maxTicketsPerDay',
         'maxOpenTickets',
         'maxReleasedPushesPerDay',
@@ -134,7 +136,7 @@ test('policy.json fails on missing keys, non-integer numbers, or bad effectiveSi
     assert.ok(validatePolicy(makePolicy({maxTicketsPerDay: '3'})).length > 0);
     assert.ok(validatePolicy(makePolicy({maxOpenTickets: 0})).length > 0);
     assert.ok(validatePolicy(makePolicy({heldPrAutoCloseDays: 7.5})).length > 0);
-    assert.ok(validatePolicy(makePolicy({effectiveSince: '2027-01-01'})).length > 0);
+    assert.ok(validatePolicy(makePolicy({since: '2027-01-01'})).length > 0);
     assert.ok(validatePolicy(makePolicy({offeredLabels: []})).length > 0);
     assert.ok(validatePolicy(makePolicy({protectedFiles: ['package.json', 'package.json']})).length > 0)
 });

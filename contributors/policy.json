@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "effectiveSince": "2027-01-01T00:00:00Z",
+  "since": "2027-01-01T00:00:00Z",
   "maxTicketsPerDay": 3,
   "maxOpenTickets": 3,
   "maxReleasedPushesPerDay": 3,

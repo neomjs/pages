@@ -79,7 +79,7 @@ function isHttpsUrl(value) {
 
 /**
  * @summary Validates the contents of `contributors/policy.json`, ensuring all required keys exist,
- * every limit is a positive integer, `effectiveSince` is a strict ISO-8601 timestamp, and label/file
+ * every limit is a positive integer, `since` is a strict ISO-8601 timestamp, and label/file
  * inventories are non-empty arrays of unique strings.
  * @param {*} policy
  * @returns {String[]} List of validation error messages (empty when valid).
@@ -95,8 +95,10 @@ export function validatePolicy(policy) {
         errors.push('policy.json: schemaVersion must be integer 1')
     }
 
-    if (parseStrictIsoMs(policy.effectiveSince) === null) {
-        errors.push('policy.json: effectiveSince must be a valid ISO-8601 timestamp with timezone')
+    if (!Object.hasOwn(policy, 'since')) {
+        errors.push('policy.json: missing required key "since"')
+    } else if (parseStrictIsoMs(policy.since) === null) {
+        errors.push('policy.json: since must be a valid ISO-8601 timestamp with timezone')
     }
 
     for (const key of POLICY_INT_KEYS) {
