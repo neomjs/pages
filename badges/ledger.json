@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-27T22:13:23Z",
+  "cursor": "2026-12-28T02:24:07Z",
   "accounts": [
     {
       "id": 6301,
@@ -1036,7 +1036,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 13,
+      "count": 14,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1141,6 +1141,14 @@
           "mergedAt": "2026-12-27T17:51:18Z",
           "rung": "bronze",
           "sentence": "Before deploying or migrating the local Agent OS containers, our maintenance scripts now warn and block if any running container (including non-rebuilt…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25385,
+          "mergedAt": "2026-12-28T01:31:48Z",
+          "rung": "bronze",
+          "sentence": "You can now start a list with ordinary rows, save and reopen it, and add a column of information later. Editing the first list still updates that list when a…",
           "sealed": false
         }
       ]
@@ -2477,7 +2485,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 2,
+      "count": 4,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -2494,6 +2502,22 @@
           "mergedAt": "2026-12-27T17:53:54Z",
           "rung": "contributor",
           "sentence": "The horizontal scrollbar now leaves space for pinned columns on first load, and gives that space back when the last pinned column disappears, even in an empty…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25386,
+          "mergedAt": "2026-12-28T01:08:44Z",
+          "rung": "contributor",
+          "sentence": "clicking a node in a 3D graph dims the rest of the crowd in brightness so the node and its direct neighbours stand out clearly—even in greyscale—and pressing…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25399,
+          "mergedAt": "2026-12-28T02:06:49Z",
+          "rung": "contributor",
+          "sentence": "When a `MagicMoveText` component starts with text already configured — or is reopened from a saved app snapshot — its letters now appear cleanly spaced in…",
           "sealed": false
         }
       ]
@@ -2576,7 +2600,7 @@
           "mergedAt": "2026-12-26T23:29:13Z",
           "rung": "returning",
           "sentence": "The Portal's Examples gallery now opens on a live `\"What's new\"` group (`/examples/new`) that automatically lists the latest release's examples led by the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2601,7 +2625,7 @@
       "logins": [
         "sarthakdev143"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-25T16:35:27Z",
       "merges": [
         {
@@ -2611,6 +2635,14 @@
           "rung": "contributor",
           "sentence": "Updating sorter options like `sortBy`, `useTransformValue`, or `reapplyOnRecordChange` now actually takes effect and re-sorts collections and stores, passing…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25380,
+          "mergedAt": "2026-12-28T01:48:09Z",
+          "rung": "contributor",
+          "sentence": "somebody who drags the sidebar in our docs wider and uses a screen reader now hears the new width at once, not the old one. And an arrow key right after the…",
+          "sealed": false
         }
       ]
     },
@@ -2799,7 +2831,7 @@
       "logins": [
         "Torch4084"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-22T12:15:17Z",
       "merges": [
         {
@@ -2809,6 +2841,14 @@
           "rung": "contributor",
           "sentence": "In a Gantt chart you can now open a task's menu with the keyboard or the mouse, read every link this task has to other tasks, and select or remove exactly the…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25384,
+          "mergedAt": "2026-12-28T00:43:20Z",
+          "rung": "contributor",
+          "sentence": "You can now save a menu panel or tree menu to plain JSON and rebuild the exact same menu back from that data without runtime submenu state leaking in or the…",
+          "sealed": false
         }
       ]
     },
@@ -3256,7 +3296,7 @@
           "mergedAt": "2026-12-26T23:43:09Z",
           "rung": "contributor",
           "sentence": "Opening a Learn guide link, navigation-tree item, or Next Page button on a phone now starts cleanly at the top of the new page instead of landing screens down…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4013,6 +4053,24 @@
       "firstMerge": "2026-11-13T14:48:01Z"
     },
     {
+      "id": 314170412,
+      "logins": [
+        "kragent66-glitch"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-28T02:24:07Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25401,
+          "mergedAt": "2026-12-28T02:24:07Z",
+          "rung": "contributor",
+          "sentence": "Start the pipeline with your own deals, even an empty list, and it keeps them. A deal you remove stays gone when you filter the board.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 315737484,
       "logins": [
         "AhmadBilalDSA"
@@ -4053,6 +4111,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-09-24T12:44:22Z"
+    },
+    {
+      "id": 330928451,
+      "logins": [
+        "Cr-coder0527"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-27T23:47:59Z",
+      "merges": [
+        {
+          "repo": "neo-agent-skills",
+          "number": 628,
+          "mergedAt": "2026-12-27T23:47:59Z",
+          "rung": "contributor",
+          "sentence": "Someone installing the skill package in any repository via npm now gets only the thirteen repo-agnostic workflow skills instead of Neo's internal team rituals.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 342065326,
@@ -4107,5 +4183,5 @@
       ]
     }
   ],
-  "digest": "23b03ae06fa581a180648b932d5b83607b7a4c28958d5b1ff19a79aaab354386"
+  "digest": "93b3be5b7e5bbb666262b9e1084f4c654836d4ef5431dc3cdff966bb47936a11"
 }
