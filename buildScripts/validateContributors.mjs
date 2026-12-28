@@ -1,11 +1,10 @@
-import fs              from 'node:fs';
-import path            from 'node:path';
-import process         from 'node:process';
-import {pathToFileURL} from 'node:url';
+import fs                           from 'node:fs';
+import path                         from 'node:path';
+import process                      from 'node:process';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const
-    ISO_TIMESTAMP_RE  = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/,
-    MAX_REGULAR_MS    = 366 * 24 * 60 * 60 * 1000,
+    ISO_TIMESTAMP_RE  = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|([+-])(\d{2}):(\d{2}))$/,
     MAX_REASON_LENGTH = 240,
     POLICY_INT_KEYS   = Object.freeze([
         'maxTicketsPerDay',
@@ -30,16 +29,83 @@ function isPlainObject(value) {
 }
 
 /**
- * @summary Parses a strict ISO-8601 timestamp with timezone into epoch milliseconds, returning `null` if invalid.
+ * @summary Parses a strict ISO-8601 timestamp with timezone into epoch milliseconds, rejecting nonexistent
+ * calendar dates (such as February 29 in a non-leap year) and returning `null` when invalid.
  * @param {*} value
  * @returns {Number|null}
  */
 export function parseStrictIsoMs(value) {
-    if (typeof value !== 'string' || !ISO_TIMESTAMP_RE.test(value)) return null;
+    if (typeof value !== 'string') return null;
 
-    const ms = Date.parse(value);
+    const match = ISO_TIMESTAMP_RE.exec(value);
 
-    return Number.isFinite(ms) ? ms : null
+    if (!match) return null;
+
+    const
+        year   = Number(match[1]),
+        month  = Number(match[2]),
+        day    = Number(match[3]),
+        hour   = Number(match[4]),
+        minute = Number(match[5]),
+        second = Number(match[6]),
+        ms     = match[7] ? Number(match[7].padEnd(3, '0')) : 0,
+        tz     = match[8];
+
+    if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) {
+        return null
+    }
+
+    const utcCheck = new Date(Date.UTC(year, month - 1, day, hour, minute, second, ms));
+
+    if (utcCheck.getUTCFullYear() !== year ||
+        utcCheck.getUTCMonth() !== month - 1 ||
+        utcCheck.getUTCDate() !== day ||
+        utcCheck.getUTCHours() !== hour ||
+        utcCheck.getUTCMinutes() !== minute ||
+        utcCheck.getUTCSeconds() !== second ||
+        utcCheck.getUTCMilliseconds() !== ms) {
+        return null
+    }
+
+    let offsetMs = 0;
+
+    if (tz !== 'Z') {
+        const
+            sign   = match[9] === '+' ? 1 : -1,
+            tzHour = Number(match[10]),
+            tzMin  = Number(match[11]);
+
+        if (tzHour > 23 || tzMin > 59) return null;
+
+        offsetMs = sign * (tzHour * 60 + tzMin) * 60 * 1000
+    }
+
+    return utcCheck.getTime() - offsetMs
+}
+
+/**
+ * @summary Returns the UTC timestamp for the exact one-year anniversary of `sinceMs`, clamping February 29
+ * to February 28 when the following year is not a leap year.
+ * @param {Number} sinceMs
+ * @returns {Number}
+ */
+export function oneYearAnniversaryMs(sinceMs) {
+    const
+        start      = new Date(sinceMs),
+        nextYear   = start.getUTCFullYear() + 1,
+        month      = start.getUTCMonth(),
+        maxDay     = new Date(Date.UTC(nextYear, month + 1, 0)).getUTCDate(),
+        clampedDay = Math.min(start.getUTCDate(), maxDay);
+
+    return Date.UTC(
+        nextYear,
+        month,
+        clampedDay,
+        start.getUTCHours(),
+        start.getUTCMinutes(),
+        start.getUTCSeconds(),
+        start.getUTCMilliseconds()
+    )
 }
 
 /**
@@ -217,7 +283,7 @@ export function validateRegulars(regulars) {
         if (sinceMs !== null && untilMs !== null) {
             if (untilMs <= sinceMs) {
                 errors.push(`${prefix}: until must be later than since`)
-            } else if ((untilMs - sinceMs) > MAX_REGULAR_MS) {
+            } else if (untilMs > oneYearAnniversaryMs(sinceMs)) {
                 errors.push(`${prefix}: validity window between since and until must not exceed one year`)
             }
         }
@@ -359,7 +425,7 @@ export function main(argv = process.argv.slice(2)) {
         dirIdx    = argv.indexOf('--dir'),
         targetDir = dirIdx !== -1 && argv[dirIdx + 1]
             ? path.resolve(argv[dirIdx + 1])
-            : path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'contributors'),
+            : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'contributors'),
         result    = validateContributorsDir(targetDir);
 
     if (!result.ok) {

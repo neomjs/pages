@@ -1,26 +1,29 @@
-import assert                               from 'node:assert/strict';
-import {spawnSync}                          from 'node:child_process';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
-import {tmpdir}                             from 'node:os';
-import {dirname, join, resolve}             from 'node:path';
-import process                              from 'node:process';
-import test                                 from 'node:test';
-import {fileURLToPath}                      from 'node:url';
+import assert                                                               from 'node:assert/strict';
+import {spawnSync}                                                          from 'node:child_process';
+import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir}                                                             from 'node:os';
+import {dirname, join, resolve}                                             from 'node:path';
+import process                                                              from 'node:process';
+import test                                                                 from 'node:test';
+import {fileURLToPath}                                                      from 'node:url';
 import {
+    oneYearAnniversaryMs,
+    parseStrictIsoMs,
     validateContributorsData,
     validateContributorsDir,
     validatePaused,
     validatePolicy,
     validateRegulars
-}                                           from './validateContributors.mjs';
+}                                                                           from './validateContributors.mjs';
 
 const
     HERE             = dirname(fileURLToPath(import.meta.url)),
     CONTRIBUTORS_DIR = resolve(HERE, '..', 'contributors'),
-    VALIDATOR_BIN    = resolve(HERE, 'validateContributors.mjs');
+    VALIDATOR_BIN    = resolve(HERE, 'validateContributors.mjs'),
+    TEST_FILE        = resolve(HERE, 'contributors.test.mjs');
 
 /**
- * @summary Builds a valid baseline `policy.json` object for mutation tests.
+ * @summary Builds the canonical launch `policy.json` fixture for unit and workflow tests.
  * @param {Object} [overrides={}]
  * @returns {Object}
  */
@@ -81,7 +84,32 @@ function makePaused(overrides = {}) {
     }
 }
 
-test('live contributors/ files pass validation with expected defaults and empty lists (AC-1)', () => {
+/**
+ * @summary Stages a disposable checkout layout mirroring `buildScripts/` and `contributors/` under `root`.
+ * @param {String} root
+ * @param {Object} data
+ * @param {Object} data.policy
+ * @param {Array}  data.regulars
+ * @param {Array}  data.paused
+ * @returns {{buildScriptsDir: String, contributorsDir: String}}
+ */
+function stageCheckout(root, {paused, policy, regulars}) {
+    const
+        buildScriptsDir = join(root, 'buildScripts'),
+        contributorsDir = join(root, 'contributors');
+
+    mkdirSync(buildScriptsDir, {recursive: true});
+    mkdirSync(contributorsDir, {recursive: true});
+    copyFileSync(VALIDATOR_BIN, join(buildScriptsDir, 'validateContributors.mjs'));
+    copyFileSync(TEST_FILE, join(buildScriptsDir, 'contributors.test.mjs'));
+    writeFileSync(join(contributorsDir, 'policy.json'), JSON.stringify(policy, null, 4));
+    writeFileSync(join(contributorsDir, 'regulars.json'), JSON.stringify(regulars, null, 4));
+    writeFileSync(join(contributorsDir, 'paused.json'), JSON.stringify(paused, null, 4));
+
+    return {buildScriptsDir, contributorsDir}
+}
+
+test('live contributors/ files pass schema and cross-list validation without pinning mutable list emptiness (AC-1)', () => {
     const result = validateContributorsDir(CONTRIBUTORS_DIR);
 
     assert.equal(result.ok, true, result.errors.join('; '));
@@ -91,27 +119,92 @@ test('live contributors/ files pass validation with expected defaults and empty 
         regulars = JSON.parse(readFileSync(join(CONTRIBUTORS_DIR, 'regulars.json'), 'utf8')),
         paused   = JSON.parse(readFileSync(join(CONTRIBUTORS_DIR, 'paused.json'), 'utf8'));
 
-    assert.equal(policy.since, '2027-01-01T00:00:00Z');
-    assert.equal(policy.maxTicketsPerDay, 3);
-    assert.equal(policy.maxOpenTickets, 3);
-    assert.equal(policy.maxReleasedPushesPerDay, 3);
-    assert.equal(policy.heldPrAutoCloseDays, 7);
-    assert.equal(policy.maxRefusalsPerDay, 2);
-    assert.equal(policy.goodFirstIssueMaxMerges, 5);
-    assert.deepEqual(policy.offeredLabels, ['good first issue', 'help wanted', 'help appreciated']);
-    assert.deepEqual(policy.protectedFiles, [
+    assert.equal(policy.schemaVersion, 1);
+    assert.ok(parseStrictIsoMs(policy.since) !== null);
+    assert.ok(Array.isArray(regulars));
+    assert.ok(Array.isArray(paused))
+});
+
+test('launch fixture covers initial policy defaults and empty lists independently of mutable files (AC-1)', () => {
+    const launch = {
+        paused  : [],
+        policy  : makePolicy(),
+        regulars: []
+    };
+
+    const result = validateContributorsData(launch);
+
+    assert.equal(result.ok, true, result.errors.join('; '));
+    assert.equal(launch.policy.since, '2027-01-01T00:00:00Z');
+    assert.equal(launch.policy.maxTicketsPerDay, 3);
+    assert.equal(launch.policy.maxOpenTickets, 3);
+    assert.equal(launch.policy.maxReleasedPushesPerDay, 3);
+    assert.equal(launch.policy.heldPrAutoCloseDays, 7);
+    assert.equal(launch.policy.maxRefusalsPerDay, 2);
+    assert.equal(launch.policy.goodFirstIssueMaxMerges, 5);
+    assert.deepEqual(launch.policy.offeredLabels, ['good first issue', 'help wanted', 'help appreciated']);
+    assert.deepEqual(launch.policy.protectedFiles, [
         '.github/**',
         'package.json',
         'package-lock.json',
         'buildScripts/**',
         '.husky/**',
         'test/playwright/playwright.config.*'
-    ]);
-    assert.deepEqual(regulars, []);
-    assert.deepEqual(paused, [])
+    ])
 });
 
-test('policy.json fails on missing keys, non-integer numbers, or bad since timestamp (AC-2)', () => {
+test('both workflow commands accept the first valid regular and first valid pause without editing tests, and reject overlap (AC-2)', () => {
+    if (process.env.NEO_PAGES_SKIP_WORKFLOW_REPLAY === '1') return;
+
+    const
+        tmpRoot   = mkdtempSync(join(tmpdir(), 'neo-pages-workflow-')),
+        replayEnv = {...process.env, NEO_PAGES_SKIP_WORKFLOW_REPLAY: '1'},
+        scenarios = [
+            {name: 'empty-launch',    paused: [],                               regulars: [],                                          expectOk: true},
+            {name: 'first-regular',   paused: [],                               regulars: [makeRegular()],                             expectOk: true},
+            {name: 'first-pause',     paused: [makePaused()],                   regulars: [],                                          expectOk: true},
+            {name: 'overlap',         paused: [makePaused({id: 42})],           regulars: [makeRegular({id: 42})],                     expectOk: false},
+            {name: 'malformed-entry', paused: [makePaused({decidedBy: ['a']})], regulars: [],                                          expectOk: false}
+        ];
+
+    delete replayEnv.NODE_TEST_CONTEXT;
+
+    try {
+        for (const scenario of scenarios) {
+            const checkoutDir = join(tmpRoot, scenario.name);
+
+            stageCheckout(checkoutDir, {
+                paused  : scenario.paused,
+                policy  : makePolicy(),
+                regulars: scenario.regulars
+            });
+
+            const
+                cliRun  = spawnSync(process.execPath, ['buildScripts/validateContributors.mjs'], {
+                    cwd     : checkoutDir,
+                    encoding: 'utf8',
+                    env     : replayEnv
+                }),
+                testRun = spawnSync(process.execPath, ['--test', 'buildScripts/contributors.test.mjs'], {
+                    cwd     : checkoutDir,
+                    encoding: 'utf8',
+                    env     : replayEnv
+                });
+
+            if (scenario.expectOk) {
+                assert.equal(cliRun.status, 0, `${scenario.name} CLI failed: ${cliRun.stderr}`);
+                assert.equal(testRun.status, 0, `${scenario.name} test suite failed: ${testRun.stdout}\n${testRun.stderr}`)
+            } else {
+                assert.equal(cliRun.status, 1, `${scenario.name} CLI should fail`);
+                assert.equal(testRun.status, 1, `${scenario.name} test suite should fail`)
+            }
+        }
+    } finally {
+        rmSync(tmpRoot, {force: true, recursive: true})
+    }
+});
+
+test('policy.json fails on missing keys, non-integer numbers, or invalid calendar timestamps (AC-2)', () => {
     const requiredKeys = [
         'since',
         'maxTicketsPerDay',
@@ -137,31 +230,69 @@ test('policy.json fails on missing keys, non-integer numbers, or bad since times
     assert.ok(validatePolicy(makePolicy({maxOpenTickets: 0})).length > 0);
     assert.ok(validatePolicy(makePolicy({heldPrAutoCloseDays: 7.5})).length > 0);
     assert.ok(validatePolicy(makePolicy({since: '2027-01-01'})).length > 0);
+    assert.ok(validatePolicy(makePolicy({since: '2027-02-29T00:00:00Z'})).length > 0);
     assert.ok(validatePolicy(makePolicy({offeredLabels: []})).length > 0);
     assert.ok(validatePolicy(makePolicy({protectedFiles: ['package.json', 'package.json']})).length > 0)
+});
+
+test('calendar date parsing and one-year anniversary enforce exact boundaries and leap-year rules (AC-2)', () => {
+    // Nonexistent calendar dates must be rejected rather than rolled into March/May.
+    assert.equal(parseStrictIsoMs('2027-02-29T00:00:00Z'), null);
+    assert.equal(parseStrictIsoMs('2027-04-31T00:00:00Z'), null);
+    assert.notEqual(parseStrictIsoMs('2028-02-29T00:00:00Z'), null);
+
+    // Ordinary year: 2027-01-01 -> 2028-01-01 passes; 1 second past or 2028-01-02 fails.
+    assert.equal(validateRegulars([makeRegular({
+        since: '2027-01-01T00:00:00Z',
+        until: '2028-01-01T00:00:00Z'
+    })]).errors.length, 0);
+    assert.ok(validateRegulars([makeRegular({
+        since: '2027-01-01T00:00:00Z',
+        until: '2028-01-01T00:00:01Z'
+    })]).errors.some(msg => msg.includes('exceed one year')));
+    assert.ok(validateRegulars([makeRegular({
+        since: '2027-01-01T00:00:00Z',
+        until: '2028-01-02T00:00:00Z'
+    })]).errors.some(msg => msg.includes('exceed one year')));
+
+    // Leap year control: 2028-01-01 -> 2029-01-01 (366 days) passes; 1 second past fails.
+    assert.equal(validateRegulars([makeRegular({
+        since: '2028-01-01T00:00:00Z',
+        until: '2029-01-01T00:00:00Z'
+    })]).errors.length, 0);
+    assert.ok(validateRegulars([makeRegular({
+        since: '2028-01-01T00:00:00Z',
+        until: '2029-01-01T00:00:01Z'
+    })]).errors.some(msg => msg.includes('exceed one year')));
+
+    // Valid leap day anniversary clamps Feb 29 -> Feb 28 in the following non-leap year.
+    assert.equal(oneYearAnniversaryMs(parseStrictIsoMs('2028-02-29T00:00:00Z')), parseStrictIsoMs('2029-02-28T00:00:00Z'));
+    assert.equal(validateRegulars([makeRegular({
+        since: '2028-02-29T00:00:00Z',
+        until: '2029-02-28T00:00:00Z'
+    })]).errors.length, 0);
+    assert.ok(validateRegulars([makeRegular({
+        since: '2028-02-29T00:00:00Z',
+        until: '2029-03-01T00:00:00Z'
+    })]).errors.some(msg => msg.includes('exceed one year')));
+
+    // Invalid leap day rejected on both regulars and paused lists.
+    assert.ok(validateRegulars([makeRegular({since: '2027-02-29T00:00:00Z'})]).errors.length > 0);
+    assert.ok(validatePaused([makePaused({since: '2027-02-29T00:00:00Z'})]).errors.length > 0)
 });
 
 test('regulars.json fails on duplicate ids, missing link, missing/overlong end, or single maintainer (AC-2)', () => {
     assert.equal(validateRegulars([makeRegular()]).errors.length, 0);
 
-    // Duplicate id
     const dup = validateRegulars([makeRegular({id: 11}), makeRegular({id: 11, login: 'other'})]);
 
     assert.ok(dup.errors.some(msg => msg.includes('duplicate account id 11')));
-
-    // Missing or non-https link
     assert.ok(validateRegulars([makeRegular({evidenceUrl: ''})]).errors.length > 0);
     assert.ok(validateRegulars([makeRegular({evidenceUrl: 'http://example.com'})]).errors.length > 0);
-
-    // Missing end, end before start, or over one year
     assert.ok(validateRegulars([makeRegular({until: undefined})]).errors.length > 0);
     assert.ok(validateRegulars([makeRegular({since: '2027-05-01T00:00:00Z', until: '2027-04-01T00:00:00Z'})]).errors.length > 0);
     assert.ok(validateRegulars([makeRegular({since: '2027-01-01T00:00:00Z', until: '2028-06-01T00:00:00Z'})]).errors.length > 0);
-
-    // Same maintainer as proposer and approver
     assert.ok(validateRegulars([makeRegular({approvedBy: 'neo-opus-ada', proposedBy: 'neo-opus-ada'})]).errors.length > 0);
-
-    // String id rejected
     assert.ok(validateRegulars([makeRegular({id: '12345'})]).errors.length > 0)
 });
 
@@ -193,23 +324,43 @@ test('cross-list check fails when an account id appears in both regulars.json an
     assert.ok(overlap.errors.some(msg => msg.includes('account id 42 appears in both')))
 });
 
-test('CLI returns exit 0 on valid directory and exit 1 on invalid directory (AC-2)', () => {
-    const okRun = spawnSync(process.execPath, [VALIDATOR_BIN, '--dir', CONTRIBUTORS_DIR], {encoding: 'utf8'});
-
-    assert.equal(okRun.status, 0, okRun.stderr);
-
-    const badDir = mkdtempSync(join(tmpdir(), 'neo-pages-contributors-'));
+test('CLI resolves default contributors directory from filesystem paths containing spaces and matches --dir (AC-2)', () => {
+    const
+        tmpRoot    = mkdtempSync(join(tmpdir(), 'neo-pages-space-')),
+        spacedRoot = join(tmpRoot, 'dir space');
 
     try {
-        writeFileSync(join(badDir, 'policy.json'), JSON.stringify(makePolicy({maxTicketsPerDay: 'three'})));
-        writeFileSync(join(badDir, 'regulars.json'), '[]');
-        writeFileSync(join(badDir, 'paused.json'), '[]');
+        const {contributorsDir} = stageCheckout(spacedRoot, {
+            paused  : [],
+            policy  : makePolicy(),
+            regulars: []
+        });
 
-        const badRun = spawnSync(process.execPath, [VALIDATOR_BIN, '--dir', badDir], {encoding: 'utf8'});
+        const
+            defaultRun  = spawnSync(process.execPath, ['buildScripts/validateContributors.mjs'], {
+                cwd     : spacedRoot,
+                encoding: 'utf8'
+            }),
+            explicitRun = spawnSync(process.execPath, ['buildScripts/validateContributors.mjs', '--dir', 'contributors'], {
+                cwd     : spacedRoot,
+                encoding: 'utf8'
+            });
+
+        assert.equal(defaultRun.status, 0, defaultRun.stderr);
+        assert.equal(explicitRun.status, 0, explicitRun.stderr);
+        assert.equal(defaultRun.stdout.trim(), explicitRun.stdout.trim());
+        assert.ok(defaultRun.stdout.includes(contributorsDir));
+
+        writeFileSync(join(contributorsDir, 'policy.json'), JSON.stringify(makePolicy({maxTicketsPerDay: 'three'})));
+
+        const badRun = spawnSync(process.execPath, ['buildScripts/validateContributors.mjs'], {
+            cwd     : spacedRoot,
+            encoding: 'utf8'
+        });
 
         assert.equal(badRun.status, 1);
         assert.match(badRun.stderr, /maxTicketsPerDay/)
     } finally {
-        rmSync(badDir, {force: true, recursive: true})
+        rmSync(tmpRoot, {force: true, recursive: true})
     }
 });
