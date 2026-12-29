@@ -63,4 +63,4 @@ Draws `badges/share-<slug>.png` (1200 × 627 px) for every rung from `renderShar
 
 - **"The rung … has no art":** the ladder in neomjs/neo gained a rung. Add its colours to `PALETTE` in `art.mjs`.
 - **"The rung … has no share image":** `badges/share-<slug>.png` is missing for a rung in `RUNGS`. Run `node badges/generate.mjs --neo ../neo --share-images` and commit the file.
-- **"GitHub refused the build request":** the commit is on `main` and the site was not rebuilt. Any push to `main` by a person publishes it.
+- **"GitHub refused the build request"** or **"refused to start the deploy":** the commit is on `main` and the site was not rebuilt. Any push to `main` by a person publishes it.

@@ -28,26 +28,36 @@ function decideFor(runs, maxAttempts) {
 
 /**
  * @summary A `gh` stand-in for `main`: answers from the source branch's head and its runs. Any other call, a build request
- * included, throws.
- * @param {Function} readHead Returns the source branch's head commit
- * @param {Object[]} runs     Deploy runs, newest first, with their `jobs`
+ * included, throws, and so does the start of a workflow while GitHub builds the site from the branch.
+ * @param {Function} readHead          Returns the source branch's head commit
+ * @param {Object[]} runs              Deploy runs, newest first, with their `jobs`
+ * @param {Object}   [options]
+ * @param {String[]} [options.started] Takes the head commit at each start of `deploy.yml`
+ * @param {String}   [options.type]    The `build_type` of the Pages source
  * @returns {Function}
  */
-function fakeGh(readHead, runs) {
-    const listed = runs.map((run, index) => ({databaseId: index + 1, ...run}));
+function fakeGh(readHead, runs, {started, type = 'legacy'} = {}) {
+    const
+        listed   = runs.map((run, index) => ({databaseId: index + 1, ...run})),
+        workflow = type === 'legacy' ? 'pages-build-deployment' : 'deploy.yml';
 
     return args => {
         const line = args.join(' ');
 
-        if (line === 'api repos/neomjs/pages/pages --jq .source.branch') {
-            return 'main\n';
+        if (line === 'api repos/neomjs/pages/pages --jq {branch: .source.branch, type: .build_type}') {
+            return JSON.stringify({branch: 'main', type});
         }
 
         if (line === 'api repos/neomjs/pages/commits/main --jq .sha') {
             return `${readHead()}\n`;
         }
 
-        if (line.startsWith('run list ') && args[args.indexOf('--branch') + 1] === 'main') {
+        if (line === 'workflow run deploy.yml --repo neomjs/pages --ref main' && type === 'workflow') {
+            started.push(readHead());
+            return '';
+        }
+
+        if (line.startsWith(`run list --repo neomjs/pages --workflow ${workflow} --branch main `)) {
             return JSON.stringify(listed.slice(0, Number(args[args.indexOf('--limit') + 1])).map(({jobs, ...run}) => run));
         }
 
@@ -189,6 +199,27 @@ test('the command pushes one empty commit onto the head whose deploy failed', ()
         assert.equal(author, 'github-actions[bot]');
         assert.deepEqual(lines, [`1 deploy(s) in a row failed, the last one of ${head.slice(0, 10)}. An empty commit is pushed to deploy again.`]);
     });
+});
+
+test('a site that deploy.yml publishes is watched through its runs, and the retry starts it for the new commit', () => {
+    withRepository(({head, job, origin}) => {
+        const
+            started  = [],
+            readHead = () => origin(['rev-parse', 'main']).trim(),
+            gh       = fakeGh(readHead, [deployRun('failure', {headSha: head})], {started, type: 'workflow'}),
+            {code}   = runMain({gh, git: job});
+
+        assert.equal(code, 0);
+        assert.notEqual(readHead(), head);
+        assert.deepEqual(started, [readHead()]);
+    });
+});
+
+test('deploy.yml is not started when the branch moved first', () => {
+    const started = [], git = () => 'bbb\n';
+
+    runMain({gh: fakeGh(() => 'aaa', [deployRun('failure')], {started, type: 'workflow'}), git});
+    assert.deepEqual(started, []);
 });
 
 test('--dry-run reports the retry and pushes nothing', () => {

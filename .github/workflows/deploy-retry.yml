@@ -5,12 +5,15 @@
 # A retry is an empty commit on the branch: once the deploy of a commit has failed, no later deploy of it lands
 # (neomjs/pages#284). It changes no file. A failed build is never retried, nothing is pushed once the branch has moved
 # on, and after the script's cap the run ends red.
+#
+# The script reads the repository's Pages source. While that is "GitHub Actions", it watches deploy.yml and starts it
+# after the empty commit; while it is the branch, GitHub's own workflow is watched, and the push starts it.
 name: Deploy retry
 
 on:
   # The end of a Pages deploy starts the check within seconds.
   workflow_run:
-    workflows: [pages-build-deployment]
+    workflows: [pages-build-deployment, Deploy site]
     types: [completed]
   schedule:
     # The fallback. GitHub runs it a few times a day, not twice an hour. It stays apart from the badge runs (17 and 47).
@@ -18,9 +21,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read    # the deploy runs and their jobs
+  actions: write   # the deploy runs and their jobs, and the start of deploy.yml
   contents: write  # the branch head, and the empty commit
-  pages: read      # the source branch
+  pages: read      # the source
 
 concurrency:
   group: deploy-retry

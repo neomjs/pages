@@ -1,0 +1,88 @@
+# Publishes neomjs.com: every file of main once, through GitHub's own Pages actions. The layout is in
+# buildScripts/stageSite.mjs.
+#
+# The site is laid out and counted on every push. It is deployed while the repository's Pages source is "GitHub Actions";
+# while the source is the branch, GitHub builds the site from it, and this run only shows what it would publish.
+#
+# A push made with the token of a workflow starts no other workflow. The two jobs that push here, contributor-badges.yml
+# and deploy-retry.yml, start this one themselves.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # A deploy that runs is finished. Of those that wait, GitHub keeps the newest.
+  group: deploy-site
+  cancel-in-progress: false
+
+# deployRetry.mjs reads the two jobs by their names.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read   # the size of the upload
+      contents: read
+      pages: read     # the Pages source
+    outputs:
+      source: ${{ steps.source.outputs.source }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Lay out the site
+        run: node buildScripts/stageSite.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/site-files.txt"
+
+      - name: Keep the list of files
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-files
+          path: ${{ runner.temp }}/site-files.txt
+          retention-days: 14
+
+      - name: Upload the site
+        id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+
+      - name: Read the Pages source
+        id: source
+        env:
+          ARTIFACT: ${{ steps.upload.outputs.artifact_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          size=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT" --jq '.size_in_bytes / 1e6 | floor')
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          echo "The upload is $size MB." >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$source" != workflow ]; then
+            echo "Nothing is deployed from here: the Pages source is the branch." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.source == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

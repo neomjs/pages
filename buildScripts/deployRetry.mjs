@@ -3,10 +3,11 @@ import {appendFileSync} from 'node:fs';
 import {fileURLToPath}  from 'node:url';
 
 /**
- * The workflow GitHub generates for a Pages site that is built from a branch.
- * @type {String}
+ * The workflow whose runs deploy the site, by the `build_type` of the repository's Pages source: the one GitHub generates
+ * for a site that is built from a branch, and our own.
+ * @type {Object}
  */
-const deployWorkflow = 'pages-build-deployment';
+const deployWorkflows = {legacy: 'pages-build-deployment', workflow: 'deploy.yml'};
 
 /**
  * How many deploys in a row may fail before the job ends red. A failed one takes about eleven minutes and its end starts
@@ -120,7 +121,7 @@ function run(command, args) {
 }
 
 /**
- * @summary Pushes an empty commit onto the Pages source branch. The push starts a build, and its deploy can land.
+ * @summary Pushes an empty commit onto the Pages source branch and has it deployed. That deploy can land.
  *
  * GitHub takes the commit as the deployment's ID, and the deploy that timed out has cancelled that one. No later deploy
  * of such a commit has ever landed here (neomjs/pages#284), so neither a re-run nor a requested build of the head helps.
@@ -129,9 +130,10 @@ function run(command, args) {
  * @param {Function} options.git      Takes the `git` arguments and throws when `git` fails
  * @param {String}   options.head     The commit whose deploy failed
  * @param {Function} options.readHead Reads the branch's head commit
+ * @param {Function} options.start    Starts the deploy when the push itself doesn't
  * @returns {Boolean} `false` when the branch moved first: nothing was pushed, and the newer commit has its own deploy
  */
-function deployAgain({branch, git, head, readHead}) {
+function deployAgain({branch, git, head, readHead, start}) {
     if (git(['rev-parse', 'HEAD']).trim() !== head) {
         return false;
     }
@@ -151,6 +153,8 @@ function deployAgain({branch, git, head, readHead}) {
         return false;
     }
 
+    start();
+
     return true;
 }
 
@@ -158,6 +162,7 @@ function deployAgain({branch, git, head, readHead}) {
  * @summary Reads the Pages source head and the branch's deploy runs, and deploys again when `decide` says `retry`.
  *
  * `--dry-run` reports the decision and pushes nothing. Without it, the checkout must be at the branch's head.
+ * A push made with the token of a workflow starts no other workflow, so our own is started after it.
  * @param {Object}   [options]
  * @param {String[]} [options.argv=process.argv]
  * @param {Object}   [options.env=process.env]
@@ -170,20 +175,23 @@ export function main({argv = process.argv, env = process.env, gh = args => run('
     const
         dryRun     = argv.includes('--dry-run'),
         repository = env.GITHUB_REPOSITORY || 'neomjs/pages',
-        branch     = gh(['api', `repos/${repository}/pages`, '--jq', '.source.branch']).trim(),
+        pages      = JSON.parse(gh(['api', `repos/${repository}/pages`, '--jq', '{branch: .source.branch, type: .build_type}'])),
+        {branch}   = pages,
+        workflow   = deployWorkflows[pages.type],
         readHead   = () => gh(['api', `repos/${repository}/commits/${branch}`, '--jq', '.sha']).trim(),
         head       = readHead(),
         runs       = JSON.parse(gh([
-            'run', 'list', '--repo', repository, '--workflow', deployWorkflow, '--branch', branch, '--limit', String(historyLimit),
+            'run', 'list', '--repo', repository, '--workflow', workflow, '--branch', branch, '--limit', String(historyLimit),
             '--json', 'conclusion,databaseId,headSha,status'
         ])),
         jobsOf     = ({databaseId}) => Object.fromEntries(JSON.parse(gh([
             'run', 'view', String(databaseId), '--repo', repository,
             '--json', 'jobs', '--jq', '[.jobs[] | [.name, .conclusion]]'
         ]))),
+        start      = () => workflow === deployWorkflows.workflow && gh(['workflow', 'run', workflow, '--repo', repository, '--ref', branch]),
         decision   = decide({head, jobsOf, runs, truncated: runs.length >= historyLimit}),
         {attempts} = decision,
-        moved      = decision.action === 'retry' && !dryRun && !deployAgain({branch, git, head, readHead}),
+        moved      = decision.action === 'retry' && !dryRun && !deployAgain({branch, git, head, readHead, start}),
         action     = moved ? 'moved' : decision.action,
         [newest]   = runs,
         commit     = newest?.headSha.slice(0, 10),
