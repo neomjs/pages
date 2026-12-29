@@ -201,7 +201,7 @@
           "mergedAt": "2026-12-28T14:09:22Z",
           "rung": "contributor",
           "sentence": "If you change your selection while a list loads, the right row is selected when it appears, even with a heading above it. Rebuilding the list doesn’t select…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1115,7 +1115,7 @@
           "mergedAt": "2026-12-28T14:12:41Z",
           "rung": "bronze",
           "sentence": "A data store's undo and redo history can now be exported as plain JSON, restored safely in a new session, and observed on every committed step without losing…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2910,7 +2910,7 @@
           "mergedAt": "2026-12-28T14:51:26Z",
           "rung": "returning",
           "sentence": "You can save the button, open it in a second window and click it there. The second application still decides which actions it allows.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4747,5 +4747,5 @@
       ]
     }
   ],
-  "digest": "5bd8f5f9efb94ce589ccbd7922cfb42cabdf9b52b91f1be7a8746dcbeacaa3c4"
+  "digest": "d3492e4becbc11ded69c2c9e2c34d8c13f305ebf91cb8eaa6a672cc0050ebbb2"
 }
