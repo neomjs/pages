@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T09:30:53Z",
+  "cursor": "2026-12-29T13:16:10Z",
   "accounts": [
     {
       "id": 6301,
@@ -933,7 +933,7 @@
           "mergedAt": "2026-12-28T13:07:10Z",
           "rung": "contributor",
           "sentence": "A form can use Germany’s postal code rule while Germany is selected and return to the app’s own rule when you clear the country.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1099,7 +1099,7 @@
           "mergedAt": "2026-12-28T12:09:05Z",
           "rung": "returning",
           "sentence": "Undoing or redoing an edit in a Store now refuses to modify a newly inserted row that only happens to share an old ID, while still working normally after…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1107,7 +1107,7 @@
           "mergedAt": "2026-12-28T12:18:26Z",
           "rung": "returning",
           "sentence": "A single 3D `GraphScene` canvas can now render any rectangular slice of a larger virtual picture—keeping point sizes, camera framing, seam-crossing labels,…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1132,7 +1132,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 18,
+      "count": 19,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1253,7 +1253,7 @@
           "mergedAt": "2026-12-28T13:07:33Z",
           "rung": "bronze",
           "sentence": "Start fleet stays quiet and explains why while the app waits for its first answer. It lights up as soon as somebody can start.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "create-app",
@@ -1277,6 +1277,14 @@
           "mergedAt": "2026-12-29T03:59:50Z",
           "rung": "bronze",
           "sentence": "when an AI builds a screen with Neo and misspells a setting, or picks a value that Neo refuses, it now hears so in the same answer, with the exact place and,…",
+          "sealed": false
+        },
+        {
+          "repo": "create-app",
+          "number": 145,
+          "mergedAt": "2026-12-29T11:24:02Z",
+          "rung": "bronze",
+          "sentence": "You can now run `npx neo-app --skip-install` to scaffold a workspace offline with exact copy-paste finish commands (including `AGENTS.md` generation when the…",
           "sealed": false
         }
       ]
@@ -2192,7 +2200,7 @@
       "logins": [
         "axmeliee"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-29T08:11:13Z",
       "merges": [
         {
@@ -2201,6 +2209,14 @@
           "mergedAt": "2026-12-29T08:11:13Z",
           "rung": "contributor",
           "sentence": "When you save a layout that contains a splitter and reopen it later, the splitter restores your settings and the pane sizes you dragged instead of leaking…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25501,
+          "mergedAt": "2026-12-29T13:16:10Z",
+          "rung": "contributor",
+          "sentence": "Saving and reloading a tab container now preserves only the tabs and settings you actually wrote, including tab headers that edit or navigate routes, without…",
           "sealed": false
         }
       ]
@@ -2286,6 +2302,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-23T02:16:31Z"
+    },
+    {
+      "id": 129664601,
+      "logins": [
+        "Jivhesh"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T12:45:10Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25503,
+          "mergedAt": "2026-12-29T12:45:10Z",
+          "rung": "contributor",
+          "sentence": "You can now add, update, or remove a single filter on any collection or store with `setFilter()` and `removeFilter()` without touching its other filters or…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 131554903,
@@ -2486,7 +2520,7 @@
           "mergedAt": "2026-12-28T11:09:21Z",
           "rung": "contributor",
           "sentence": "Running a restore with the filesystem-graph rebuild hook now fails clearly instead of reporting success if the graph database is unmounted or any workspace…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2494,7 +2528,7 @@
           "mergedAt": "2026-12-28T12:10:39Z",
           "rung": "contributor",
           "sentence": "if an app gives a grid the data it already shows, the grid no longer stays stuck in \"loading\", so rows keep sorting and filtering correctly after the next edit.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2578,7 +2612,7 @@
           "mergedAt": "2026-12-28T12:31:41Z",
           "rung": "contributor",
           "sentence": "When you give a dropdown a simple list of labels and ask it to submit the label text itself, setting its value from code now selects and shows the matching…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2586,7 +2620,7 @@
           "mergedAt": "2026-12-28T13:25:40Z",
           "rung": "contributor",
           "sentence": "Moving a tab you added later now removes its old button, so the remaining buttons still open the right cards.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2611,7 +2645,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 23,
+      "count": 24,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2756,6 +2790,14 @@
           "mergedAt": "2026-12-28T16:19:01Z",
           "rung": "bronze",
           "sentence": "Filtering the 100,000-row Matrix now keeps just the original rows in memory instead of generating another 100,000.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25496,
+          "mergedAt": "2026-12-29T12:37:26Z",
+          "rung": "bronze",
+          "sentence": "Grids now support `Home`, `End`, `Ctrl+Home`, `Ctrl+End`, `PageUp`, and `PageDown` keyboard jumps smoothly without flashing empty frames, and rows already…",
           "sealed": false
         }
       ]
@@ -2974,7 +3016,7 @@
           "mergedAt": "2026-12-28T11:15:44Z",
           "rung": "bronze",
           "sentence": "When a grid's data store sorts, changes sort direction, or clears its sorters from code, every column header across locked and center regions now updates its…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3469,6 +3511,24 @@
           "rung": "contributor",
           "sentence": "An app can save its undo history, reopen it and keep working. A rejected import leaves the existing history usable.",
           "sealed": true
+        }
+      ]
+    },
+    {
+      "id": 178428310,
+      "logins": [
+        "rdxrahul12"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T11:11:31Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25500,
+          "mergedAt": "2026-12-29T11:11:31Z",
+          "rung": "contributor",
+          "sentence": "When an AI agent creates a Neo.mjs `Panel` (or `Dialog`/`Accordion`) with headers via `create_instance`, its child items are now checked against the panel's…",
+          "sealed": false
         }
       ]
     },
@@ -4484,7 +4544,7 @@
           "mergedAt": "2026-12-28T13:05:24Z",
           "rung": "contributor",
           "sentence": "Readers can switch books from one menu on a phone or desktop and still open their saved pages in Preview 01.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4687,5 +4747,5 @@
       ]
     }
   ],
-  "digest": "52a05d5958d9a3bedb2146bd41756082ae954c990cb3b251f697f0d10c75a1ca"
+  "digest": "5bd8f5f9efb94ce589ccbd7922cfb42cabdf9b52b91f1be7a8746dcbeacaa3c4"
 }
