@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-28T22:55:37Z",
+  "cursor": "2026-12-29T03:59:50Z",
   "accounts": [
     {
       "id": 6301,
@@ -1114,7 +1114,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 17,
+      "count": 18,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1227,7 +1227,7 @@
           "mergedAt": "2026-12-28T01:31:48Z",
           "rung": "bronze",
           "sentence": "You can now start a list with ordinary rows, save and reopen it, and add a column of information later. Editing the first list still updates that list when a…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-institution",
@@ -1251,6 +1251,14 @@
           "mergedAt": "2026-12-28T16:21:58Z",
           "rung": "bronze",
           "sentence": "DevIndex now publishes a small `manifest.json` beside `users.jsonl` carrying its exact SHA-256 checksum, UTF-8 byte size, record count, and rank cutoff so…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25402,
+          "mergedAt": "2026-12-29T03:59:50Z",
+          "rung": "bronze",
+          "sentence": "when an AI builds a screen with Neo and misspells a setting, or picks a value that Neo refuses, it now hears so in the same answer, with the exact place and,…",
           "sealed": false
         }
       ]
@@ -2291,7 +2299,7 @@
       "logins": [
         "TimHerder"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-28T21:48:45Z",
       "merges": [
         {
@@ -2308,6 +2316,14 @@
           "mergedAt": "2026-12-28T22:05:56Z",
           "rung": "contributor",
           "sentence": "Saving a split or segmented button now keeps only the options and menu you configured, without duplicating the internal buttons they create, and clicking Save…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25459,
+          "mergedAt": "2026-12-29T03:50:24Z",
+          "rung": "contributor",
+          "sentence": "an app can ask its data source to delete records, and reports a failure when that source cannot do it. Custom data sources keep their ordinary calling…",
           "sealed": false
         }
       ]
@@ -2383,7 +2399,7 @@
       "logins": [
         "LalitWagh34"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-28T16:49:42Z",
       "merges": [
         {
@@ -2392,6 +2408,14 @@
           "mergedAt": "2026-12-28T16:49:42Z",
           "rung": "contributor",
           "sentence": "You can widen the grid to 200 columns, filter by first name, and still read the last month’s value.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25449,
+          "mergedAt": "2026-12-29T02:15:59Z",
+          "rung": "contributor",
+          "sentence": "Nothing changes for somebody who uses a Neo app. Links, Back, Forward and a reload go to the same pages as before. The code behind the address bar now has a…",
           "sealed": false
         }
       ]
@@ -2409,7 +2433,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2426,6 +2450,14 @@
           "mergedAt": "2026-12-28T12:10:39Z",
           "rung": "contributor",
           "sentence": "if an app gives a grid the data it already shows, the grid no longer stays stuck in \"loading\", so rows keep sorting and filtering correctly after the next edit.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25467,
+          "mergedAt": "2026-12-29T03:43:44Z",
+          "rung": "contributor",
+          "sentence": "You can now configure a Scheduler's named zoom presets, active zoom level, opening start date, and fit-to-width time range directly as reactive configs or…",
           "sealed": false
         }
       ]
@@ -2742,7 +2774,7 @@
           "mergedAt": "2026-12-28T01:08:44Z",
           "rung": "contributor",
           "sentence": "clicking a node in a 3D graph dims the rest of the crowd in brightness so the node and its direct neighbours stand out clearly—even in greyscale—and pressing…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2750,7 +2782,7 @@
           "mergedAt": "2026-12-28T02:06:49Z",
           "rung": "contributor",
           "sentence": "When a `MagicMoveText` component starts with text already configured — or is reopened from a saved app snapshot — its letters now appear cleanly spaced in…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2783,7 +2815,7 @@
       "logins": [
         "dearlyzin"
       ],
-      "count": 10,
+      "count": 11,
       "firstMerge": "2026-12-25T14:18:01Z",
       "merges": [
         {
@@ -2865,6 +2897,14 @@
           "rung": "bronze",
           "sentence": "When a grid's data store sorts, changes sort direction, or clears its sorters from code, every column header across locked and center regions now updates its…",
           "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25458,
+          "mergedAt": "2026-12-29T02:16:25Z",
+          "rung": "bronze",
+          "sentence": "Editing a grid cell now always writes back to the exact row you selected — even if another row's ID matches the grid's internal row identifier or the edited…",
+          "sealed": false
         }
       ]
     },
@@ -2890,7 +2930,7 @@
           "mergedAt": "2026-12-28T01:48:09Z",
           "rung": "contributor",
           "sentence": "somebody who drags the sidebar in our docs wider and uses a screen reader now hears the new width at once, not the old one. And an arrow key right after the…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3114,7 +3154,7 @@
           "mergedAt": "2026-12-28T00:43:20Z",
           "rung": "contributor",
           "sentence": "You can now save a menu panel or tree menu to plain JSON and rebuild the exact same menu back from that data without runtime submenu state leaking in or the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3195,7 +3235,7 @@
       "logins": [
         "yash12991"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-15T21:33:07Z",
       "merges": [
         {
@@ -3213,6 +3253,14 @@
           "rung": "contributor",
           "sentence": "Scrolling a nested panel still saves its position when an optional item before it is missing.",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25468,
+          "mergedAt": "2026-12-29T01:34:42Z",
+          "rung": "contributor",
+          "sentence": "Reopening a saved filtered Workstation view now keeps all underlying rows intact so switching or clearing filters shows the full dataset instead of losing…",
+          "sealed": false
         }
       ]
     },
@@ -4402,7 +4450,7 @@
           "mergedAt": "2026-12-28T02:24:07Z",
           "rung": "contributor",
           "sentence": "Start the pipeline with your own deals, even an empty list, and it keeps them. A deal you remove stays gone when you filter the board.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4462,7 +4510,7 @@
           "mergedAt": "2026-12-27T23:47:59Z",
           "rung": "contributor",
           "sentence": "Someone installing the skill package in any repository via npm now gets only the thirteen repo-agnostic workflow skills instead of Neo's internal team rituals.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4519,5 +4567,5 @@
       ]
     }
   ],
-  "digest": "2e3a8116d8b4955921ba23a4a09f9b0035bb1459831399a51edb9201880187b3"
+  "digest": "4d995dc9d525ebb8972a892510b818dc61d7af5315c0ad67b3e82e72ccc8637c"
 }
