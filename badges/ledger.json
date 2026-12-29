@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T06:26:45Z",
+  "cursor": "2026-12-29T09:30:53Z",
   "accounts": [
     {
       "id": 6301,
@@ -528,6 +528,24 @@
       ],
       "count": 1,
       "firstMerge": "2023-05-04T11:00:59Z"
+    },
+    {
+      "id": 44307608,
+      "logins": [
+        "Tiancheng-Xu"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T09:30:53Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25499,
+          "mergedAt": "2026-12-29T09:30:53Z",
+          "rung": "contributor",
+          "sentence": "Apps can now open streaming responses with `POST` requests carrying JSON or native bodies, override the URL or method on a single call, and cancel one…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 47737812,
@@ -2170,6 +2188,24 @@
       "firstMerge": "2026-12-11T18:16:10Z"
     },
     {
+      "id": 125293736,
+      "logins": [
+        "axmeliee"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T08:11:13Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25456,
+          "mergedAt": "2026-12-29T08:11:13Z",
+          "rung": "contributor",
+          "sentence": "When you save a layout that contains a splitter and reopen it later, the splitter restores your settings and the pane sizes you dragged instead of leaking…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 125769113,
       "logins": [
         "rodrigoDearo"
@@ -2441,7 +2477,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2466,6 +2502,14 @@
           "mergedAt": "2026-12-29T03:43:44Z",
           "rung": "contributor",
           "sentence": "You can now configure a Scheduler's named zoom presets, active zoom level, opening start date, and fit-to-width time range directly as reactive configs or…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 2958,
+          "mergedAt": "2026-12-29T07:43:04Z",
+          "rung": "contributor",
+          "sentence": "You can now ask for the decisions, failures and files behind a ticket across coding tools, and keep another project’s identically numbered ticket out of the…",
           "sealed": false
         }
       ]
@@ -2517,7 +2561,7 @@
       "logins": [
         "Saurabhjk15"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-28T10:39:55Z",
       "merges": [
         {
@@ -2526,7 +2570,7 @@
           "mergedAt": "2026-12-28T10:39:55Z",
           "rung": "contributor",
           "sentence": "You can keep typing in a field when a saved list opens beside it. The list no longer grabs your next keystroke.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2542,6 +2586,14 @@
           "mergedAt": "2026-12-28T13:25:40Z",
           "rung": "contributor",
           "sentence": "Moving a tab you added later now removes its old button, so the remaining buttons still open the right cards.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25485,
+          "mergedAt": "2026-12-29T07:39:57Z",
+          "rung": "contributor",
+          "sentence": "Saving a form that contains a fieldset now preserves its title, legend config, and children cleanly—including keeping only genuinely disabled fields disabled…",
           "sealed": false
         }
       ]
@@ -2939,7 +2991,7 @@
       "logins": [
         "sarthakdev143"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-25T16:35:27Z",
       "merges": [
         {
@@ -2957,6 +3009,14 @@
           "rung": "contributor",
           "sentence": "somebody who drags the sidebar in our docs wider and uses a screen reader now hears the new width at once, not the old one. And an arrow key right after the…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25477,
+          "mergedAt": "2026-12-29T09:00:28Z",
+          "rung": "contributor",
+          "sentence": "Saving and reopening a Neo Board or drag-resortable Container now cleanly leaves out its auto-generated drag zones, so the reopened view keeps card and column…",
+          "sealed": false
         }
       ]
     },
@@ -3188,7 +3248,7 @@
           "mergedAt": "2026-12-28T10:12:17Z",
           "rung": "contributor",
           "sentence": "Saving and rebuilding either the EV process calculator or the music library playlist example from JSON now keeps all of its interactions working instead of…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3261,7 +3321,7 @@
       "logins": [
         "yash12991"
       ],
-      "count": 3,
+      "count": 5,
       "firstMerge": "2026-12-15T21:33:07Z",
       "merges": [
         {
@@ -3286,6 +3346,22 @@
           "mergedAt": "2026-12-29T01:34:42Z",
           "rung": "contributor",
           "sentence": "Reopening a saved filtered Workstation view now keeps all underlying rows intact so switching or clearing filters shows the full dataset instead of losing…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25487,
+          "mergedAt": "2026-12-29T07:53:35Z",
+          "rung": "contributor",
+          "sentence": "You can now create a Grid or Table with a named column renderer like `'up.countryRenderer'` before adding it to its parent page, and its cells still resolve…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25493,
+          "mergedAt": "2026-12-29T08:35:12Z",
+          "rung": "returning",
+          "sentence": "In the calendar's week and day views, dragging across an empty time slot while an active filter hides newly created events now cancels cleanly instead of…",
           "sealed": false
         }
       ]
@@ -3529,6 +3605,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-11-15T20:00:18Z"
+    },
+    {
+      "id": 188523924,
+      "logins": [
+        "ayushkli86"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T08:11:07Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25482,
+          "mergedAt": "2026-12-29T08:11:07Z",
+          "rung": "contributor",
+          "sentence": "Automated checks for the GalleryBook edition menu now wait until keyboard focus actually reaches each menu item before pressing keys, stopping intermittent…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 188892876,
@@ -4593,5 +4687,5 @@
       ]
     }
   ],
-  "digest": "2eb2e5aeaeb21e06f72ec3f2654c61d264ddf91be2b8cd21b959903e4e8e4d38"
+  "digest": "52a05d5958d9a3bedb2146bd41756082ae954c990cb3b251f697f0d10c75a1ca"
 }
