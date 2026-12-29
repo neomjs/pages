@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T03:59:50Z",
+  "cursor": "2026-12-29T06:26:45Z",
   "accounts": [
     {
       "id": 6301,
@@ -2399,7 +2399,7 @@
       "logins": [
         "LalitWagh34"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-28T16:49:42Z",
       "merges": [
         {
@@ -2416,6 +2416,14 @@
           "mergedAt": "2026-12-29T02:15:59Z",
           "rung": "contributor",
           "sentence": "Nothing changes for somebody who uses a Neo app. Links, Back, Forward and a reload go to the same pages as before. The code behind the address bar now has a…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25474,
+          "mergedAt": "2026-12-29T06:26:45Z",
+          "rung": "contributor",
+          "sentence": "You can move a track to another folder, sort the list, save the view and reopen it with the track still in its new folder.",
           "sealed": false
         }
       ]
@@ -2477,6 +2485,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-12-11T13:09:49Z"
+    },
+    {
+      "id": 142106374,
+      "logins": [
+        "zzibo"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T05:26:08Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25473,
+          "mergedAt": "2026-12-29T05:26:08Z",
+          "rung": "contributor",
+          "sentence": "saving a filled text, number, or date field and reopening it again now keeps one working Clear button instead of stacking duplicates, while keeping any custom…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 142305614,
@@ -4567,5 +4593,5 @@
       ]
     }
   ],
-  "digest": "4d995dc9d525ebb8972a892510b818dc61d7af5315c0ad67b3e82e72ccc8637c"
+  "digest": "2eb2e5aeaeb21e06f72ec3f2654c61d264ddf91be2b8cd21b959903e4e8e4d38"
 }
