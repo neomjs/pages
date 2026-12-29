@@ -25,6 +25,7 @@ on:
         default: false
 
 permissions:
+  actions: write        # the start of deploy.yml
   contents: write       # the commit under badges/
   pull-requests: read   # the reviews of an outside merge in this repository
   pages: write          # the build request, when the push started no build
@@ -95,14 +96,25 @@ jobs:
           git push --quiet
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      # GitHub's docs say a commit pushed with GITHUB_TOKEN starts no Pages build. So the run looks for the build of
-      # its own commit and asks for one when none appeared.
+      # A commit pushed with GITHUB_TOKEN starts no workflow, so while the Pages source is "GitHub Actions", the run
+      # starts deploy.yml itself. While the source is the branch, GitHub's docs say such a commit starts no Pages build
+      # either. So the run looks for the build of its own commit and asks for one when none appeared.
       - name: Make sure the site is built
         if: steps.commit.outputs.sha
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.commit.outputs.sha }}
         run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow ]; then
+            if ! gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "::error::GitHub refused to start the deploy: the badges are committed and not served (badges/README.md)."
+              exit 1
+            fi
+
+            echo "The deploy was started." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
           for attempt in 1 2 3 4 5 6; do
             sleep 10
 
