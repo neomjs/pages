@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T13:16:10Z",
+  "cursor": "2026-12-29T21:29:21Z",
   "accounts": [
     {
       "id": 6301,
@@ -209,7 +209,7 @@
           "mergedAt": "2026-12-28T16:41:58Z",
           "rung": "contributor",
           "sentence": "A Save button can call the page’s click handler without clicking itself again.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -227,7 +227,7 @@
           "mergedAt": "2026-12-28T18:35:17Z",
           "rung": "returning",
           "sentence": "Rows added without IDs now receive unique generated IDs whether loaded in batches into a tree or added after reloading saved data, without dropping leaves,…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1261,7 +1261,7 @@
           "mergedAt": "2026-12-28T15:54:19Z",
           "rung": "bronze",
           "sentence": "Running `npx neo-app --with-tests` now gives a new app a ready-to-run browser smoke test and `npm test` command out of the box, without slowing down default…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "devindex",
@@ -1269,7 +1269,7 @@
           "mergedAt": "2026-12-28T16:21:58Z",
           "rung": "bronze",
           "sentence": "DevIndex now publishes a small `manifest.json` beside `users.jsonl` carrying its exact SHA-256 checksum, UTF-8 byte size, record count, and rank cutoff so…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -1539,7 +1539,7 @@
           "mergedAt": "2026-12-28T17:30:57Z",
           "rung": "contributor",
           "sentence": "You can save the animated circles after they appear, reopen them in a new window and still sort all six.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1778,6 +1778,24 @@
       ],
       "count": 2,
       "firstMerge": "2025-10-24T14:17:42Z"
+    },
+    {
+      "id": 99144461,
+      "logins": [
+        "Impto-dev"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T18:25:50Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25521,
+          "mergedAt": "2026-12-29T18:25:50Z",
+          "rung": "contributor",
+          "sentence": "Apps using the Kanban board can now block cards from entering columns that reject their source status, exceed a work-in-progress limit across all lanes and…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 100354790,
@@ -2478,7 +2496,7 @@
           "mergedAt": "2026-12-28T16:49:42Z",
           "rung": "contributor",
           "sentence": "You can widen the grid to 200 columns, filter by first name, and still read the last month’s value.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2511,7 +2529,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 4,
+      "count": 6,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2544,6 +2562,22 @@
           "mergedAt": "2026-12-29T07:43:04Z",
           "rung": "contributor",
           "sentence": "You can now ask for the decisions, failures and files behind a ticket across coding tools, and keep another project’s identically numbered ticket out of the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 3023,
+          "mergedAt": "2026-12-29T16:06:32Z",
+          "rung": "returning",
+          "sentence": "The daily backup can finish when the remote copy is unconfigured, provided the local bundle is restorable and this attempt saved its receipt. The warning…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25506,
+          "mergedAt": "2026-12-29T21:07:55Z",
+          "rung": "returning",
+          "sentence": "Undo restores the order you saw. If another reader changes the filter during the operation, their choice stays on screen and the history cursor stays put.",
           "sealed": false
         }
       ]
@@ -2790,7 +2824,7 @@
           "mergedAt": "2026-12-28T16:19:01Z",
           "rung": "bronze",
           "sentence": "Filtering the 100,000-row Matrix now keeps just the original rows in memory instead of generating another 100,000.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2869,7 +2903,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -2911,6 +2945,14 @@
           "rung": "returning",
           "sentence": "You can save the button, open it in a second window and click it there. The second application still decides which actions it allows.",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25526,
+          "mergedAt": "2026-12-29T21:29:21Z",
+          "rung": "returning",
+          "sentence": "When you save a view that has a popover attached to a button or component and rebuild it from the saved data, you now get one working popover with its latest…",
+          "sealed": false
         }
       ]
     },
@@ -3217,6 +3259,24 @@
       ]
     },
     {
+      "id": 160856422,
+      "logins": [
+        "KuldeepIsharwal"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-29T18:26:21Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25490,
+          "mergedAt": "2026-12-29T18:26:21Z",
+          "rung": "contributor",
+          "sentence": "write `20s` on a timer, save the page as data and open it again, and it still says `20s`. Until now it came back as `20000`. A colour or a margin you gave the…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 160885369,
       "logins": [
         "Saadanjum0"
@@ -3229,7 +3289,7 @@
       "logins": [
         "rojhaturek"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-22T20:22:40Z",
       "merges": [
         {
@@ -3239,6 +3299,14 @@
           "rung": "contributor",
           "sentence": "The background sync test no longer fails randomly on slow CI runners while still proving that an active sync renews its lock past the initial timeout and…",
           "sealed": true
+        },
+        {
+          "repo": "neo-agent-brain",
+          "number": 3038,
+          "mergedAt": "2026-12-29T16:16:17Z",
+          "rung": "contributor",
+          "sentence": "Promotion and dismissal notes no longer show up as fake open defect sightings or false urgent alarms, and aged observations still remember whether they were…",
+          "sealed": false
         }
       ]
     },
@@ -3256,7 +3324,7 @@
           "mergedAt": "2026-12-28T18:38:49Z",
           "rung": "contributor",
           "sentence": "Tasks that throw an error now stop their timer cleanly and notify their error handler, one-shot `runOnStart` tasks stop after a single run without leaking a…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3298,7 +3366,7 @@
           "mergedAt": "2026-12-28T16:32:37Z",
           "rung": "contributor",
           "sentence": "Form fields can now take a text pattern like `'^[A-Z]{3}$'` directly, and saving and reopening a form keeps both text-field patterns and input masks working…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3884,7 +3952,7 @@
           "mergedAt": "2026-12-28T16:41:40Z",
           "rung": "contributor",
           "sentence": "Clearing a card’s color now removes its colored edge. Turning off scrolling also removes the old scrolling style.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4535,7 +4603,7 @@
       "logins": [
         "PayalChaurasia"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-28T13:05:24Z",
       "merges": [
         {
@@ -4545,6 +4613,14 @@
           "rung": "contributor",
           "sentence": "Readers can switch books from one menu on a phone or desktop and still open their saved pages in Preview 01.",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25498,
+          "mergedAt": "2026-12-29T16:05:13Z",
+          "rung": "contributor",
+          "sentence": null,
+          "sealed": false
         }
       ]
     },
@@ -4747,5 +4823,5 @@
       ]
     }
   ],
-  "digest": "d3492e4becbc11ded69c2c9e2c34d8c13f305ebf91cb8eaa6a672cc0050ebbb2"
+  "digest": "ad86b5effa988b33965fd96b16161a74496847f0aa47ca64e8002203cd58da3b"
 }
