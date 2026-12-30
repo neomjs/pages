@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T21:29:21Z",
+  "cursor": "2026-12-29T23:11:20Z",
   "accounts": [
     {
       "id": 6301,
@@ -942,8 +942,18 @@
       "logins": [
         "flaviomartil"
       ],
-      "count": 1,
-      "firstMerge": "2026-12-13T20:23:54Z"
+      "count": 2,
+      "firstMerge": "2026-12-13T20:23:54Z",
+      "merges": [
+        {
+          "repo": "create-app",
+          "number": 148,
+          "mergedAt": "2026-12-29T23:11:20Z",
+          "rung": "contributor",
+          "sentence": "Running `npx neo-app` (or `npx neo-app --agent-only`) now sets up `GEMINI.md` plus workspace-local `.vscode/mcp.json` and `.cursor/mcp.json` alongside Claude…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 60441195,
@@ -2679,7 +2689,7 @@
       "logins": [
         "xandev641"
       ],
-      "count": 24,
+      "count": 25,
       "firstMerge": "2026-12-11T22:56:21Z",
       "merges": [
         {
@@ -2832,6 +2842,14 @@
           "mergedAt": "2026-12-29T12:37:26Z",
           "rung": "bronze",
           "sentence": "Grids now support `Home`, `End`, `Ctrl+Home`, `Ctrl+End`, `PageUp`, and `PageDown` keyboard jumps smoothly without flashing empty frames, and rows already…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25525,
+          "mergedAt": "2026-12-29T22:27:01Z",
+          "rung": "silver",
+          "sentence": "You can move an appointment, save the calendar, and open it again with the same day, view and moved appointment.",
           "sealed": false
         }
       ]
@@ -3456,7 +3474,7 @@
           "mergedAt": "2026-12-29T01:34:42Z",
           "rung": "contributor",
           "sentence": "Reopening a saved filtered Workstation view now keeps all underlying rows intact so switching or clearing filters shows the full dataset instead of losing…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3638,7 +3656,7 @@
           "mergedAt": "2026-12-28T22:55:37Z",
           "rung": "contributor",
           "sentence": "You can ask your browser about nine deals, move one yourself and check its answer against the totals you see.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4823,5 +4841,5 @@
       ]
     }
   ],
-  "digest": "ddc00a4a444667a3ad3025234a7aec03591edbe73f1e1d16e6d5c6e8263dfbfd"
+  "digest": "efd45af6545e1d713bcd2a6d28e896a12ba8159186944f2b6935a385d0d14b41"
 }
