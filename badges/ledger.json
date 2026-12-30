@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-29T23:11:20Z",
+  "cursor": "2026-12-30T09:21:15Z",
   "accounts": [
     {
       "id": 6301,
@@ -543,7 +543,7 @@
           "mergedAt": "2026-12-29T09:30:53Z",
           "rung": "contributor",
           "sentence": "Apps can now open streaming responses with `POST` requests carrying JSON or native bodies, override the URL or method on a single call, and cancel one…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -1044,7 +1044,7 @@
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 10,
+      "count": 11,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -1126,6 +1126,14 @@
           "rung": "bronze",
           "sentence": "A data store's undo and redo history can now be exported as plain JSON, restored safely in a new session, and observed on every committed step without losing…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25558,
+          "mergedAt": "2026-12-30T07:52:51Z",
+          "rung": "bronze",
+          "sentence": "An app can now explicitly allow a visitor's browser AI to filter or sort a live 100,000-row grid and add, rename, or remove an app-approved button — even…",
+          "sealed": false
         }
       ]
     },
@@ -1287,7 +1295,7 @@
           "mergedAt": "2026-12-29T03:59:50Z",
           "rung": "bronze",
           "sentence": "when an AI builds a screen with Neo and misspells a setting, or picks a value that Neo refuses, it now hears so in the same answer, with the exact place and,…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "create-app",
@@ -1312,7 +1320,7 @@
       "logins": [
         "oakawol"
       ],
-      "count": 29,
+      "count": 30,
       "firstMerge": "2026-12-10T17:34:02Z",
       "merges": [
         {
@@ -1426,6 +1434,14 @@
           "rung": "silver",
           "sentence": "The video page now includes First Snow, the drummer’s short and Open House. The cards describe moments in the films and the full titles fit on a phone.",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25093,
+          "mergedAt": "2026-12-30T09:21:15Z",
+          "rung": "silver",
+          "sentence": "Readers can type a different icon name and see it change right beside the documentation.",
+          "sealed": false
         }
       ]
     },
@@ -2237,7 +2253,7 @@
           "mergedAt": "2026-12-29T08:11:13Z",
           "rung": "contributor",
           "sentence": "When you save a layout that contains a splitter and reopen it later, the splitter restores your settings and the pane sizes you dragged instead of leaking…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2422,7 +2438,7 @@
           "mergedAt": "2026-12-29T03:50:24Z",
           "rung": "contributor",
           "sentence": "an app can ask its data source to delete records, and reports a failure when that source cannot do it. Custom data sources keep their ordinary calling…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2522,7 +2538,7 @@
           "mergedAt": "2026-12-29T06:26:45Z",
           "rung": "contributor",
           "sentence": "You can move a track to another folder, sort the list, save the view and reopen it with the track still in its new folder.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2564,7 +2580,7 @@
           "mergedAt": "2026-12-29T03:43:44Z",
           "rung": "contributor",
           "sentence": "You can now configure a Scheduler's named zoom presets, active zoom level, opening start date, and fit-to-width time range directly as reactive configs or…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-brain",
@@ -2572,7 +2588,7 @@
           "mergedAt": "2026-12-29T07:43:04Z",
           "rung": "contributor",
           "sentence": "You can now ask for the decisions, failures and files behind a ticket across coding tools, and keep another project’s identically numbered ticket out of the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo-agent-brain",
@@ -2622,7 +2638,7 @@
           "mergedAt": "2026-12-29T05:26:08Z",
           "rung": "contributor",
           "sentence": "saving a filled text, number, or date field and reopening it again now keeps one working Clear button instead of stacking duplicates, while keeping any custom…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2672,7 +2688,7 @@
           "mergedAt": "2026-12-29T07:39:57Z",
           "rung": "contributor",
           "sentence": "Saving a form that contains a fieldset now preserves its title, legend config, and children cleanly—including keeping only genuinely disabled fields disabled…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3118,7 +3134,7 @@
           "mergedAt": "2026-12-29T09:00:28Z",
           "rung": "contributor",
           "sentence": "Saving and reopening a Neo Board or drag-resortable Container now cleanly leaves out its auto-generated drag zones, so the reopened view keeps card and column…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3351,7 +3367,7 @@
       "logins": [
         "Torch4084"
       ],
-      "count": 4,
+      "count": 5,
       "firstMerge": "2026-12-22T12:15:17Z",
       "merges": [
         {
@@ -3385,6 +3401,14 @@
           "rung": "contributor",
           "sentence": "Form fields can now take a text pattern like `'^[A-Z]{3}$'` directly, and saving and reopening a form keeps both text-field patterns and input masks working…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25406,
+          "mergedAt": "2026-12-30T08:43:16Z",
+          "rung": "returning",
+          "sentence": "moving a field inside its own form now really moves it. Before, the app had it twice in its list, and the page could keep the old order.",
+          "sealed": false
         }
       ]
     },
@@ -3482,7 +3506,7 @@
           "mergedAt": "2026-12-29T07:53:35Z",
           "rung": "contributor",
           "sentence": "You can now create a Grid or Table with a named column renderer like `'up.countryRenderer'` before adding it to its parent page, and its cells still resolve…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3490,7 +3514,7 @@
           "mergedAt": "2026-12-29T08:35:12Z",
           "rung": "returning",
           "sentence": "In the calendar's week and day views, dragging across an empty time slot while an active filter hides newly created events now cancels cleanly instead of…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3766,7 +3790,7 @@
           "mergedAt": "2026-12-29T08:11:07Z",
           "rung": "contributor",
           "sentence": "Automated checks for the GalleryBook edition menu now wait until keyboard focus actually reaches each menu item before pressing keys, stopping intermittent…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4841,5 +4865,5 @@
       ]
     }
   ],
-  "digest": "695bf8af9bb4f168978ae00d019fabaf03f2deb8f79a4283e0b8f5c357e34be2"
+  "digest": "f987a123ac2a698eed77448e12241136c1bf6b14fef86dc7fc3319085f369f28"
 }
