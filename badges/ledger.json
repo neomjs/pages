@@ -2514,7 +2514,7 @@
           "mergedAt": "2026-12-29T02:15:59Z",
           "rung": "contributor",
           "sentence": "Nothing changes for somebody who uses a Neo app. Links, Back, Forward and a reload go to the same pages as before. The code behind the address bar now has a…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3084,7 +3084,7 @@
           "mergedAt": "2026-12-29T02:16:25Z",
           "rung": "bronze",
           "sentence": "Editing a grid cell now always writes back to the exact row you selected — even if another row's ID matches the grid's internal row identifier or the edited…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4841,5 +4841,5 @@
       ]
     }
   ],
-  "digest": "efd45af6545e1d713bcd2a6d28e896a12ba8159186944f2b6935a385d0d14b41"
+  "digest": "695bf8af9bb4f168978ae00d019fabaf03f2deb8f79a4283e0b8f5c357e34be2"
 }
