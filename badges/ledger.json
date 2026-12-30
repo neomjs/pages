@@ -2261,7 +2261,7 @@
           "mergedAt": "2026-12-29T13:16:10Z",
           "rung": "contributor",
           "sentence": "Saving and reloading a tab container now preserves only the tabs and settings you actually wrote, including tab headers that edit or navigate routes, without…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2361,7 +2361,7 @@
           "mergedAt": "2026-12-29T12:45:10Z",
           "rung": "contributor",
           "sentence": "You can now add, update, or remove a single filter on any collection or store with `setFilter()` and `removeFilter()` without touching its other filters or…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2596,7 +2596,7 @@
           "mergedAt": "2026-12-29T16:06:32Z",
           "rung": "returning",
           "sentence": "The daily backup can finish when the remote copy is unconfigured, provided the local bundle is restorable and this attempt saved its receipt. The warning…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -2858,7 +2858,7 @@
           "mergedAt": "2026-12-29T12:37:26Z",
           "rung": "bronze",
           "sentence": "Grids now support `Home`, `End`, `Ctrl+Home`, `Ctrl+End`, `PageUp`, and `PageDown` keyboard jumps smoothly without flashing empty frames, and rows already…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3340,7 +3340,7 @@
           "mergedAt": "2026-12-29T16:16:17Z",
           "rung": "contributor",
           "sentence": "Promotion and dismissal notes no longer show up as fake open defect sightings or false urgent alarms, and aged observations still remember whether they were…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4662,7 +4662,7 @@
           "mergedAt": "2026-12-29T16:05:13Z",
           "rung": "contributor",
           "sentence": null,
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4865,5 +4865,5 @@
       ]
     }
   ],
-  "digest": "36c5ff34ed993044a2e8a40f1fbef6f0bdb3a27cef17459d5b5621381047cc3a"
+  "digest": "b27162f84a3fff72bc36990aad24adbb68e975d0b743a48f9a8ac8bd3bad9430"
 }
