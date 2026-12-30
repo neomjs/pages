@@ -1303,7 +1303,7 @@
           "mergedAt": "2026-12-29T11:24:02Z",
           "rung": "bronze",
           "sentence": "You can now run `npx neo-app --skip-install` to scaffold a workspace offline with exact copy-paste finish commands (including `AGENTS.md` generation when the…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3638,7 +3638,7 @@
           "mergedAt": "2026-12-29T11:11:31Z",
           "rung": "contributor",
           "sentence": "When an AI agent creates a Neo.mjs `Panel` (or `Dialog`/`Accordion`) with headers via `create_instance`, its child items are now checked against the panel's…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4865,5 +4865,5 @@
       ]
     }
   ],
-  "digest": "f987a123ac2a698eed77448e12241136c1bf6b14fef86dc7fc3319085f369f28"
+  "digest": "36c5ff34ed993044a2e8a40f1fbef6f0bdb3a27cef17459d5b5621381047cc3a"
 }
