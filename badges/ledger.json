@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-30T09:21:15Z",
+  "cursor": "2026-12-30T19:26:13Z",
   "accounts": [
     {
       "id": 6301,
@@ -1819,7 +1819,7 @@
           "mergedAt": "2026-12-29T18:25:50Z",
           "rung": "contributor",
           "sentence": "Apps using the Kanban board can now block cards from entering columns that reject their source status, exceed a work-in-progress limit across all lanes and…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3306,7 +3306,7 @@
           "mergedAt": "2026-12-29T18:26:21Z",
           "rung": "contributor",
           "sentence": "write `20s` on a timer, save the page as data and open it again, and it still says `20s`. Until now it came back as `20000`. A colour or a margin you gave the…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3367,7 +3367,7 @@
       "logins": [
         "Torch4084"
       ],
-      "count": 5,
+      "count": 6,
       "firstMerge": "2026-12-22T12:15:17Z",
       "merges": [
         {
@@ -3408,6 +3408,14 @@
           "mergedAt": "2026-12-30T08:43:16Z",
           "rung": "returning",
           "sentence": "moving a field inside its own form now really moves it. Before, the app had it twice in its list, and the page could keep the old order.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25409,
+          "mergedAt": "2026-12-30T19:07:48Z",
+          "rung": "returning",
+          "sentence": "If an old saved change would remove a button and then fail to recreate it because its type is missing, replay now leaves the original button in place.",
           "sealed": false
         }
       ]
@@ -4645,7 +4653,7 @@
       "logins": [
         "PayalChaurasia"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2026-12-28T13:05:24Z",
       "merges": [
         {
@@ -4663,6 +4671,14 @@
           "rung": "contributor",
           "sentence": null,
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25564,
+          "mergedAt": "2026-12-30T19:26:13Z",
+          "rung": "contributor",
+          "sentence": "On a phone, the settings of the Big Data example now open over the whole screen, show every number whole, and give the Grid back at full width when you close…",
+          "sealed": false
         }
       ]
     },
@@ -4865,5 +4881,5 @@
       ]
     }
   ],
-  "digest": "b27162f84a3fff72bc36990aad24adbb68e975d0b743a48f9a8ac8bd3bad9430"
+  "digest": "82eff81c244703fca54af14df767a596e013097334d78c28d86006489f5966fd"
 }
