@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-30T20:41:12Z",
+  "cursor": "2026-12-31T12:53:00Z",
   "accounts": [
     {
       "id": 6301,
@@ -4827,6 +4827,24 @@
       "firstMerge": "2026-09-24T12:44:22Z"
     },
     {
+      "id": 328270289,
+      "logins": [
+        "Fesshompa"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-31T12:53:00Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25577,
+          "mergedAt": "2026-12-31T12:53:00Z",
+          "rung": "contributor",
+          "sentence": "`Neo.component.Timer` now accepts numeric millisecond strings like `'5000'` and decimal/unit values like `'1.5m'`, ignores invalid or empty inputs without…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 330928451,
       "logins": [
         "Cr-coder0527"
@@ -4897,5 +4915,5 @@
       ]
     }
   ],
-  "digest": "3169ed3b1a7c1497c717751ce922af9cc506f344c16667434dd3e9a35ce2c876"
+  "digest": "64e36c3f1e1557ae5509d2fb6ed3d1b742c1c0a65d8400381a6573121deeab27"
 }
