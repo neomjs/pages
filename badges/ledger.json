@@ -1133,7 +1133,7 @@
           "mergedAt": "2026-12-30T07:52:51Z",
           "rung": "bronze",
           "sentence": "An app can now explicitly allow a visitor's browser AI to filter or sort a live 100,000-row grid and add, rename, or remove an app-approved button — even…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4897,5 +4897,5 @@
       ]
     }
   ],
-  "digest": "600509c10991882cd4a173b862aa221565460d3b20160adbc2fb1f7c0058a3d0"
+  "digest": "3c8797c8f615edee9a48e0b6254d973869525e5b28cb92a93d086c1027fb502b"
 }
