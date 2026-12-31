@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-30T19:26:13Z",
+  "cursor": "2026-12-30T20:41:12Z",
   "accounts": [
     {
       "id": 6301,
@@ -951,7 +951,7 @@
           "mergedAt": "2026-12-29T23:11:20Z",
           "rung": "contributor",
           "sentence": "Running `npx neo-app` (or `npx neo-app --agent-only`) now sets up `GEMINI.md` plus workspace-local `.vscode/mcp.json` and `.cursor/mcp.json` alongside Claude…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2495,7 +2495,7 @@
       "logins": [
         "0x4Nayan04"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-16T12:07:59Z",
       "merges": [
         {
@@ -2505,6 +2505,14 @@
           "rung": "contributor",
           "sentence": "Pressing arrow keys on an empty table, or on a table whose selected row or column was just removed, now safely leaves the selection untouched or moves cleanly…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25507,
+          "mergedAt": "2026-12-30T20:41:12Z",
+          "rung": "contributor",
+          "sentence": "People exploring a 3D graph scene in Neo.mjs can now drag sideways with the middle mouse button, Shift + left-click, or right-click to pan while keeping…",
+          "sealed": false
         }
       ]
     },
@@ -2555,7 +2563,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2604,6 +2612,14 @@
           "mergedAt": "2026-12-29T21:07:55Z",
           "rung": "returning",
           "sentence": "Undo restores the order you saw. If another reader changes the filter during the operation, their choice stays on screen and the history cursor stays put.",
+          "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25568,
+          "mergedAt": "2026-12-30T20:20:42Z",
+          "rung": "returning",
+          "sentence": "Somebody working on a board can now add a card with a button below each column, and delete cards in the editor or with the `Delete` key. The board asks before…",
           "sealed": false
         }
       ]
@@ -2866,7 +2882,7 @@
           "mergedAt": "2026-12-29T22:27:01Z",
           "rung": "silver",
           "sentence": "You can move an appointment, save the calendar, and open it again with the same day, view and moved appointment.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2986,7 +3002,7 @@
           "mergedAt": "2026-12-29T21:29:21Z",
           "rung": "returning",
           "sentence": "When you save a view that has a popover attached to a button or component and rebuild it from the saved data, you now get one working popover with its latest…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4881,5 +4897,5 @@
       ]
     }
   ],
-  "digest": "82eff81c244703fca54af14df767a596e013097334d78c28d86006489f5966fd"
+  "digest": "600509c10991882cd4a173b862aa221565460d3b20160adbc2fb1f7c0058a3d0"
 }
