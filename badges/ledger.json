@@ -1441,7 +1441,7 @@
           "mergedAt": "2026-12-30T09:21:15Z",
           "rung": "silver",
           "sentence": "Readers can type a different icon name and see it change right beside the documentation.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3424,7 +3424,7 @@
           "mergedAt": "2026-12-30T08:43:16Z",
           "rung": "returning",
           "sentence": "moving a field inside its own form now really moves it. Before, the app had it twice in its list, and the page could keep the old order.",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -4897,5 +4897,5 @@
       ]
     }
   ],
-  "digest": "3c8797c8f615edee9a48e0b6254d973869525e5b28cb92a93d086c1027fb502b"
+  "digest": "3169ed3b1a7c1497c717751ce922af9cc506f344c16667434dd3e9a35ce2c876"
 }
