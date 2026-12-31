@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-31T12:53:00Z",
+  "cursor": "2026-12-31T16:53:27Z",
   "accounts": [
     {
       "id": 6301,
@@ -2512,7 +2512,7 @@
           "mergedAt": "2026-12-30T20:41:12Z",
           "rung": "contributor",
           "sentence": "People exploring a 3D graph scene in Neo.mjs can now drag sideways with the middle mouse button, Shift + left-click, or right-click to pan while keeping…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2620,7 +2620,7 @@
           "mergedAt": "2026-12-30T20:20:42Z",
           "rung": "returning",
           "sentence": "Somebody working on a board can now add a card with a button below each column, and delete cards in the editor or with the `Delete` key. The board asks before…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -3432,7 +3432,7 @@
           "mergedAt": "2026-12-30T19:07:48Z",
           "rung": "returning",
           "sentence": "If an old saved change would remove a button and then fail to recreate it because its type is missing, replay now leaves the original button in place.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4373,6 +4373,24 @@
       "firstMerge": "2026-11-15T21:56:33Z"
     },
     {
+      "id": 224829651,
+      "logins": [
+        "TheVicky1"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-31T16:53:27Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25572,
+          "mergedAt": "2026-12-31T16:53:27Z",
+          "rung": "contributor",
+          "sentence": "You can now tell when people still see an older release note even though the copy for search engines is up to date.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 225254219,
       "logins": [
         "vaniasingh46"
@@ -4694,7 +4712,7 @@
           "mergedAt": "2026-12-30T19:26:13Z",
           "rung": "contributor",
           "sentence": "On a phone, the settings of the Big Data example now open over the whole screen, show every number whole, and give the Grid back at full width when you close…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4915,5 +4933,5 @@
       ]
     }
   ],
-  "digest": "64e36c3f1e1557ae5509d2fb6ed3d1b742c1c0a65d8400381a6573121deeab27"
+  "digest": "6411b54d099bac2780b32379fae915f8fb80f87e02e6d658b09edcae641a6628"
 }
