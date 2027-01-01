@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T02:34:01Z",
+  "cursor": "2027-01-01T09:33:41Z",
   "accounts": [
     {
       "id": 6301,
@@ -1044,7 +1044,7 @@
       "logins": [
         "ThePeruCoder"
       ],
-      "count": 11,
+      "count": 13,
       "firstMerge": "2026-12-25T14:57:49Z",
       "merges": [
         {
@@ -1134,6 +1134,22 @@
           "rung": "bronze",
           "sentence": "An app can now explicitly allow a visitor's browser AI to filter or sort a live 100,000-row grid and add, rename, or remove an app-approved button — even…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25625,
+          "mergedAt": "2027-01-01T07:13:14Z",
+          "rung": "bronze",
+          "sentence": "Calling `record.reset()` with no arguments on a tracked record now reverts all edited fields back to their last accepted values in a single update, matching…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25631,
+          "mergedAt": "2027-01-01T09:33:41Z",
+          "rung": "bronze",
+          "sentence": "Hovering or keyboard-focusing a short Scheduler booking bar now shows its full title, resource name, and localized date range without opening the editor, and…",
+          "sealed": false
         }
       ]
     },
@@ -1542,6 +1558,24 @@
       ],
       "count": 1,
       "firstMerge": "2026-07-15T19:52:30Z"
+    },
+    {
+      "id": 80518573,
+      "logins": [
+        "nadirbakri"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-01T06:17:03Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25626,
+          "mergedAt": "2027-01-01T06:17:03Z",
+          "rung": "contributor",
+          "sentence": "clicking or tapping a crack on the Mended Year bowl and then pressing an arrow key, pressing Escape, closing the card, or starting the year now always keeps…",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 81457130,
@@ -4967,5 +5001,5 @@
       ]
     }
   ],
-  "digest": "3d78e4779f4ded793f5de96a096c23e23aff7f3f91bac6c8a0f5260c7c1292b6"
+  "digest": "bc82098c5ec50ef6353a0d5f7479b063beadb71491090d4f146df38a96df408d"
 }
