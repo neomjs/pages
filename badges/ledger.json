@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T09:33:41Z",
+  "cursor": "2027-01-01T10:17:18Z",
   "accounts": [
     {
       "id": 6301,
@@ -1166,7 +1166,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 19,
+      "count": 20,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1320,6 +1320,14 @@
           "rung": "bronze",
           "sentence": "You can now run `npx neo-app --skip-install` to scaffold a workspace offline with exact copy-paste finish commands (including `AGENTS.md` generation when the…",
           "sealed": true
+        },
+        {
+          "repo": "create-app",
+          "number": 142,
+          "mergedAt": "2027-01-01T10:17:18Z",
+          "rung": "bronze",
+          "sentence": "You can list the available starters and their defaults without creating a workspace. The printed flags work on the command line, and the JSON keeps the option…",
+          "sealed": false
         }
       ]
     },
@@ -5001,5 +5009,5 @@
       ]
     }
   ],
-  "digest": "bc82098c5ec50ef6353a0d5f7479b063beadb71491090d4f146df38a96df408d"
+  "digest": "e0b3515b80e6a34feece702e32f41eb245ceb4b2e3f614581b47ef51bfcfe300"
 }
