@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T00:09:41Z",
+  "cursor": "2027-01-01T02:34:01Z",
   "accounts": [
     {
       "id": 6301,
@@ -3125,7 +3125,7 @@
       "logins": [
         "sarthakdev143"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-25T16:35:27Z",
       "merges": [
         {
@@ -3151,6 +3151,14 @@
           "rung": "contributor",
           "sentence": "Saving and reopening a Neo Board or drag-resortable Container now cleanly leaves out its auto-generated drag zones, so the reopened view keeps card and column…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25615,
+          "mergedAt": "2027-01-01T02:34:01Z",
+          "rung": "contributor",
+          "sentence": "Apps that extend the Gantt chart or its timeline column with their own custom classes now keep drag-to-schedule on empty unscheduled task rows, while ordinary…",
+          "sealed": false
         }
       ]
     },
@@ -4959,5 +4967,5 @@
       ]
     }
   ],
-  "digest": "4901c86e5750f354aba4c09e8cf42adf16d281f2513d7c252bbab8d79e15ce1b"
+  "digest": "3d78e4779f4ded793f5de96a096c23e23aff7f3f91bac6c8a0f5260c7c1292b6"
 }
