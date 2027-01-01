@@ -14,12 +14,12 @@
   ],
   "protectedFiles": [
     ".github/**",
-    "package.json",
-    "package-lock.json",
+    "**/package.json",
+    "**/package-lock.json",
     "buildScripts/**",
     "scripts/**",
     "ai/scripts/**",
     ".husky/**",
-    "test/playwright/playwright.config.*"
+    "**/playwright.config.*"
   ]
 }
