@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T17:47:09Z",
+  "cursor": "2027-01-01T20:49:35Z",
   "accounts": [
     {
       "id": 6301,
@@ -862,6 +862,24 @@
       ]
     },
     {
+      "id": 50870343,
+      "logins": [
+        "bishoe01"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-01T19:10:28Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25665,
+          "mergedAt": "2027-01-01T19:10:28Z",
+          "rung": "contributor",
+          "sentence": "When an AI assistant gives the exact same reply twice in a row (for example after clicking Try again), screen readers now hear the second reply too instead of…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 51832944,
       "logins": [
         "rajumuke-dev"
@@ -1586,6 +1604,24 @@
       ]
     },
     {
+      "id": 80634468,
+      "logins": [
+        "battlecodex"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-01T18:48:58Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25624,
+          "mergedAt": "2027-01-01T18:48:58Z",
+          "rung": "contributor",
+          "sentence": "A test of the chat box no longer fails by chance on pull requests that have nothing to do with it.",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 81457130,
       "logins": [
         "Mugunth007"
@@ -2196,7 +2232,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 10,
+      "count": 11,
       "firstMerge": "2026-12-06T17:26:47Z",
       "merges": [
         {
@@ -2222,6 +2258,14 @@
           "rung": "bronze",
           "sentence": "on a board with 40 cards, Tab used to stop at the button of every single card. Now it stops at the active card and its button, and at the few buttons of the…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25651,
+          "mergedAt": "2027-01-01T20:49:35Z",
+          "rung": "bronze",
+          "sentence": "When an assistant starts with a reasoning block and then begins streaming its answer under a final message ID, the live message now keeps growing, approval…",
+          "sealed": false
         }
       ]
     },
@@ -2605,7 +2649,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 8,
+      "count": 9,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2670,6 +2714,14 @@
           "mergedAt": "2027-01-01T12:58:37Z",
           "rung": "returning",
           "sentence": "When switching between two chat conversations that reuse the same question ID on a recycled approval card, answering one conversation no longer disables the…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25645,
+          "mergedAt": "2027-01-01T19:11:12Z",
+          "rung": "returning",
+          "sentence": "When a chat server refuses a request (for example with an HTTP 404 or 429 error body), Neo's chat interface now shows the bounded reason returned by the…",
           "sealed": false
         }
       ]
@@ -5043,5 +5095,5 @@
       ]
     }
   ],
-  "digest": "abfd6a177f1063883f7b43b327b29846db3561710e18e8dd41a3f5298f1bfc4a"
+  "digest": "6fafcb4a0b8d10e67bd347baeb2e3b8fa8cab3538638f312a3a74a4d8e5c4083"
 }
