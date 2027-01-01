@@ -1,5 +1,5 @@
 {
-  "cursor": "2026-12-31T16:53:27Z",
+  "cursor": "2027-01-01T00:09:41Z",
   "accounts": [
     {
       "id": 6301,
@@ -4323,6 +4323,24 @@
       "firstMerge": "2026-12-13T06:07:30Z"
     },
     {
+      "id": 222985560,
+      "logins": [
+        "Pamazu"
+      ],
+      "count": 1,
+      "firstMerge": "2026-12-31T23:43:02Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25594,
+          "mergedAt": "2026-12-31T23:43:02Z",
+          "rung": "contributor",
+          "sentence": "Screen-reader and keyboard users now hear what the file upload field's icon button will actually do (\"Cancel upload\", \"Delete file\", or \"Remove file\"), and…",
+          "sealed": false
+        }
+      ]
+    },
+    {
       "id": 223243138,
       "logins": [
         "preetipujari2025"
@@ -4687,7 +4705,7 @@
       "logins": [
         "PayalChaurasia"
       ],
-      "count": 3,
+      "count": 4,
       "firstMerge": "2026-12-28T13:05:24Z",
       "merges": [
         {
@@ -4713,6 +4731,14 @@
           "rung": "contributor",
           "sentence": "On a phone, the settings of the Big Data example now open over the whole screen, show every number whole, and give the Grid back at full width when you close…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25584,
+          "mergedAt": "2027-01-01T00:09:41Z",
+          "rung": "contributor",
+          "sentence": "Apps using Neo.mjs can now drop in `<GraphScene>` declaratively, run multiple independent WebGL2 graph scenes side by side, preserve the live camera across…",
+          "sealed": false
         }
       ]
     },
@@ -4933,5 +4959,5 @@
       ]
     }
   ],
-  "digest": "6411b54d099bac2780b32379fae915f8fb80f87e02e6d658b09edcae641a6628"
+  "digest": "4901c86e5750f354aba4c09e8cf42adf16d281f2513d7c252bbab8d79e15ce1b"
 }
