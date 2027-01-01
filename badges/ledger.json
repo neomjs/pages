@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T10:17:18Z",
+  "cursor": "2027-01-01T17:47:09Z",
   "accounts": [
     {
       "id": 6301,
@@ -2605,7 +2605,7 @@
       "logins": [
         "DarkCreative"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-28T11:09:21Z",
       "merges": [
         {
@@ -2663,6 +2663,14 @@
           "rung": "returning",
           "sentence": "Somebody working on a board can now add a card with a button below each column, and delete cards in the editor or with the `Delete` key. The board asks before…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25639,
+          "mergedAt": "2027-01-01T12:58:37Z",
+          "rung": "returning",
+          "sentence": "When switching between two chat conversations that reuse the same question ID on a recycled approval card, answering one conversation no longer disables the…",
+          "sealed": false
         }
       ]
     },
@@ -2995,7 +3003,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 6,
+      "count": 7,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -3045,6 +3053,14 @@
           "rung": "returning",
           "sentence": "When you save a view that has a popover attached to a button or component and rebuild it from the saved data, you now get one working popover with its latest…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25642,
+          "mergedAt": "2027-01-01T13:25:35Z",
+          "rung": "returning",
+          "sentence": "Leaving a dialog or sibling component that returns focus to a 3D `GraphScene` now moves keyboard focus cleanly back to the graph canvas instead of crashing,…",
+          "sealed": false
         }
       ]
     },
@@ -4454,7 +4470,7 @@
           "mergedAt": "2026-12-31T16:53:27Z",
           "rung": "contributor",
           "sentence": "You can now tell when people still see an older release note even though the copy for search engines is up to date.",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -4623,6 +4639,24 @@
       ],
       "count": 3,
       "firstMerge": "2026-12-09T07:08:05Z"
+    },
+    {
+      "id": 249605346,
+      "logins": [
+        "kushagraks-io"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-01T17:47:09Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25664,
+          "mergedAt": "2027-01-01T17:47:09Z",
+          "rung": "contributor",
+          "sentence": "Someone who types \"assistant\" or \"crm\" on the Examples page now finds the sales pipeline, and the card says what they can try there.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 251044106,
@@ -4934,7 +4968,7 @@
           "mergedAt": "2026-12-31T12:53:00Z",
           "rung": "contributor",
           "sentence": "`Neo.component.Timer` now accepts numeric millisecond strings like `'5000'` and decimal/unit values like `'1.5m'`, ignores invalid or empty inputs without…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -5009,5 +5043,5 @@
       ]
     }
   ],
-  "digest": "e0b3515b80e6a34feece702e32f41eb245ceb4b2e3f614581b47ef51bfcfe300"
+  "digest": "abfd6a177f1063883f7b43b327b29846db3561710e18e8dd41a3f5298f1bfc4a"
 }
