@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-02T07:59:09Z",
+  "cursor": "2027-01-02T14:10:54Z",
   "accounts": [
     {
       "id": 6301,
@@ -1371,7 +1371,7 @@
           "mergedAt": "2027-01-01T10:17:18Z",
           "rung": "bronze",
           "sentence": "You can list the available starters and their defaults without creating a workspace. The printed flags work on the command line, and the JSON keeps the option…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "devindex",
@@ -1651,6 +1651,24 @@
           "mergedAt": "2027-01-01T18:48:58Z",
           "rung": "contributor",
           "sentence": "A test of the chat box no longer fails by chance on pull requests that have nothing to do with it.",
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "id": 80726424,
+      "logins": [
+        "Aruill"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-02T11:53:21Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25661,
+          "mergedAt": "2027-01-02T11:53:21Z",
+          "rung": "contributor",
+          "sentence": "In a long list a click selects the row again, which it hadn't done since 13.2, and so does Enter on a row you reach with the arrow keys. Press by press the…",
           "sealed": false
         }
       ]
@@ -2196,7 +2214,7 @@
       "logins": [
         "asadalpha"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2026-12-15T18:59:57Z",
       "merges": [
         {
@@ -2206,6 +2224,14 @@
           "rung": "contributor",
           "sentence": "Contributors and CI runners in any timezone can now run the EventEditor localization test suite reliably without false failures caused by their machine's…",
           "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25046,
+          "mergedAt": "2027-01-02T14:10:54Z",
+          "rung": "contributor",
+          "sentence": "the two internal names now follow the same naming convention as the rest of the engine, with the Portal discussion status and graph label rendering unchanged.",
+          "sealed": false
         }
       ]
     },
@@ -2318,6 +2344,24 @@
       ],
       "count": 9,
       "firstMerge": "2022-11-03T15:56:43Z"
+    },
+    {
+      "id": 118663835,
+      "logins": [
+        "gaurav09x"
+      ],
+      "count": 1,
+      "firstMerge": "2027-01-02T11:15:44Z",
+      "merges": [
+        {
+          "repo": "neo",
+          "number": 25722,
+          "mergedAt": "2027-01-02T11:15:44Z",
+          "rung": "contributor",
+          "sentence": "On a phone you can now open an agent's conversation with the keyboard, read it and go back to the same agent, and you never land on something you can't see.",
+          "sealed": false
+        }
+      ]
     },
     {
       "id": 120242760,
@@ -2774,7 +2818,7 @@
           "mergedAt": "2027-01-01T12:58:37Z",
           "rung": "returning",
           "sentence": "When switching between two chat conversations that reuse the same question ID on a recycled approval card, answering one conversation no longer disables the…",
-          "sealed": false
+          "sealed": true
         },
         {
           "repo": "neo",
@@ -3115,7 +3159,7 @@
       "logins": [
         "yashhbeladiya"
       ],
-      "count": 7,
+      "count": 8,
       "firstMerge": "2026-12-25T16:17:13Z",
       "merges": [
         {
@@ -3172,6 +3216,14 @@
           "mergedAt": "2027-01-01T13:25:35Z",
           "rung": "returning",
           "sentence": "Leaving a dialog or sibling component that returns focus to a 3D `GraphScene` now moves keyboard focus cleanly back to the graph canvas instead of crashing,…",
+          "sealed": true
+        },
+        {
+          "repo": "neo",
+          "number": 25764,
+          "mergedAt": "2027-01-02T13:54:54Z",
+          "rung": "returning",
+          "sentence": "When the app refreshes its data, the card now shows the right owner, amount and column. On my phone-sized page Morgan’s $19,000 Harbor Annex returned to…",
           "sealed": false
         }
       ]
@@ -4765,7 +4817,7 @@
       "logins": [
         "kushagraks-io"
       ],
-      "count": 2,
+      "count": 3,
       "firstMerge": "2027-01-01T17:47:09Z",
       "merges": [
         {
@@ -4782,6 +4834,14 @@
           "mergedAt": "2027-01-02T07:23:23Z",
           "rung": "contributor",
           "sentence": "The standalone chat browser test now verifies that the \"Thinking…\" indicator appears with or before your sent message even on slow machines, instead of…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25742,
+          "mergedAt": "2027-01-02T11:35:32Z",
+          "rung": "contributor",
+          "sentence": "People using `GraphScene` can now move the camera with the keyboard, step from node to node in the graph, hear the selected node announced by a screen reader,…",
           "sealed": false
         }
       ]
@@ -5189,5 +5249,5 @@
       ]
     }
   ],
-  "digest": "454ef46df8f1bc6be1c7c25404a7e49f11d8ff0170d85b2c5120e210472adbf8"
+  "digest": "76a85a69402f718d44877c465562901ff818e27c6faf846081f55c669735830c"
 }
