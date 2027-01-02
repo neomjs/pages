@@ -1,5 +1,5 @@
 {
-  "cursor": "2027-01-01T23:45:12Z",
+  "cursor": "2027-01-02T03:01:52Z",
   "accounts": [
     {
       "id": 6301,
@@ -866,7 +866,7 @@
       "logins": [
         "theorymillar"
       ],
-      "count": 1,
+      "count": 2,
       "firstMerge": "2027-01-01T23:37:30Z",
       "merges": [
         {
@@ -875,6 +875,14 @@
           "mergedAt": "2027-01-01T23:37:30Z",
           "rung": "contributor",
           "sentence": "If you cancel while the request is being prepared, it never goes out. Closing an agent stops all its unfinished replies.",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25700,
+          "mergedAt": "2027-01-02T02:22:29Z",
+          "rung": "contributor",
+          "sentence": "Keyboard users can now Tab into the appointments in Day, Week, and Month calendar views, move chronologically across visible timed, all-day, and spanning…",
           "sealed": false
         }
       ]
@@ -1202,7 +1210,7 @@
       "logins": [
         "saaranshgarg1"
       ],
-      "count": 20,
+      "count": 21,
       "firstMerge": "2026-12-25T17:54:23Z",
       "merges": [
         {
@@ -1363,6 +1371,14 @@
           "mergedAt": "2027-01-01T10:17:18Z",
           "rung": "bronze",
           "sentence": "You can list the available starters and their defaults without creating a workspace. The printed flags work on the command line, and the JSON keeps the option…",
+          "sealed": false
+        },
+        {
+          "repo": "devindex",
+          "number": 320,
+          "mergedAt": "2027-01-02T03:01:52Z",
+          "rung": "bronze",
+          "sentence": "DevIndex visitors who bookmark the app on its public project path can now close and reopen their browser offline and still open the app shell cleanly without…",
           "sealed": false
         }
       ]
@@ -1617,7 +1633,7 @@
           "mergedAt": "2027-01-01T06:17:03Z",
           "rung": "contributor",
           "sentence": "clicking or tapping a crack on the Mended Year bowl and then pressing an arrow key, pressing Escape, closing the card, or starting the year now always keeps…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -2250,7 +2266,7 @@
       "logins": [
         "hedigrrr1"
       ],
-      "count": 11,
+      "count": 12,
       "firstMerge": "2026-12-06T17:26:47Z",
       "merges": [
         {
@@ -2283,6 +2299,14 @@
           "mergedAt": "2027-01-01T20:49:35Z",
           "rung": "bronze",
           "sentence": "When an assistant starts with a reasoning block and then begins streaming its answer under a final message ID, the live message now keeps growing, approval…",
+          "sealed": false
+        },
+        {
+          "repo": "neo",
+          "number": 25567,
+          "mergedAt": "2027-01-02T02:02:31Z",
+          "rung": "bronze",
+          "sentence": "Accepting a reviewed batch now writes all proposed changes together as a single undoable step or refuses cleanly without side effects if any row or dependency…",
           "sealed": false
         }
       ]
@@ -3304,7 +3328,7 @@
           "mergedAt": "2027-01-01T02:34:01Z",
           "rung": "contributor",
           "sentence": "Apps that extend the Gantt chart or its timeline column with their own custom classes now keep drag-to-schedule on empty unscheduled task rows, while ordinary…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -5131,5 +5155,5 @@
       ]
     }
   ],
-  "digest": "f9399595b89e5a1a154ff53a70281277f963f3f0038c32e76867afc1b360dbf0"
+  "digest": "880f9264f33509eaa20a0f2c7c2bd3edbf21271d86a56cb55f2302f781b8c2e9"
 }
