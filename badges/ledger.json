@@ -1193,7 +1193,7 @@
           "mergedAt": "2027-01-01T09:33:41Z",
           "rung": "bronze",
           "sentence": "Hovering or keyboard-focusing a short Scheduler booking bar now shows its full title, resource name, and localized date range without opening the editor, and…",
-          "sealed": false
+          "sealed": true
         }
       ]
     },
@@ -5189,5 +5189,5 @@
       ]
     }
   ],
-  "digest": "d36d439f9dd4e42d9095bfbf3833c05c287925bb0e639c5eef7129c00106e259"
+  "digest": "454ef46df8f1bc6be1c7c25404a7e49f11d8ff0170d85b2c5120e210472adbf8"
 }
